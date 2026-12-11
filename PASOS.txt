@@ -1,0 +1,39 @@
+AULA ALONSO LAOSHI — CÓMO PONERLA EN INTERNET
+=============================================
+Se hace una sola vez. Unos 20 minutos.
+
+PASO 1 · SUPABASE (donde se guardan alumnos y contraseñas)
+  1. supabase.com → "New project" → nombre: aula-alonso-laoshi → región East US → Create.
+     (La contraseña de la base de datos guárdala tú; no se la des a nadie.)
+  2. Menú izquierdo: SQL Editor → New query → abre el archivo supabase.sql,
+     copia TODO, pégalo y aprieta "Run". Debe decir "Success".
+  3. Authentication → Sign In / Providers → Email → APAGA "Confirm email" → Save.
+  4. Project Settings → API → copia "Project URL" y "anon public key".
+     Ábre config.js con el Bloc de notas y pégalos donde dice PEGA_AQUI (entre comillas).
+     NUNCA pongas ahí la "service_role".
+
+PASO 2 · GITHUB (guarda los archivos de la página)
+  1. github.com → "New repository" → nombre: aula-alonso-laoshi → Public → Create.
+  2. "uploading an existing file" → arrastra TODOS los archivos de esta carpeta
+     (menos PASOS.txt y lista_ninos_para_pegar.txt) → "Commit changes".
+
+PASO 3 · RENDER (publica la página)
+  1. render.com → New → Static Site → elige el repositorio aula-alonso-laoshi.
+  2. Build Command: (déjalo vacío)   Publish Directory: .   → Create Static Site.
+  3. En 1-2 minutos te da el link, algo como: https://aula-alonso-laoshi.onrender.com
+     Ese es el link que les das a TODOS tus alumnos. Esta página no se duerme.
+
+PASO 4 · TU CUENTA DE MAESTRO
+  1. Abre el link + /panel.html   (ej. https://aula-alonso-laoshi.onrender.com/panel.html)
+  2. Escribe tu correo y una contraseña → "Crear mi cuenta de maestro". (Solo la primera vez.)
+  3. Pestaña "Agregar alumnos" → pega lo de lista_ninos_para_pegar.txt → "Revisar lista" → "Guardar".
+
+LISTO. Para probar: abre el link como alumno, elige "Instituto Alonso Laoshi", toca un nombre
+e inventa una contraseña. Luego en tu panel le das "Borrar contraseña" para dejarlo como estaba.
+
+DATOS ÚTILES
+  - Alumno olvidó su contraseña → panel → Alumnos → "Borrar contraseña" → la vuelve a inventar.
+  - Terminó el curso → filtra la escuela/grupo → "Cerrar acceso de lo que ves".
+  - Si se cambia algo de la página: se sube el archivo nuevo a GitHub y Render la actualiza solo.
+  - Si 30 alumnos entran al mismo tiempo desde el mismo internet (salón), Supabase puede pedir
+    esperar un minuto. Se sube el límite en: Authentication → Rate Limits.

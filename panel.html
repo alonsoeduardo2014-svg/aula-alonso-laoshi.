@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del maestro · Aula Alonso Laoshi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>师</text></svg>">
+<style>
+  :root { --rojo:#8b1a1a; --rojo2:#b3261e; --oro:#d4a017; --crema:#fff8ec; --tinta:#3a1a1a; --gris:#8a7660; --verde:#1f7a3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta); background:#fbf4e6; }
+  header { background:linear-gradient(90deg,var(--rojo),var(--rojo2)); color:#fff; padding:12px 18px; display:flex; gap:12px; align-items:center; border-bottom:4px solid var(--oro); }
+  header .sello { width:38px; height:38px; border-radius:9px; background:var(--oro); color:var(--rojo); display:grid; place-items:center; font:900 22px serif; }
+  header h1 { margin:0; font-size:18px; } header .der { margin-left:auto; display:flex; gap:12px; align-items:center; font-size:14px; color:#ffe2a0; }
+  main { max-width:1200px; margin:0 auto; padding:18px; }
+  .tarjeta { background:#fff; border:1px solid #ecd9b0; border-radius:14px; padding:18px; margin-bottom:16px; }
+  h2 { margin:0 0 10px; color:var(--rojo); font-size:20px; } h3 { margin:16px 0 8px; color:var(--rojo); font-size:16px; }
+  .pestanas { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  .pestanas button { border-radius:10px 10px 0 0; border-bottom:3px solid transparent; }
+  .pestanas button.activa { border-bottom-color:var(--rojo); background:#fff; color:var(--rojo); }
+  button { font:inherit; font-weight:600; cursor:pointer; border:1px solid #e0c999; background:#fffaf0; color:var(--tinta); border-radius:9px; padding:8px 12px; }
+  button:hover { border-color:var(--oro); background:#fff1cf; }
+  button.prin { background:var(--rojo); color:#fff; border-color:var(--rojo); } button.prin:hover { background:var(--rojo2); }
+  button.peligro { color:#a11; } button.chico { padding:4px 8px; font-size:13px; }
+  button:disabled { opacity:.5; cursor:wait; }
+  input, select, textarea { font:inherit; padding:8px 10px; border:1px solid #e0c999; border-radius:9px; background:#fffdf8; }
+  textarea { width:100%; min-height:180px; font-family:ui-monospace,Consolas,monospace; font-size:14px; }
+  label { font-weight:600; display:block; margin:10px 0 4px; }
+  .fila { display:flex; gap:10px; flex-wrap:wrap; align-items:end; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; background:#f6e7c6; color:#5a3a1a; padding:8px; position:sticky; top:0; }
+  td { padding:7px 8px; border-bottom:1px solid #f0e2c4; vertical-align:middle; }
+  tr.cerrado td { color:#a99; background:#faf6f6; }
+  .si { color:var(--verde); font-weight:700; } .no { color:#b3261e; font-weight:700; }
+  .nota { color:var(--gris); font-size:13px; }
+  .msg { padding:10px 12px; border-radius:9px; margin:10px 0; display:none; }
+  .msg.ok { background:#e9f6e9; color:#1f5e2a; display:block; } .msg.err { background:#fde8e6; color:#8b1a1a; display:block; }
+  .oculto { display:none !important; }
+  .tabla { overflow:auto; max-height:65vh; border:1px solid #f0e2c4; border-radius:10px; }
+  .chip { display:inline-block; padding:2px 8px; border-radius:20px; background:#f6e7c6; font-size:12px; font-weight:700; }
+  .login { max-width:420px; margin:40px auto; } .login input { width:100%; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sello">师</div><h1>Panel del maestro</h1>
+  <div class="der"><span id="quien"></span><button id="btnSalir" class="chico oculto">Salir</button></div>
+</header>
+<main>
+
+<!-- entrada del maestro -->
+<section id="vLogin" class="tarjeta login">
+  <h2>Entrar como maestro</h2>
+  <form id="fLogin">
+    <label>Tu correo</label><input id="lCorreo" type="email" autocomplete="username" required>
+    <label>Tu contraseña</label><input id="lClave" type="password" autocomplete="current-password" minlength="6" required>
+    <div id="mLogin" class="msg"></div>
+    <p><button class="prin" style="width:100%">Entrar</button></p>
+  </form>
+  <p class="nota">¿Es la primera vez? <button id="btnCrearMaestro" class="chico">Crear mi cuenta de maestro</button><br>
+  Solo funciona una vez: la primera persona que la crea queda como maestro.</p>
+</section>
+
+<!-- panel -->
+<section id="vPanel" class="oculto">
+  <div class="pestanas">
+    <button data-p="pAlumnos" class="activa">👥 Alumnos</button>
+    <button data-p="pLista">➕ Agregar alumnos</button>
+    <button data-p="pTareas">📌 Tareas</button>
+    <button data-p="pReporte">📊 Reporte de entregas</button>
+    <button data-p="pResultados">⏱ Resultados</button>
+  </div>
+  <div id="mPanel" class="msg"></div>
+
+  <!-- alumnos -->
+  <div id="pAlumnos" class="tarjeta pest">
+    <div class="fila">
+      <div><label>Escuela</label><select id="fEscuela"></select></div>
+      <div><label>Grupo</label><select id="fGrupo"></select></div>
+      <div><label>Buscar</label><input id="fBuscar" placeholder="nombre o cuenta"></div>
+      <div style="margin-left:auto" class="fila">
+        <button id="btnCerrarGrupo">🔒 Cerrar acceso de lo que ves</button>
+        <button id="btnAbrirGrupo">🔓 Abrir acceso</button>
+        <button id="btnBorrarGrupo" class="peligro">🗑 Borrar lo que ves</button>
+      </div>
+    </div>
+    <p class="nota" id="resumenAlumnos"></p>
+    <div class="tabla"><table>
+      <thead><tr><th>Nombre</th><th>En la tabla de lugares</th><th>Escuela</th><th>Grupo</th><th>Cuenta</th><th>Nivel</th><th>Contraseña</th><th>Último ingreso</th><th></th></tr></thead>
+      <tbody id="tAlumnos"></tbody>
+    </table></div>
+  </div>
+
+  <!-- agregar lista -->
+  <div id="pLista" class="tarjeta pest oculto">
+    <h2>Agregar alumnos</h2>
+    <p>Pega la lista, <b>un alumno por renglón</b>, separando con comas:<br>
+    <code>escuela, nombre, número de cuenta, grupo, nivel</code></p>
+    <ul class="nota">
+      <li><b>Universidad:</b> nombre completo, número de cuenta y grupo son obligatorios.</li>
+      <li><b>Niños y particulares:</b> solo nombre (o nombre e inicial). Cuenta y grupo pueden ir vacíos; si el grupo va vacío, se usa el nivel.</li>
+      <li>Niveles válidos: <span id="nivelesValidos"></span></li>
+    </ul>
+    <textarea id="txtLista" placeholder="Universidad 1, Ana López Martínez, 2024001, 701, HSK1 3.0
+Instituto Alonso Laoshi, Diego, , Niños HSK1 3.0, HSK1 3.0"></textarea>
+    <p><button id="btnRevisar">Revisar lista</button> <button id="btnGuardarLista" class="prin" disabled>Guardar alumnos</button></p>
+    <div class="tabla"><table><thead><tr><th>#</th><th>Escuela</th><th>Nombre</th><th>En la tabla</th><th>Cuenta</th><th>Grupo</th><th>Nivel</th><th>Revisión</th></tr></thead><tbody id="tLista"></tbody></table></div>
+  </div>
+
+  <!-- tareas -->
+  <div id="pTareas" class="tarjeta pest oculto">
+    <h2>Nueva tarea</h2>
+    <div class="fila">
+      <div><label>Grupo</label><select id="tGrupo"></select></div>
+      <div><label>Aplicación</label><select id="tApp"></select></div>
+      <div><label>Lección (vacío = todas)</label><input id="tLeccion" placeholder="ej. 5" size="8"></div>
+      <div><label>Entregar antes de</label><input id="tFecha" type="datetime-local"></div>
+    </div>
+    <label>Título que ve el alumno</label><input id="tTitulo" style="width:100%" placeholder="Lección 5: todas las actividades con 3 estrellas">
+    <p><button id="btnCrearTarea" class="prin">Crear tarea</button></p>
+    <h3>Tareas</h3>
+    <div class="tabla"><table><thead><tr><th>Título</th><th>Grupo</th><th>App</th><th>Lección</th><th>Entrega</th><th></th></tr></thead><tbody id="tTareas"></tbody></table></div>
+  </div>
+
+  <!-- reporte -->
+  <div id="pReporte" class="tarjeta pest oculto">
+    <h2>¿Quién entregó?</h2>
+    <div class="fila">
+      <div><label>Tarea</label><select id="rTarea" style="min-width:320px"></select></div>
+      <button id="btnVerReporte" class="prin">Ver reporte</button>
+      <button id="btnExcelReporte">⬇ Bajar a Excel</button>
+    </div>
+    <p class="nota" id="rResumen"></p>
+    <div class="tabla"><table><thead><tr><th>Alumno</th><th>¿Entró?</th><th>Actividades hechas</th><th>Estrellas</th><th>Tiempo (suma de mejores)</th><th>¿Completa a tiempo?</th></tr></thead><tbody id="tReporte"></tbody></table></div>
+  </div>
+
+  <!-- resultados sueltos -->
+  <div id="pResultados" class="tarjeta pest oculto">
+    <h2>Resultados por actividad</h2>
+    <div class="fila">
+      <div><label>Grupo</label><select id="xGrupo"></select></div>
+      <div><label>Aplicación</label><select id="xApp"></select></div>
+      <button id="btnVerResultados" class="prin">Ver</button>
+      <button id="btnExcelResultados">⬇ Bajar a Excel</button>
+    </div>
+    <p class="nota">Mejor resultado de cada alumno en cada actividad (estrellas · tiempo).</p>
+    <div class="tabla"><table><thead id="hResultados"></thead><tbody id="tResultados"></tbody></table></div>
+  </div>
+</section>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="aula.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const C = window.AULA_CONFIG;
+  const NIVELES = Object.keys(C.APPS || {});
+  let sb, alumnos = [], tareas = [], revisados = [];
+
+  const el = (tag, txt, cls) => { const e = document.createElement(tag); if (txt != null) e.textContent = txt; if (cls) e.className = cls; return e; };
+  function msg(id, texto, ok) { const m = $(id); m.textContent = texto || ""; m.className = "msg" + (texto ? (ok ? " ok" : " err") : ""); }
+  const aviso = (t, ok = true) => { msg("mPanel", t, ok); if (t) setTimeout(() => msg("mPanel", ""), 6000); };
+  const fecha = (f) => f ? new Date(f).toLocaleString("es-MX", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "nunca";
+  const claveGrupo = (a) => a.escuela + " | " + a.grupo + " | " + a.nivel;
+
+  // nombre para la tabla de lugares: "Ana López Martínez" -> "Ana L."
+  function corto(nombre, conCuenta) {
+    const p = nombre.trim().split(/\s+/);
+    if (!conCuenta || p.length < 2) return nombre.trim();
+    return p[0] + " " + p[1][0].toUpperCase() + ".";
+  }
+
+  async function todo(consulta) { // trae más de 1000 renglones si hace falta
+    const out = []; let i = 0;
+    while (true) {
+      const { data, error } = await consulta().range(i, i + 999);
+      if (error) throw error;
+      out.push(...data); if (data.length < 1000) return out; i += 1000;
+    }
+  }
+
+  // ---------------- entrada ----------------
+  async function iniciar() {
+    try { sb = Aula.cliente(); } catch (e) { msg("mLogin", e.message); return; }
+    const { data } = await sb.auth.getSession();
+    if (data.session && await esMaestro()) return abrirPanel(data.session.user.email);
+  }
+  async function esMaestro() { const { data } = await sb.rpc("es_admin"); return !!data; }
+
+  $("fLogin").onsubmit = async (e) => {
+    e.preventDefault(); msg("mLogin", "");
+    const { data, error } = await sb.auth.signInWithPassword({ email: $("lCorreo").value.trim(), password: $("lClave").value });
+    if (error) return msg("mLogin", Aula.mensajeError(error));
+    if (!await esMaestro()) { await sb.auth.signOut(); return msg("mLogin", "Esa cuenta no es de maestro."); }
+    abrirPanel(data.user.email);
+  };
+  $("btnCrearMaestro").onclick = async () => {
+    msg("mLogin", "");
+    const correo = $("lCorreo").value.trim(), clave = $("lClave").value;
+    if (!correo || clave.length < 6) return msg("mLogin", "Escribe tu correo y una contraseña de al menos 6 letras o números.");
+    let r = await sb.auth.signUp({ email: correo, password: clave });
+    if (r.error && /already/i.test(r.error.message)) r = await sb.auth.signInWithPassword({ email: correo, password: clave });
+    if (r.error) return msg("mLogin", Aula.mensajeError(r.error));
+    if (!r.data.session) { const s = await sb.auth.signInWithPassword({ email: correo, password: clave }); if (s.error) return msg("mLogin", "Apaga 'Confirm email' en Supabase y vuelve a intentar."); }
+    const { data: ok } = await sb.rpc("hacerme_maestro");
+    if (!ok) { await sb.auth.signOut(); return msg("mLogin", "Ya existe un maestro. Entra con su correo y contraseña."); }
+    abrirPanel(correo);
+  };
+  $("btnSalir").onclick = async () => { await sb.auth.signOut(); location.reload(); };
+
+  async function abrirPanel(correo) {
+    $("vLogin").classList.add("oculto"); $("vPanel").classList.remove("oculto"); $("btnSalir").classList.remove("oculto");
+    $("quien").textContent = correo; $("nivelesValidos").textContent = NIVELES.join(" · ");
+    const d = new Date(); d.setDate(d.getDate() + ((5 - d.getDay() + 7) % 7 || 7)); d.setHours(23, 59, 0, 0);
+    $("tFecha").value = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+    await recargar();
+  }
+
+  document.querySelectorAll(".pestanas button").forEach(b => b.onclick = () => {
+    document.querySelectorAll(".pestanas button").forEach(x => x.classList.toggle("activa", x === b));
+    document.querySelectorAll(".pest").forEach(p => p.classList.toggle("oculto", p.id !== b.dataset.p));
+  });
+
+  async function recargar() {
+    try {
+      alumnos = await todo(() => sb.from("alumnos").select("*").order("escuela").order("grupo").order("nombre"));
+      tareas = await todo(() => sb.from("tareas").select("*").order("fecha_limite", { ascending: false }));
+    } catch (e) { return aviso(Aula.mensajeError(e), false); }
+    llenarFiltros(); pintarAlumnos(); pintarTareas();
+  }
+
+  function opciones(sel, lista, todasTxt) {
+    const antes = sel.value; sel.textContent = "";
+    if (todasTxt) sel.append(new Option(todasTxt, ""));
+    for (const [v, t] of lista) sel.append(new Option(t, v));
+    if ([...sel.options].some(o => o.value === antes)) sel.value = antes;
+  }
+  function grupos() {
+    const m = new Map();
+    for (const a of alumnos) m.set(claveGrupo(a), `${a.grupo || "(sin grupo)"} · ${a.nivel} — ${a.escuela}`);
+    return [...m.entries()];
+  }
+  function llenarFiltros() {
+    opciones($("fEscuela"), [...new Set(alumnos.map(a => a.escuela))].map(e => [e, e]), "Todas");
+    const gr = [...new Set(alumnos.filter(a => !$("fEscuela").value || a.escuela === $("fEscuela").value).map(a => a.grupo))];
+    opciones($("fGrupo"), gr.map(g => [g, g || "(sin grupo)"]), "Todos");
+    opciones($("tGrupo"), grupos()); opciones($("xGrupo"), grupos());
+    appsDeGrupo($("tGrupo"), $("tApp")); appsDeGrupo($("xGrupo"), $("xApp"));
+    opciones($("rTarea"), tareas.map(t => [t.id, `${t.titulo} — ${t.grupo || t.nivel} (${fecha(t.fecha_limite)})`]));
+  }
+  function appsDeGrupo(selGrupo, selApp) {
+    const nivel = (selGrupo.value || "").split(" | ")[2];
+    opciones(selApp, ((C.APPS || {})[nivel] || []).map(a => [a.id, a.titulo]));
+  }
+  $("tGrupo").onchange = () => appsDeGrupo($("tGrupo"), $("tApp"));
+  $("xGrupo").onchange = () => appsDeGrupo($("xGrupo"), $("xApp"));
+  $("fEscuela").onchange = () => { llenarFiltros(); pintarAlumnos(); };
+  $("fGrupo").onchange = pintarAlumnos; $("fBuscar").oninput = pintarAlumnos;
+
+  // ---------------- alumnos ----------------
+  function visibles() {
+    const e = $("fEscuela").value, g = $("fGrupo").value, q = $("fBuscar").value.trim().toLowerCase();
+    return alumnos.filter(a => (!e || a.escuela === e) && (!$("fGrupo").value || a.grupo === g) &&
+      (!q || (a.nombre + " " + (a.cuenta || "")).toLowerCase().includes(q)));
+  }
+  function pintarAlumnos() {
+    const tb = $("tAlumnos"); tb.textContent = "";
+    const v = visibles();
+    $("resumenAlumnos").textContent = `${v.length} alumnos · ${v.filter(a => a.user_id).length} ya crearon contraseña · ${v.filter(a => !a.activo).length} con acceso cerrado`;
+    for (const a of v) {
+      const tr = el("tr"); if (!a.activo) tr.className = "cerrado";
+      tr.append(el("td", a.nombre), el("td", a.nombre_corto), el("td", a.escuela), el("td", a.grupo), el("td", a.cuenta || "—"));
+      const tdN = el("td"); const sel = el("select");
+      for (const n of new Set([...NIVELES, a.nivel])) sel.append(new Option(n, n));
+      sel.value = a.nivel; sel.onchange = () => actualizar(a, { nivel: sel.value }, "Nivel cambiado");
+      tdN.append(sel); tr.append(tdN);
+      tr.append(el("td", a.user_id ? "✔ sí" : "aún no", a.user_id ? "si" : "nota"));
+      tr.append(el("td", a.activo ? fecha(a.ultimo_ingreso) : "🔒 cerrado"));
+      const acc = el("td"); acc.style.whiteSpace = "nowrap";
+      if (a.user_id) { const b = el("button", "🔑 Borrar contraseña", "chico"); b.title = "Para que invente una nueva"; b.onclick = () => borrarClave(a); acc.append(b, " "); }
+      const c = el("button", a.activo ? "🔒 Cerrar" : "🔓 Abrir", "chico"); c.onclick = () => actualizar(a, { activo: !a.activo }, a.activo ? "Acceso cerrado" : "Acceso abierto");
+      const d = el("button", "🗑", "chico peligro"); d.title = "Borrar alumno"; d.onclick = () => borrar([a]);
+      acc.append(c, " ", d); tr.append(acc); tb.append(tr);
+    }
+  }
+  async function actualizar(a, cambios, texto) {
+    const { error } = await sb.from("alumnos").update(cambios).eq("id", a.id);
+    if (error) return aviso(Aula.mensajeError(error), false);
+    Object.assign(a, cambios); pintarAlumnos(); aviso(texto + ": " + a.nombre);
+  }
+  async function borrarClave(a) {
+    if (!confirm(`¿Borrar la contraseña de ${a.nombre}?\nLa próxima vez que entre, inventará una nueva.`)) return;
+    const { error } = await sb.rpc("borrar_contrasena", { p_alumno: a.id });
+    if (error) return aviso(Aula.mensajeError(error), false);
+    a.user_id = null; pintarAlumnos(); aviso("Contraseña borrada: " + a.nombre);
+  }
+  async function borrar(lista) {
+    if (!lista.length) return;
+    if (!confirm(`¿Borrar ${lista.length} alumno(s) PARA SIEMPRE, con sus resultados?\nSi solo quieres que ya no entren, usa "Cerrar".`)) return;
+    const { error } = await sb.rpc("borrar_alumnos", { p_ids: lista.map(a => a.id) });
+    if (error) return aviso(Aula.mensajeError(error), false);
+    aviso(`${lista.length} alumno(s) borrados`); recargar();
+  }
+  async function abrirCerrar(activo) {
+    const v = visibles(); if (!v.length) return;
+    if (!confirm(`¿${activo ? "Abrir" : "Cerrar"} el acceso de ${v.length} alumno(s)?`)) return;
+    const { error } = await sb.from("alumnos").update({ activo }).in("id", v.map(a => a.id));
+    if (error) return aviso(Aula.mensajeError(error), false);
+    v.forEach(a => a.activo = activo); pintarAlumnos(); aviso(`Acceso ${activo ? "abierto" : "cerrado"} para ${v.length} alumno(s)`);
+  }
+  $("btnCerrarGrupo").onclick = () => abrirCerrar(false);
+  $("btnAbrirGrupo").onclick = () => abrirCerrar(true);
+  $("btnBorrarGrupo").onclick = () => borrar(visibles());
+
+  // ---------------- agregar lista ----------------
+  function revisarLista() {
+    revisados = [];
+    const cuentasDB = new Set(alumnos.filter(a => a.cuenta).map(a => a.cuenta));
+    const vistas = new Set();
+    const nombresDB = new Set(alumnos.map(a => (a.escuela + "|" + a.grupo + "|" + a.nombre).toLowerCase()));
+    const lineas = $("txtLista").value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    for (const l of lineas) {
+      const c = l.split(/[,\t;]/).map(x => x.trim());
+      if (/^escuela$/i.test(c[0])) continue;
+      const [escuela = "", nombre = "", cuenta = "", grupoTxt = "", nivelTxt = ""] = c;
+      const nivel = NIVELES.find(n => n.toLowerCase() === nivelTxt.toLowerCase()) || nivelTxt;
+      const esUni = !!cuenta || /universidad/i.test(escuela);
+      const grupo = grupoTxt || (esUni ? "" : nivel);
+      const problemas = [];
+      if (!escuela) problemas.push("falta escuela");
+      if (!nombre) problemas.push("falta nombre");
+      if (!NIVELES.includes(nivel)) problemas.push("nivel no válido");
+      if (esUni) {
+        if (!cuenta) problemas.push("falta número de cuenta");
+        if (!grupoTxt) problemas.push("falta grupo");
+        if (nombre.split(/\s+/).length < 2) problemas.push("falta nombre completo");
+        if (cuentasDB.has(cuenta)) problemas.push("esa cuenta ya existe");
+        if (vistas.has(cuenta)) problemas.push("cuenta repetida en la lista");
+        vistas.add(cuenta);
+      } else if (nombresDB.has((escuela + "|" + grupo + "|" + nombre).toLowerCase())) problemas.push("ya existe en ese grupo");
+      revisados.push({ escuela, nombre, nombre_corto: corto(nombre, esUni), cuenta: cuenta || null, grupo, nivel, problemas });
+    }
+    const tb = $("tLista"); tb.textContent = "";
+    revisados.forEach((r, i) => {
+      const tr = el("tr");
+      [i + 1, r.escuela, r.nombre, r.nombre_corto, r.cuenta || "—", r.grupo, r.nivel].forEach(x => tr.append(el("td", x)));
+      tr.append(el("td", r.problemas.length ? "✘ " + r.problemas.join(", ") : "✔ bien", r.problemas.length ? "no" : "si"));
+      tb.append(tr);
+    });
+    const buenos = revisados.filter(r => !r.problemas.length).length;
+    $("btnGuardarLista").disabled = !buenos;
+    $("btnGuardarLista").textContent = `Guardar ${buenos} alumno(s)`;
+  }
+  $("btnRevisar").onclick = revisarLista;
+  $("btnGuardarLista").onclick = async () => {
+    const buenos = revisados.filter(r => !r.problemas.length).map(({ problemas, ...r }) => r);
+    $("btnGuardarLista").disabled = true;
+    const { error } = await sb.from("alumnos").insert(buenos);
+    if (error) { $("btnGuardarLista").disabled = false; return aviso(Aula.mensajeError(error), false); }
+    aviso(`${buenos.length} alumno(s) guardados`); $("txtLista").value = ""; $("tLista").textContent = ""; recargar();
+  };
+
+  // ---------------- tareas ----------------
+  function pintarTareas() {
+    const tb = $("tTareas"); tb.textContent = "";
+    for (const t of tareas) {
+      const tr = el("tr");
+      const ap = ((C.APPS || {})[t.nivel] || []).find(a => a.id === t.app);
+      tr.append(el("td", t.titulo), el("td", `${t.grupo} · ${t.nivel} — ${t.escuela}`), el("td", ap ? ap.titulo : t.app),
+        el("td", t.prefijo ? t.prefijo.replace(" ·", "").replace("L", "") : "todas"), el("td", fecha(t.fecha_limite)));
+      const acc = el("td");
+      const v = el("button", "📊 Ver entregas", "chico"); v.onclick = () => { $("rTarea").value = t.id; document.querySelector('[data-p="pReporte"]').click(); verReporte(); };
+      const d = el("button", "🗑", "chico peligro"); d.onclick = async () => {
+        if (!confirm("¿Borrar esta tarea? (los resultados de los alumnos no se borran)")) return;
+        const { error } = await sb.from("tareas").delete().eq("id", t.id); if (error) return aviso(Aula.mensajeError(error), false); recargar();
+      };
+      acc.append(v, " ", d); tr.append(acc); tb.append(tr);
+    }
+  }
+  $("btnCrearTarea").onclick = async () => {
+    const [escuela, grupo, nivel] = ($("tGrupo").value || "").split(" | ");
+    const lec = $("tLeccion").value.trim();
+    if (!escuela) return aviso("Elige un grupo", false);
+    if (!$("tApp").value) return aviso("Ese nivel no tiene aplicaciones", false);
+    if (!$("tFecha").value) return aviso("Pon la fecha de entrega", false);
+    const titulo = $("tTitulo").value.trim() || (lec ? `Lección ${lec}: todas las actividades con todas las estrellas` : "Todas las actividades");
+    const { error } = await sb.from("tareas").insert({ escuela, grupo, nivel, titulo, app: $("tApp").value,
+      prefijo: lec ? `L${lec} ·` : "", fecha_limite: new Date($("tFecha").value).toISOString() });
+    if (error) return aviso(Aula.mensajeError(error), false);
+    $("tTitulo").value = ""; $("tLeccion").value = ""; aviso("Tarea creada. Los alumnos la ven al entrar."); recargar();
+  };
+
+  // ---------------- reporte ----------------
+  let ultimoReporte = [];
+  async function resultadosDe(ids, app) {
+    if (!ids.length) return [];
+    return todo(() => sb.from("resultados").select("alumno_id,actividad,estrellas,max_estrellas,segundos,errores,completo,creado")
+      .eq("app", app).in("alumno_id", ids));
+  }
+  function mejores(res) { // por alumno y actividad: más estrellas, luego menos tiempo
+    const m = new Map();
+    for (const r of res) {
+      if (!r.completo) continue;
+      const k = r.alumno_id + "|" + r.actividad, b = m.get(k);
+      if (!b || (r.estrellas ?? 0) > (b.estrellas ?? 0) || ((r.estrellas ?? 0) === (b.estrellas ?? 0) && (r.segundos ?? 1e9) < (b.segundos ?? 1e9))) m.set(k, r);
+    }
+    return m;
+  }
+  async function verReporte() {
+    const t = tareas.find(x => String(x.id) === $("rTarea").value); if (!t) return;
+    const grupo = alumnos.filter(a => a.escuela === t.escuela && a.grupo === t.grupo && a.nivel === t.nivel);
+    let res;
+    try { res = await resultadosDe(grupo.map(a => a.id), t.app); } catch (e) { return aviso(Aula.mensajeError(e), false); }
+    res = res.filter(r => new Date(r.creado) <= new Date(t.fecha_limite) &&
+      (!t.prefijo || r.actividad.startsWith(t.prefijo)) && (!t.actividades.length || t.actividades.includes(r.actividad)));
+    const best = mejores(res);
+    const actividades = t.actividades.length ? t.actividades : [...new Set(res.filter(r => r.completo).map(r => r.actividad))].sort();
+    const maxPor = {}; for (const r of res) if (r.max_estrellas) maxPor[r.actividad] = Math.max(maxPor[r.actividad] || 0, r.max_estrellas);
+    const maxTotal = actividades.reduce((s, a) => s + (maxPor[a] || 0), 0);
+    ultimoReporte = grupo.map(a => {
+      let hechas = 0, est = 0, seg = 0;
+      for (const ac of actividades) { const b = best.get(a.id + "|" + ac); if (b) { hechas++; est += b.estrellas || 0; seg += Number(b.segundos || 0); } }
+      const completa = actividades.length > 0 && hechas === actividades.length && est >= maxTotal;
+      return { nombre: a.nombre, cuenta: a.cuenta || "", entro: a.ultimo_ingreso ? fecha(a.ultimo_ingreso) : "nunca", hechas, total: actividades.length,
+               est, maxTotal, seg, completa };
+    }).sort((x, y) => (y.completa - x.completa) || (y.est - x.est) || (x.seg - y.seg));
+    const tb = $("tReporte"); tb.textContent = "";
+    for (const r of ultimoReporte) {
+      const tr = el("tr");
+      tr.append(el("td", r.nombre + (r.cuenta ? ` (${r.cuenta})` : "")),
+        el("td", r.entro === "nunca" ? "✘ nunca entró" : "✔ " + r.entro, r.entro === "nunca" ? "no" : "si"),
+        el("td", `${r.hechas} de ${r.total}`), el("td", `${r.est} de ${r.maxTotal} ⭐`),
+        el("td", r.hechas ? Aula.formatoTiempo(r.seg) : "—"),
+        el("td", r.completa ? "✔ completa" : "✘ incompleta", r.completa ? "si" : "no"));
+      tb.append(tr);
+    }
+    const c = ultimoReporte.filter(r => r.completa).length, n = ultimoReporte.filter(r => r.entro === "nunca").length;
+    $("rResumen").textContent = `${t.titulo} · entrega ${fecha(t.fecha_limite)} · ${c} de ${ultimoReporte.length} completas · ${n} nunca han entrado` +
+      (t.actividades.length ? "" : ` · se cuentan las ${actividades.length} actividades que ya hizo alguien del grupo`);
+  }
+  $("btnVerReporte").onclick = verReporte;
+  $("btnExcelReporte").onclick = () => {
+    if (!ultimoReporte.length) return aviso("Primero aprieta 'Ver reporte'", false);
+    excel("reporte_tarea.csv", [["Alumno", "Cuenta", "Entró", "Actividades hechas", "Total", "Estrellas", "Estrellas posibles", "Tiempo (seg)", "Completa a tiempo"],
+      ...ultimoReporte.map(r => [r.nombre, r.cuenta, r.entro, r.hechas, r.total, r.est, r.maxTotal, Math.round(r.seg), r.completa ? "sí" : "no"])]);
+  };
+
+  // ---------------- resultados sueltos ----------------
+  let ultimaTabla = [];
+  $("btnVerResultados").onclick = async () => {
+    const [escuela, grupo, nivel] = ($("xGrupo").value || "").split(" | ");
+    const app = $("xApp").value; if (!escuela || !app) return;
+    const gr = alumnos.filter(a => a.escuela === escuela && a.grupo === grupo && a.nivel === nivel);
+    let res; try { res = await resultadosDe(gr.map(a => a.id), app); } catch (e) { return aviso(Aula.mensajeError(e), false); }
+    const best = mejores(res);
+    const acts = [...new Set(res.map(r => r.actividad))].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+    const h = $("hResultados"); h.textContent = ""; const trh = el("tr"); trh.append(el("th", "Alumno")); acts.forEach(a => trh.append(el("th", a))); h.append(trh);
+    const tb = $("tResultados"); tb.textContent = ""; ultimaTabla = [["Alumno", ...acts]];
+    for (const a of gr) {
+      const tr = el("tr"); tr.append(el("td", a.nombre)); const fila = [a.nombre];
+      for (const ac of acts) {
+        const b = best.get(a.id + "|" + ac);
+        const txt = b ? `${b.estrellas ?? "-"}⭐ · ${Aula.formatoTiempo(b.segundos)}` : "—";
+        tr.append(el("td", txt)); fila.push(b ? `${b.estrellas ?? ""} estrellas / ${Math.round(b.segundos || 0)} s` : "");
+      }
+      tb.append(tr); ultimaTabla.push(fila);
+    }
+    if (!acts.length) tb.append(el("tr", "Todavía no hay resultados de esta app en este grupo."));
+  };
+  $("btnExcelResultados").onclick = () => ultimaTabla.length > 1 ? excel("resultados.csv", ultimaTabla) : aviso("Primero aprieta 'Ver'", false);
+
+  function excel(nombre, filas) {
+    const csv = filas.map(f => f.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+    a.download = nombre; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  iniciar();
+})();
+</script>
+</body>
+</html>

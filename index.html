@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula Alonso Laoshi</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>学</text></svg>">
+<style>
+  :root { --rojo:#8b1a1a; --rojo2:#b3261e; --oro:#d4a017; --crema:#fff8ec; --tinta:#3a1a1a; --gris:#8a7660; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--tinta);
+         background:radial-gradient(circle at 20% 0%,#fff3d6 0,#fff8ec 45%,#f7e6c8 100%); }
+  header { background:linear-gradient(90deg,var(--rojo),var(--rojo2)); color:#fff; padding:14px 18px; display:flex; align-items:center; gap:12px;
+           border-bottom:4px solid var(--oro); }
+  header .sello { width:42px; height:42px; border-radius:10px; background:var(--oro); color:var(--rojo); display:grid; place-items:center;
+                  font:900 26px "Noto Serif SC","SimSun",serif; }
+  header h1 { margin:0; font-size:19px; letter-spacing:.3px; }
+  header small { display:block; color:#ffe2a0; font-weight:500; font-size:13px; }
+  header .der { margin-left:auto; }
+  main { max-width:760px; margin:0 auto; padding:22px 16px 60px; }
+  .tarjeta { background:#fff; border:1px solid #ecd9b0; border-radius:18px; padding:22px; box-shadow:0 6px 24px #8b1a1a14; }
+  h2 { margin:0 0 6px; color:var(--rojo); font-size:22px; }
+  .sub { color:var(--gris); margin:0 0 18px; }
+  .botones { display:grid; gap:10px; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  button, .boton { font:inherit; cursor:pointer; border:2px solid #ecd9b0; background:#fffdf8; color:var(--tinta); border-radius:14px;
+                   padding:14px 16px; text-align:left; font-weight:650; transition:.15s; text-decoration:none; display:block; }
+  button:hover, .boton:hover { border-color:var(--oro); background:#fff6df; transform:translateY(-1px); }
+  .principal { background:var(--rojo); color:#fff; border-color:var(--rojo); text-align:center; width:100%; font-size:17px; }
+  .principal:hover { background:var(--rojo2); border-color:var(--rojo2); }
+  .principal:disabled { opacity:.55; cursor:wait; }
+  .link { border:0; background:none; color:var(--rojo); padding:6px 0; font-weight:600; text-decoration:underline; }
+  .link:hover { background:none; transform:none; }
+  label { display:block; font-weight:650; margin:14px 0 6px; }
+  input { font:inherit; width:100%; padding:13px 14px; border:2px solid #e3cfa5; border-radius:12px; background:#fffdf8; font-size:18px; }
+  input:focus { outline:none; border-color:var(--oro); }
+  .error { background:#fde8e6; color:#8b1a1a; border-radius:10px; padding:10px 12px; margin-top:12px; display:none; }
+  .ok { background:#e9f6e9; color:#1f5e2a; border-radius:10px; padding:10px 12px; margin-top:12px; }
+  .grupo-titulo { margin:18px 0 8px; font-weight:800; color:var(--gris); font-size:14px; text-transform:uppercase; letter-spacing:.6px; }
+  .nombre { display:flex; justify-content:space-between; align-items:center; }
+  .nombre .estado { font-size:12px; color:var(--gris); font-weight:500; }
+  .app { display:flex; gap:14px; align-items:center; padding:16px; }
+  .app .ico { width:52px; height:52px; flex:none; border-radius:12px; background:var(--rojo); color:var(--oro); display:grid; place-items:center;
+              font:900 28px "Noto Serif SC","SimSun",system-ui,serif; }
+  .tarea { border-left:5px solid var(--oro); background:#fffaf0; border-radius:10px; padding:10px 14px; margin:8px 0; }
+  .tarea.vence { border-left-color:var(--rojo2); }
+  .tarea .fecha { color:var(--gris); font-size:14px; }
+  .oculto { display:none !important; }
+  .centro { text-align:center; }
+  .paso { color:var(--gris); font-size:14px; margin-bottom:6px; }
+  footer { text-align:center; color:var(--gris); font-size:13px; margin-top:28px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="sello">学</div>
+  <div><h1>Aula Alonso Laoshi</h1><small>Aprende chino con Alonso Laoshi</small></div>
+  <div class="der"><button id="btnSalir" class="link oculto" style="color:#ffe2a0">Salir</button></div>
+</header>
+
+<main>
+  <!-- cargando -->
+  <section id="vCargando" class="tarjeta centro"><p>Cargando…</p></section>
+
+  <!-- 1. escuela -->
+  <section id="vEscuela" class="tarjeta oculto">
+    <h2>¡Bienvenido! 你好！</h2>
+    <p class="sub">¿Dónde tomas clase de chino?</p>
+    <div id="listaEscuelas" class="botones"></div>
+    <div id="errEscuela" class="error"></div>
+  </section>
+
+  <!-- 2a. número de cuenta -->
+  <section id="vCuenta" class="tarjeta oculto">
+    <div class="paso" data-escuela></div>
+    <h2>Escribe tu número de cuenta</h2>
+    <form id="fCuenta">
+      <label for="inCuenta">Número de cuenta</label>
+      <input id="inCuenta" inputmode="numeric" autocomplete="username" required>
+      <div id="errCuenta" class="error"></div>
+      <p><button class="principal" id="btnCuenta">Continuar</button></p>
+    </form>
+    <button class="link" data-volver>← Cambiar de escuela</button>
+  </section>
+
+  <!-- 2b. lista de nombres -->
+  <section id="vNombres" class="tarjeta oculto">
+    <div class="paso" data-escuela></div>
+    <h2>Busca tu nombre</h2>
+    <p class="sub">Toca tu nombre (o el de tu hijo o hija).</p>
+    <div id="listaNombres"></div>
+    <div id="errNombres" class="error"></div>
+    <p><button class="link" data-volver>← Cambiar de escuela</button></p>
+  </section>
+
+  <!-- 3. contraseña -->
+  <section id="vClave" class="tarjeta oculto">
+    <div class="paso" id="clavePara"></div>
+    <h2 id="claveTitulo">Escribe tu contraseña</h2>
+    <p class="sub" id="claveSub"></p>
+    <form id="fClave">
+      <label for="inClave">Contraseña</label>
+      <input id="inClave" type="password" minlength="6" required>
+      <div id="bloqueRepetir" class="oculto">
+        <label for="inClave2">Escríbela otra vez</label>
+        <input id="inClave2" type="password" minlength="6">
+      </div>
+      <p style="margin:8px 0 0"><label style="display:inline;font-weight:500"><input type="checkbox" id="verClave" style="width:auto"> Ver contraseña</label></p>
+      <div id="errClave" class="error"></div>
+      <p><button class="principal" id="btnClave">Entrar</button></p>
+    </form>
+    <button class="link" data-volver>← Regresar</button>
+  </section>
+
+  <!-- 4. inicio del alumno -->
+  <section id="vInicio" class="oculto">
+    <div class="tarjeta">
+      <h2 id="hola"></h2>
+      <p class="sub" id="datosAlumno"></p>
+      <div id="tareas"></div>
+      <div class="grupo-titulo">Tus aplicaciones</div>
+      <div id="misApps" class="botones" style="grid-template-columns:1fr"></div>
+      <p id="sinApps" class="sub oculto">Todavía no hay aplicaciones para tu nivel. Pregúntale a tu maestro.</p>
+    </div>
+  </section>
+
+  <footer>Instituto Alonso Laoshi · <a href="panel.html" style="color:inherit">Maestro</a></footer>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="aula.js"></script>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const vistas = ["vCargando", "vEscuela", "vCuenta", "vNombres", "vClave", "vInicio"];
+  const estado = { escuela: null, usaCuenta: false, alumnoId: null, nombre: "", tieneClave: false, anterior: "vEscuela" };
+
+  function ver(id) {
+    vistas.forEach(v => $(v).classList.toggle("oculto", v !== id));
+    $("btnSalir").classList.toggle("oculto", id !== "vInicio");
+    document.querySelectorAll("[data-escuela]").forEach(e => e.textContent = estado.escuela || "");
+    window.scrollTo(0, 0);
+  }
+  function error(id, msg) { const e = $(id); e.textContent = msg || ""; e.style.display = msg ? "block" : "none"; }
+  function boton(texto, extra) {
+    const b = document.createElement("button"); b.type = "button";
+    const s = document.createElement("span"); s.textContent = texto; b.append(s);
+    if (extra) { const x = document.createElement("span"); x.className = "estado"; x.textContent = extra; b.append(x); b.classList.add("nombre"); }
+    return b;
+  }
+
+  async function mostrarEscuelas() {
+    ver("vEscuela"); error("errEscuela");
+    const cont = $("listaEscuelas"); cont.textContent = "Cargando…";
+    try {
+      const lista = await Aula.escuelas();
+      cont.textContent = "";
+      if (!lista.length) { cont.textContent = "Todavía no hay alumnos registrados."; return; }
+      for (const e of lista) {
+        const b = boton(e.escuela);
+        b.onclick = () => elegirEscuela(e.escuela, e.usa_cuenta);
+        cont.append(b);
+      }
+    } catch (e) { cont.textContent = ""; error("errEscuela", Aula.mensajeError(e)); }
+  }
+
+  async function elegirEscuela(nombre, usaCuenta) {
+    estado.escuela = nombre; estado.usaCuenta = usaCuenta;
+    try { localStorage.setItem("aula-escuela", nombre); } catch (e) {}
+    if (usaCuenta) { ver("vCuenta"); $("inCuenta").value = ""; error("errCuenta"); setTimeout(() => $("inCuenta").focus(), 50); return; }
+    ver("vNombres"); error("errNombres");
+    const cont = $("listaNombres"); cont.textContent = "Cargando…";
+    try {
+      const lista = await Aula.listaNombres(nombre);
+      cont.textContent = "";
+      let grupo = null, caja = null;
+      for (const a of lista) {
+        if (a.grupo !== grupo) {
+          grupo = a.grupo;
+          const t = document.createElement("div"); t.className = "grupo-titulo"; t.textContent = grupo || "Alumnos";
+          caja = document.createElement("div"); caja.className = "botones";
+          cont.append(t, caja);
+        }
+        const b = boton(a.nombre, a.tiene_contrasena ? "🔒" : "primera vez");
+        b.onclick = () => pedirClave(a.id, a.nombre, a.tiene_contrasena, "vNombres");
+        caja.append(b);
+      }
+      if (!lista.length) cont.textContent = "No hay alumnos en esta escuela.";
+    } catch (e) { cont.textContent = ""; error("errNombres", Aula.mensajeError(e)); }
+  }
+
+  $("fCuenta").onsubmit = async (ev) => {
+    ev.preventDefault(); error("errCuenta");
+    const n = $("inCuenta").value.trim();
+    if (!n) return;
+    $("btnCuenta").disabled = true;
+    try {
+      const r = await Aula.buscarCuenta(n);
+      if (!r) { error("errCuenta", "No encuentro ese número de cuenta. Revísalo o pregúntale a tu maestro."); return; }
+      pedirClave(r.id, "Cuenta " + n, r.tiene_contrasena, "vCuenta");
+    } catch (e) { error("errCuenta", Aula.mensajeError(e)); }
+    finally { $("btnCuenta").disabled = false; }
+  };
+
+  function pedirClave(id, nombre, tieneClave, anterior) {
+    Object.assign(estado, { alumnoId: id, nombre, tieneClave, anterior });
+    ver("vClave"); error("errClave");
+    $("clavePara").textContent = estado.escuela + " · " + nombre;
+    $("inClave").value = ""; $("inClave2").value = "";
+    $("bloqueRepetir").classList.toggle("oculto", tieneClave);
+    $("inClave2").required = !tieneClave;
+    $("inClave").autocomplete = tieneClave ? "current-password" : "new-password";
+    if (tieneClave) {
+      $("claveTitulo").textContent = "Escribe tu contraseña";
+      $("claveSub").textContent = "Si la olvidaste, pídele a tu maestro que la borre.";
+      $("btnClave").textContent = "Entrar";
+    } else {
+      $("claveTitulo").textContent = "Es tu primera vez: inventa tu contraseña";
+      $("claveSub").textContent = "Mínimo 6 letras o números. Apúntala en un lugar seguro: la vas a usar siempre.";
+      $("btnClave").textContent = "Crear mi contraseña y entrar";
+    }
+    setTimeout(() => $("inClave").focus(), 50);
+  }
+
+  $("verClave").onchange = (e) => { const t = e.target.checked ? "text" : "password"; $("inClave").type = t; $("inClave2").type = t; };
+
+  $("fClave").onsubmit = async (ev) => {
+    ev.preventDefault(); error("errClave");
+    const c = $("inClave").value;
+    if (c.length < 6) return error("errClave", "La contraseña debe tener al menos 6 letras o números.");
+    if (!estado.tieneClave && c !== $("inClave2").value) return error("errClave", "Las dos contraseñas no son iguales.");
+    $("btnClave").disabled = true;
+    try {
+      const yo = estado.tieneClave ? await Aula.entrar(estado.alumnoId, c) : await Aula.crearContrasena(estado.alumnoId, c);
+      if (!yo) { await Aula.salir(); return error("errClave", "Tu acceso está cerrado. Pregúntale a tu maestro."); }
+      mostrarInicio();
+    } catch (e) { error("errClave", Aula.mensajeError(e)); }
+    finally { $("btnClave").disabled = false; }
+  };
+
+  document.querySelectorAll("[data-volver]").forEach(b => b.onclick = () => {
+    if (b.closest("#vClave")) { estado.anterior === "vCuenta" ? ver("vCuenta") : elegirEscuela(estado.escuela, false); }
+    else mostrarEscuelas();
+  });
+
+  async function mostrarInicio() {
+    const a = Aula.alumno;
+    ver("vInicio");
+    $("hola").textContent = "¡Hola, " + a.nombre_corto + "! 你好！";
+    $("datosAlumno").textContent = [a.escuela, a.grupo, a.nivel].filter(Boolean).join(" · ");
+    const apps = Aula.appsDeMiNivel();
+    const cont = $("misApps"); cont.textContent = "";
+    for (const ap of apps) {
+      const l = document.createElement("a"); l.className = "boton app"; l.href = ap.url || ("abrir.html?app=" + encodeURIComponent(ap.id));
+      const i = document.createElement("div"); i.className = "ico"; i.textContent = ap.icono || "学";
+      const t = document.createElement("div");
+      const t1 = document.createElement("div"); t1.textContent = ap.titulo;
+      const t2 = document.createElement("div"); t2.className = "sub"; t2.style.margin = "0"; t2.textContent = "Entrar →";
+      t.append(t1, t2); l.append(i, t); cont.append(l);
+    }
+    $("sinApps").classList.toggle("oculto", apps.length > 0);
+    Aula.mandarPendientes().catch(() => {});
+    // tareas
+    const caja = $("tareas"); caja.textContent = "";
+    try {
+      const tareas = await Aula.misTareas();
+      if (tareas.length) {
+        const t = document.createElement("div"); t.className = "grupo-titulo"; t.textContent = "📌 Tus tareas"; caja.append(t);
+      }
+      for (const ta of tareas) {
+        const d = document.createElement("div"); d.className = "tarea";
+        const fecha = new Date(ta.fecha_limite);
+        const horas = (fecha - new Date()) / 36e5;
+        if (horas < 48) d.classList.add("vence");
+        const n = document.createElement("div"); n.style.fontWeight = "700"; n.textContent = ta.titulo;
+        const f = document.createElement("div"); f.className = "fecha";
+        const cuando = fecha.toLocaleString("es-MX", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+        f.textContent = (horas < 0 ? "Ya venció: " : "Entrega: ") + cuando + " · llevas " + ta.hechas + (ta.total ? " de " + ta.total : "") + " actividades";
+        d.append(n, f); caja.append(d);
+      }
+    } catch (e) {}
+  }
+
+  $("btnSalir").onclick = async () => { await Aula.salir(); await mostrarEscuelas(); await irAUltimaEscuela(); };
+
+  async function irAUltimaEscuela() {
+    const ultima = localStorage.getItem("aula-escuela");
+    if (!ultima) return;
+    const lista = await Aula.escuelas();
+    const e = lista.find(x => x.escuela === ultima);
+    if (e) elegirEscuela(e.escuela, e.usa_cuenta);
+  }
+
+  (async () => {
+    try {
+      const yo = await Aula.cargarYo();
+      if (yo) return mostrarInicio();
+      await mostrarEscuelas();
+      await irAUltimaEscuela();
+    } catch (e) {
+      ver("vEscuela"); error("errEscuela", Aula.mensajeError(e));
+    }
+  })();
+})();
+</script>
+</body>
+</html>

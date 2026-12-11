@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abriendo… · Aula Alonso Laoshi</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:17px system-ui,sans-serif;background:#fff8ec;color:#8b1a1a}</style>
+</head><body><p>Abriendo tu aplicación…</p>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="aula.js"></script>
+<script>
+// Revisa que el alumno haya entrado y que la app sea de su nivel; luego abre la app.
+(async () => {
+  const id = new URLSearchParams(location.search).get("app");
+  const yo = await Aula.protegerApp(id);
+  if (!yo) return;
+  const app = (AULA_CONFIG.APPS[yo.nivel] || []).find(a => a.id === id);
+  if (app && app.url) location.replace(app.url);
+  else if (app && app.enlace) location.replace(app.enlace);
+  else location.replace("index.html");
+})();
+</script></body></html>
