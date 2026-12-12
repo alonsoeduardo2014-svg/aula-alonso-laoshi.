@@ -786,7 +786,7 @@ renderAll();start(cur.dlg?'d':'t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
