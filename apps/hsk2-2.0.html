@@ -542,7 +542,7 @@ function gMemorama(){
   let open=[],lock=false,errs=0,pairs=0;const seen=new Set();
   const mate=i=>cards.findIndex((c,j)=>j!==i&&c.p===cards[i].p);
   stage.innerHTML=`<h3>Memorama</h3><p class="sub">Encuentra cada carácter con su significado. ${P} parejas.</p>
-  <p class="sub" style="margin-top:-4px">Fallar con cartas nuevas <b>no cuenta</b>. Solo cuenta si ya habías visto la pareja. <b>★★★</b> con 2 errores o menos · <b>★★</b> hasta 5 · siempre ganas <b>★</b></p>
+  <p class="sub" style="margin-top:-4px">Fallar con cartas nuevas <b>no cuenta</b>. Solo cuenta si ya habías visto la pareja. <b>★★★</b> con 8 errores o menos · <b>★★</b> hasta 10 · siempre ganas <b>★</b></p>
   <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}"><span class="back">学</span></button>`).join('')}</div>
   <div class="row"><span class="count" id="tries">Errores: 0</span><span class="count" id="pairs">Parejas: 0 / ${P}</span></div>`;
   const els=[...stage.querySelectorAll('.mc')];
@@ -556,8 +556,8 @@ function gMemorama(){
       if(cards[a].p===cards[b].p&&cards[a].type!==cards[b].type){
         [a,b].forEach(k=>els[k].classList.add('done','open'));
         say(cards[a].w[0]);pairs++;$('#pairs').textContent=`Parejas: ${pairs} / ${P}`;
-        if(pairs===P)setTimeout(()=>{const s=errs<=2?3:errs<=5?2:1;const ss=st(cur.id);ss.mt=(ss.mt||0)+s;award('m',s);celebrate();
-          const hint=s===3?'¡Perfecto!':`Con ${s===2?'2':'5'} errores o menos sacas ${s===2?'★★★':'★★'}.`;
+        if(pairs===P)setTimeout(()=>{const s=errs<=8?3:errs<=10?2:1;const ss=st(cur.id);ss.mt=(ss.mt||0)+s;award('m',s);celebrate();
+          const hint=s===3?'¡Perfecto!':`Con ${s===2?'8':'10'} errores o menos sacas ${s===2?'★★★':'★★'}.`;
           stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(s)}</div><p class="msg">${msgFor(s)}</p><p>Ganaste <b>${s} ★</b> en esta ronda (${errs} ${errs===1?'error':'errores'}). ${hint}</p><p>Llevas <b>${ss.mt} ★</b> jugando memorama en esta lección.</p><div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`},700);
       }else{
         if(seen.has(mate(a))||(seen.has(a)&&seen.has(b))){errs++;$('#tries').textContent='Errores: '+errs}

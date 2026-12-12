@@ -143,7 +143,7 @@ Instituto Alonso Laoshi, Diego, , Niños HSK1 3.0, HSK1 3.0"></textarea>
       <button id="btnVerResultados" class="prin">Ver</button>
       <button id="btnExcelResultados">⬇ Bajar a Excel</button>
     </div>
-    <p class="nota">Mejor resultado de cada alumno en cada actividad (estrellas · tiempo).</p>
+    <p class="nota">Lugar de cada alumno en cada actividad: gana el más rápido; si empatan, el de más estrellas.</p>
     <div class="tabla"><table><thead id="hResultados"></thead><tbody id="tResultados"></tbody></table></div>
   </div>
 </section>
@@ -399,12 +399,17 @@ Instituto Alonso Laoshi, Diego, , Niños HSK1 3.0, HSK1 3.0"></textarea>
     return todo(() => sb.from("resultados").select("alumno_id,actividad,estrellas,max_estrellas,segundos,errores,completo,creado")
       .eq("app", app).in("alumno_id", ids));
   }
-  function mejores(res) { // por alumno y actividad: más estrellas, luego menos tiempo
+  // gana el más rápido; si empatan en tiempo, el que tiene más estrellas
+  function mejorQue(r, b) {
+    const tr = r.segundos ?? 1e9, tb = b.segundos ?? 1e9;
+    return tr < tb || (tr === tb && (r.estrellas ?? 0) > (b.estrellas ?? 0));
+  }
+  function mejores(res) { // por alumno y actividad: menos tiempo, luego más estrellas
     const m = new Map();
     for (const r of res) {
       if (!r.completo) continue;
       const k = r.alumno_id + "|" + r.actividad, b = m.get(k);
-      if (!b || (r.estrellas ?? 0) > (b.estrellas ?? 0) || ((r.estrellas ?? 0) === (b.estrellas ?? 0) && (r.segundos ?? 1e9) < (b.segundos ?? 1e9))) m.set(k, r);
+      if (!b || mejorQue(r, b)) m.set(k, r);
     }
     return m;
   }
@@ -458,12 +463,19 @@ Instituto Alonso Laoshi, Diego, , Niños HSK1 3.0, HSK1 3.0"></textarea>
     const acts = [...new Set(res.map(r => r.actividad))].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
     const h = $("hResultados"); h.textContent = ""; const trh = el("tr"); trh.append(el("th", "Alumno")); acts.forEach(a => trh.append(el("th", a))); h.append(trh);
     const tb = $("tResultados"); tb.textContent = ""; ultimaTabla = [["Alumno", ...acts]];
+    // lugar de cada alumno en cada actividad
+    const lugar = new Map(), med = ["🥇", "🥈", "🥉"];
+    for (const ac of acts) {
+      const lista = gr.map(a => best.get(a.id + "|" + ac)).filter(Boolean)
+        .sort((x, y) => mejorQue(x, y) ? -1 : mejorQue(y, x) ? 1 : 0);
+      lista.forEach((r, i) => lugar.set(r.alumno_id + "|" + ac, i + 1));
+    }
     for (const a of gr) {
       const tr = el("tr"); tr.append(el("td", a.nombre)); const fila = [a.nombre];
       for (const ac of acts) {
-        const b = best.get(a.id + "|" + ac);
-        const txt = b ? `${b.estrellas ?? "-"}⭐ · ${Aula.formatoTiempo(b.segundos)}` : "—";
-        tr.append(el("td", txt)); fila.push(b ? `${b.estrellas ?? ""} estrellas / ${Math.round(b.segundos || 0)} s` : "");
+        const b = best.get(a.id + "|" + ac), n = lugar.get(a.id + "|" + ac);
+        const txt = b ? `${med[n - 1] || n + "°"} ${Aula.formatoTiempo(b.segundos)} · ${b.estrellas ?? "-"}⭐` : "—";
+        tr.append(el("td", txt)); fila.push(b ? `${n}° lugar / ${Math.round(b.segundos || 0)} s / ${b.estrellas ?? ""} estrellas` : "");
       }
       tb.append(tr); ultimaTabla.push(fila);
     }
