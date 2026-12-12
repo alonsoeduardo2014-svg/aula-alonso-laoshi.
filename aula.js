@@ -89,8 +89,11 @@
       alumno = null;
     },
 
+    // Una app puede ser solo para ciertas escuelas: escuelas: ["Instituto Alonso Laoshi"]
+    paraMi(a, yo) { return !a.escuelas || (yo && a.escuelas.includes(yo.escuela)); },
+
     appsDeMiNivel() {
-      return (alumno && (C.APPS || {})[alumno.nivel]) || [];
+      return ((alumno && (C.APPS || {})[alumno.nivel]) || []).filter(a => Aula.paraMi(a, alumno));
     },
 
     misTareas: () => rpc("mis_tareas"),
@@ -101,7 +104,7 @@
       const volver = () => { location.href = (location.pathname.includes("/apps/") ? "../" : "./") + "index.html"; };
       try {
         const yo = await Aula.cargarYo();
-        const permitida = yo && ((C.APPS || {})[yo.nivel] || []).some(a => a.id === appId);
+        const permitida = yo && ((C.APPS || {})[yo.nivel] || []).some(a => a.id === appId && Aula.paraMi(a, yo));
         if (!permitida) return volver();
         document.documentElement.style.visibility = "";
         Aula._barra();

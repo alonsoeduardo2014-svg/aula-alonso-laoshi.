@@ -12,10 +12,12 @@ window.AULA_CONFIG = {
   //   url    = cuando la app ya vive dentro del Aula (apps/xxx.html); ahí guarda estrellas y tiempos
   APPS: {
     "HSK1 3.0": [
-      { id: "hsk1-3.0", titulo: "HSK1 (3.0)", icono: "1", enlace: "https://claude.ai/artifact/Eo4FP3UHkdTTzVfWV1UYgP", url: "apps/hsk1-3.0.html" }
+      { id: "hsk1-3.0", titulo: "HSK1 (3.0)", icono: "1", enlace: "https://claude.ai/artifact/Eo4FP3UHkdTTzVfWV1UYgP", url: "apps/hsk1-3.0.html" },
+      { id: "hsk1-2.0", titulo: "HSK1 (2.0) · práctica extra", icono: "1", enlace: "https://claude.ai/artifact/XZSiCYm4KAm34aBTGpE87p", url: "apps/hsk1-2.0.html", escuelas: ["Instituto Alonso Laoshi"] }
     ],
     "HSK2 3.0": [
-      { id: "hsk2-3.0", titulo: "HSK2 (3.0)", icono: "2", enlace: "https://claude.ai/artifact/5EsafDTxAvSriiTZzCgQBe", url: "apps/hsk2-3.0.html" }
+      { id: "hsk2-3.0", titulo: "HSK2 (3.0)", icono: "2", enlace: "https://claude.ai/artifact/5EsafDTxAvSriiTZzCgQBe", url: "apps/hsk2-3.0.html" },
+      { id: "hsk2-2.0", titulo: "HSK2 (2.0) · práctica extra", icono: "2", enlace: "https://claude.ai/artifact/DfeCRGQ3iC9aDD2kv4voa9", url: "apps/hsk2-2.0.html", escuelas: ["Instituto Alonso Laoshi"] }
     ],
     "HSK1 2.0": [
       { id: "hsk1-2.0", titulo: "HSK1 (2.0)", icono: "1", enlace: "https://claude.ai/artifact/XZSiCYm4KAm34aBTGpE87p", url: "apps/hsk1-2.0.html" }
