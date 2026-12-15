@@ -44,3 +44,24 @@ window.AULA_CONFIG = {
     ]
   }
 };
+
+// =====================================================================
+//  NIVEL DE PRUEBA: "Todas (prueba)" ve todas las apps de todos los niveles,
+//  sin importar la escuela. Es para que el maestro pruebe todo como alumno.
+//  Se arma solo: cuando agregues una app arriba, aparece aquí también.
+// =====================================================================
+(function () {
+  var A = window.AULA_CONFIG.APPS, vistas = {}, todas = [];
+  Object.keys(A).forEach(function (nivel) {
+    (A[nivel] || []).forEach(function (app) {
+      if (vistas[app.id]) return;
+      vistas[app.id] = true;
+      var copia = Object.assign({}, app);
+      delete copia.escuelas; delete copia.sinEscuelas;
+      var corto = String(copia.titulo).replace(" · práctica extra", "");
+      if (!todas.some(function (x) { return x.titulo === corto; })) copia.titulo = corto;
+      todas.push(copia);
+    });
+  });
+  A["Todas (prueba)"] = todas;
+})();
