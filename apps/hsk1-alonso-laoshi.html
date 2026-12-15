@@ -1,0 +1,1215 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>HSK1 Alonso Laoshi</title>
+<meta name="claude:search" content="App de práctica de chino mandarín nivel HSK1 basada en un libro propio, con lecciones en pestañas. El alumno estudia palabras con tarjetas, escucha diálogos con voces y juega memorama, lluvia de caracteres, arma la frase y otros juegos para ganar estrellas. Parecida a Duolingo o Quizlet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* Layout: pestañas de lección arriba, truco de gramática, 4 juegos como fichas, escenario de juego grande y táctil */
+:root{
+  --bg:#EDF3F7; --surface:#FFFFFF; --surface2:#F5F9FC; --ink:#15263A; --muted:#566A7F; --line:#D3DEE7;
+  --red:#D93A2B; --red-soft:#FCE4E1; --jade:#138F6C; --jade-soft:#DCF3EA; --sun:#F2B01E; --sky:#2D6BD3; --sky-soft:#E1EBFB;
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-zh:"SimSun","宋体","NSimSun","Songti SC","STSong","Noto Serif SC",serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1925; --surface:#162536; --surface2:#1B2D41; --ink:#E9F0F6; --muted:#9DB0C3; --line:#2A3E54;
+  --red:#FF6656; --red-soft:#3B1E1D; --jade:#34C89A; --jade-soft:#14362D; --sun:#FFC83A; --sky:#76A3FF; --sky-soft:#1C2E4C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1925; --surface:#162536; --surface2:#1B2D41; --ink:#E9F0F6; --muted:#9DB0C3; --line:#2A3E54;
+  --red:#FF6656; --red-soft:#3B1E1D; --jade:#34C89A; --jade-soft:#14362D; --sun:#FFC83A; --sky:#76A3FF; --sky-soft:#1C2E4C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.zh,.hz{font-family:var(--f-zh)}
+
+/* encabezado */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:30px;transform:rotate(-4deg);flex:none}
+.brand{flex:1;min-width:220px}
+.brand h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1;margin:0}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+.pill .s{color:var(--sun);font-size:20px;line-height:1}
+.toggle{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
+.toggle[aria-pressed="true"]{background:var(--sky-soft);border-color:var(--sky);color:var(--sky)}
+
+/* pestañas */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.tab{flex:none;min-width:150px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 14px 12px;display:flex;flex-direction:column;gap:2px}
+.tab small{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.tab .zh{font-size:17px;font-weight:700}
+.tab .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.tab .bar i{display:block;height:100%;background:var(--jade);border-radius:6px}
+.tab[aria-selected="true"]{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.tab[aria-selected="true"] small{color:var(--red)}
+
+/* intro de la lección */
+.intro{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.intro h2{font-size:clamp(30px,5vw,44px);margin:0;line-height:1.15;font-weight:700}
+.intro .es{margin:4px 0 0;color:var(--muted);font-weight:700}
+.intro .note{display:inline-block;margin-top:8px;background:var(--sky-soft);color:var(--sky);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.big-prog{min-width:200px;flex:0 1 260px}
+.big-prog .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.big-prog .bar{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:4px}
+.big-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--sun));border-radius:12px;transition:width .5s}
+
+/* gramática */
+.tip{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r);padding:4px 18px}
+.tip summary{font-family:var(--f-display);font-weight:800;font-size:20px;cursor:pointer;padding:10px 0;list-style:none;display:flex;align-items:center;gap:10px}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary::before{content:"语";font-family:var(--f-zh);background:var(--sun);color:#3A2A00;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:17px}
+.tip summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+.tip[open] summary::after{transform:rotate(180deg)}
+.tip-list{display:grid;gap:12px;padding:0 0 16px;margin:0;list-style:none}
+.tip-list li{display:grid;gap:6px}
+.tip-list p{margin:0;max-width:65ch}
+.ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:8px 10px}
+.ex .zh{font-size:22px;font-weight:700}
+.ex .py{color:var(--sky);font-weight:700}
+.ex .t{color:var(--muted);font-size:15px}
+.today{background:var(--red-soft);border-radius:12px;padding:10px 12px;font-weight:700}
+.today .zh{font-size:22px;color:var(--red)}
+
+/* fichas de juegos */
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:760px){.games{grid-template-columns:repeat(2,1fr)}}
+.game{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px;display:flex;gap:12px;align-items:center;text-align:left;min-height:84px}
+.game .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:26px;flex:none;background:var(--sky-soft);color:var(--sky)}
+.game:nth-child(2) .ic{background:var(--jade-soft);color:var(--jade)}
+.game:nth-child(3) .ic{background:var(--red-soft);color:var(--red)}
+.game:nth-child(5) .ic{background:var(--sky-soft);color:var(--red)}
+.game:nth-child(6) .ic{background:var(--jade-soft);color:var(--sky)}
+.game:nth-child(4) .ic{background:color-mix(in srgb,var(--sun) 22%,transparent);color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
+.game b{display:block;font-weight:800;line-height:1.2}
+.game span.d{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.game .st{font-size:15px;letter-spacing:2px;color:var(--line);margin-top:2px}
+.game .st .on{color:var(--sun)}
+.game[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+
+/* escenario */
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:22px clamp(14px,3vw,30px) 26px;min-height:380px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;align-items:center}
+.stage h3{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;text-align:center}
+.stage .sub{margin:-12px 0 0;color:var(--muted);text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 18px;font-weight:800;min-height:52px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.btn.go{background:var(--jade);border-color:var(--jade);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--jade) 60%,#000)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.count{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+
+/* tarjetas */
+.flash{width:min(360px,100%);aspect-ratio:4/3.2;max-width:100%;border:none;background:none;padding:0;perspective:1000px}
+.flash .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);background:var(--surface2)}
+.face.back{transform:rotateY(180deg);background:var(--jade-soft);border-color:var(--jade)}
+.face .hz{font-size:clamp(70px,14vw,110px);font-weight:700;line-height:1.1}
+.face.back .hz{font-size:clamp(44px,8vw,60px)}
+.face .py{font-size:28px;font-weight:800;color:var(--sky)}
+.face .es{font-size:22px;font-weight:800}
+.face .hint{color:var(--muted);font-size:14px;font-weight:700;position:absolute;bottom:12px}
+.tag{position:absolute;top:12px;left:12px;background:var(--sky-soft);color:var(--sky);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+
+/* memorama */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:620px}
+@media (max-width:640px){.mem{grid-template-columns:repeat(4,1fr);gap:8px}}
+.mc{aspect-ratio:1/0.9;max-width:100%;min-width:0;border:3px solid var(--line);border-radius:16px;background:var(--sky);color:#fff;display:grid;place-items:center;padding:6px;font-weight:800;position:relative}
+.mc .back{font-family:var(--f-zh);font-size:30px;opacity:.55}
+.mc.open{background:var(--surface2);color:var(--ink)}
+.mc.open .hz{font-size:clamp(28px,6vw,40px);font-weight:700;line-height:1.1}
+.mc.open .py{display:block;font-size:13px;color:var(--sky)}
+.mc.open .es{font-size:clamp(14px,2.4vw,17px);line-height:1.2}
+.mc.done{background:var(--jade-soft);border-color:var(--jade);color:var(--ink)}
+.mc.bad{border-color:var(--red);animation:shake .4s}
+
+/* huecos */
+.sentence{font-size:clamp(24px,4.6vw,32px);font-weight:700;text-align:center;line-height:1.45;margin:0;max-width:30ch}
+.sentence .gap{display:inline-block;min-width:2.2em;border-bottom:4px solid var(--sky);margin:0 4px;color:var(--sky)}
+.trans{color:var(--muted);font-weight:700;text-align:center;margin:-6px 0 0;max-width:52ch}
+
+.opts.one{grid-template-columns:1fr}
+.opts.one .opt{min-height:62px;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 14px;font-weight:800;font-size:19px;text-align:left}
+.opt .spk{border:none;background:var(--sky-soft);color:var(--sky);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.steps{display:flex;gap:6px;justify-content:center}.steps span{padding:4px 12px;border-radius:999px;background:var(--line);font-weight:800;font-size:13px}
+.steps span.on{background:var(--ink);color:var(--surface)}.steps span.ok{background:var(--jade);color:#fff}
+.bigzh{font-family:var(--f-zh);font-size:clamp(64px,16vw,96px);font-weight:700;line-height:1.1;text-align:center}
+
+/* diálogo */
+.dtools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dtools .on{background:var(--sky-soft);border-color:var(--sky);color:var(--sky)}
+.dlg{display:flex;flex-direction:column;gap:12px;width:100%;max-width:700px}
+.dl{display:flex;gap:10px;align-items:flex-end}
+.dl.r{flex-direction:row-reverse}
+.dav{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:20px;color:#fff;flex:none;background:var(--sky)}
+.dl.r .dav{background:var(--red)}
+.dbub{border:2px solid var(--line);background:var(--surface2);border-radius:18px;padding:8px 14px;text-align:left;max-width:min(560px,82%);min-width:0;font:inherit;color:inherit}
+.dl.r .dbub{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
+.dbub.play{border-color:var(--jade);box-shadow:0 0 0 3px color-mix(in srgb,var(--jade) 30%,transparent)}
+.dbub .who{display:block;font-size:12px;font-weight:800;color:var(--muted)}
+.dbub .zh{display:block;font-size:24px;font-weight:700;line-height:1.35}
+.dbub .py{display:block;color:var(--sky);font-weight:700;font-size:15px}
+.dbub .es{display:block;color:var(--muted);font-size:15px}
+.hidepy .dbub .py,.hidees .dbub .es{display:none}
+.ojo{background:color-mix(in srgb,var(--sun) 18%,transparent);border-radius:10px;padding:6px 10px;font-size:15px;margin:0}
+.scn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.scn button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:800;min-height:44px}.scn button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
+/* niveles */
+.levels{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lv{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 16px;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.lv b{font-weight:800}
+.lv .st{font-size:15px;letter-spacing:2px}
+.lv .st .on{color:var(--sun)} .lv .st .off{color:var(--line)}
+.lv .lock{font-size:12px;font-weight:800;color:var(--muted)}
+.lv[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft)}
+.lv[disabled]{opacity:.55;cursor:default}
+.game .tot{font-size:14px;font-weight:800;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.game .tot .s{color:var(--sun)}
+
+/* escucha */
+.play{width:120px;height:120px;border-radius:50%;border:none;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.play svg{width:56px;height:56px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:520px}
+.opt{border:3px solid var(--line);background:var(--surface2);border-radius:18px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.opt .hz{font-size:clamp(34px,7vw,48px);font-weight:700;line-height:1.15}
+.opt .py{font-size:15px;color:var(--sky);font-weight:800}
+.opt .es{font-size:14px;color:var(--muted);font-weight:700}
+.opt.ok{background:var(--jade-soft);border-color:var(--jade)}
+.opt.no{background:var(--red-soft);border-color:var(--red);animation:shake .4s}
+
+/* arma la frase */
+.prompt{font-size:22px;font-weight:800;text-align:center;max-width:30ch}
+.answer{width:100%;max-width:680px;min-height:96px;border:3px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.answer.ok{border-style:solid;border-color:var(--jade);background:var(--jade-soft)}
+.answer.no{border-style:solid;border-color:var(--red);animation:shake .4s}
+.answer:empty::before{content:"Toca los bloques en orden";color:var(--muted);font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:680px;min-height:76px}
+.blk{border:3px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 14px;min-height:64px;min-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line)}
+.blk .hz{font-size:30px;font-weight:700;line-height:1.2}
+.blk .py{font-size:13px;color:var(--sky);font-weight:800}
+.answer .blk{background:var(--surface);border-color:var(--sky)}
+.feedback{font-weight:800;text-align:center;min-height:1.5em}
+.feedback.ok{color:var(--jade)} .feedback.no{color:var(--red)}
+.feedback .zh{font-size:24px}
+
+/* resultado */
+.result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:10px}
+.result .stars{font-size:64px;letter-spacing:6px;line-height:1}
+.result .stars .off{color:var(--line)} .result .stars .on{color:var(--sun)}
+.result p{margin:0;color:var(--muted);font-weight:700}
+.result .msg{font-family:var(--f-display);font-size:30px;font-weight:800;color:var(--ink);margin:0}
+.banner{background:var(--jade-soft);color:var(--jade);font-weight:800;border-radius:12px;padding:8px 14px;text-align:center}
+.notice{background:var(--red-soft);color:var(--red);font-weight:700;border-radius:12px;padding:8px 14px;font-size:14px;text-align:center}
+
+/* contra reloj y lluvia */
+.setup{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%;max-width:520px}
+.setup label{font-weight:800}
+.name{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface2);color:var(--ink);min-height:48px;width:min(280px,100%);text-align:center}
+.name:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{border:none;background:var(--surface);padding:10px 16px;font-weight:800;min-height:48px;flex:1}
+.seg button[aria-pressed="true"]{background:var(--sky);color:#fff}
+.rec{width:100%;max-width:420px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rec th,.rec td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.rec th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rec td:last-child,.rec th:last-child{text-align:right}
+.rec tr.me td{background:var(--sky-soft);font-weight:800}
+.clock{font-family:var(--f-display);font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.match{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:640px}
+.mt{aspect-ratio:1/0.75;max-width:100%;min-width:0;border:3px solid var(--line);background:var(--surface2);border-radius:16px;display:grid;place-items:center;padding:6px;font-weight:800;transition:transform .15s,opacity .3s}
+.mt .hz{font-size:clamp(26px,5.5vw,40px);font-weight:700}
+.mt .py{font-size:clamp(15px,2.6vw,20px);color:var(--sky)}
+.mt .es{font-size:clamp(12px,2.2vw,16px);line-height:1.2}
+.mt.sel{border-color:var(--sky);background:var(--sky-soft);transform:scale(1.05)}
+.mt.bad{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+.mt.gone{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.pen{position:absolute;color:var(--red);font-weight:800;font-size:22px;pointer-events:none;animation:up .8s ease-out forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.medal{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.medal.oro{background:#D99A06}.medal.plata{background:#8C99A6}.medal.bronce{background:#B0682C}
+.hud{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:640px}
+.target{font-size:28px;font-weight:800;color:var(--sky);background:var(--sky-soft);border-radius:14px;padding:4px 18px;min-height:56px;display:flex;align-items:center;gap:8px}
+.lives{font-size:26px;color:var(--red);letter-spacing:3px}.lives .off{color:var(--line)}
+.sky{position:relative;width:100%;max-width:640px;height:min(440px,58vh);border:3px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(var(--sky-soft),var(--surface2))}
+.ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--jade)}
+.drop{position:absolute;top:0;width:clamp(72px,19%,110px);aspect-ratio:1;border:3px solid var(--line);background:var(--surface);border-radius:18px;display:grid;place-items:center;font-family:var(--f-zh);font-size:clamp(28px,6vw,42px);font-weight:700;box-shadow:0 4px 0 var(--line);will-change:transform}
+.drop.ok{background:var(--jade-soft);border-color:var(--jade)}.drop.no{background:var(--red-soft);border-color:var(--red)}
+.burst{position:absolute;left:50%;top:40%;pointer-events:none;color:var(--sun);font-size:26px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(var(--r));opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="seal" aria-hidden="true">学</div>
+    <div class="brand">
+      <h1>HSK1 Alonso Laoshi</h1>
+      <p>Libro del Instituto Alonso Laoshi · Lecciones 1 a 5</p>
+    </div>
+    <div class="pill" title="Estrellas ganadas"><span class="s">★</span><span id="total">0 / 60</span></div>
+    <button class="toggle" id="pyToggle" aria-pressed="true">Pinyin: sí</button><button class="toggle" id="sndBtn" title="Ayuda si no se oye">🔊 ¿No se oye?</button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Lecciones"></nav>
+
+  <section class="intro" id="intro"></section>
+
+  <details class="tip" id="tip" open>
+    <summary>Truco de gramática</summary>
+    <div id="tipBody"></div>
+  </details>
+
+  <div class="games" id="games"></div>
+
+  <section class="stage" id="stage" aria-live="polite"></section>
+</div>
+
+<script>
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const F=(b,p,es,o={})=>Object.assign({b,p,es},o);
+
+/* Palabras de repaso: HSK1 (para la lección 1) */
+const REVIEW=[];
+const EXTRA2={"您": "nín", "好": "hǎo", "啊": "a", "对不起": "duìbuqǐ", "王老师": "Wáng lǎoshī", "再见": "zàijiàn", "安娜": "Ānnà", "你好": "nǐ hǎo", "小雨": "Xiǎoyǔ", "大卫": "Dàwèi", "不错": "búcuò", "你": "nǐ", "是": "shì", "老师": "lǎoshī", "吗": "ma", "我": "wǒ", "不": "bù", "姓": "xìng", "王": "Wáng", "学生": "xuésheng", "不客气！": "bú kèqi", "没关系！": "méi guānxi", "再见！": "zàijiàn", "谢谢！": "xièxie", "您好！": "nín hǎo", "不客气。": "bú kèqi", "是，我是学生。": "shì wǒ shì xuésheng", "再见。": "zàijiàn", "叫": "jiào", "谢谢": "xièxie", "美国人": "Měiguó rén", "呢": "ne", "墨西哥人": "Mòxīgē rén", "请问": "qǐngwèn", "什么": "shénme", "他": "tā", "她": "tā", "中国人": "Zhōngguó rén", "那么": "nàme", "哪": "nǎ", "位": "wèi", "我们": "wǒmen", "外国": "wàiguó", "名字": "míngzi", "李小雨": "Lǐ Xiǎoyǔ", "国": "guó", "人": "rén", "你们": "nǐmen", "也": "yě", "我是学生。": "wǒ shì xuésheng", "我叫安娜。": "wǒ jiào Ānnà", "我是中国人。": "wǒ shì Zhōngguó rén", "我是美国人。": "wǒ shì Měiguó rén", "我姓王。": "wǒ xìng Wáng", "我叫小雨。": "wǒ jiào Xiǎoyǔ", "我也是学生。": "wǒ yě shì xuésheng", "九十九": "jiǔshíjiǔ", "一百": "yībǎi", "花花": "Huāhua", "五": "wǔ", "岁": "suì", "九十八": "jiǔshíbā", "零": "líng", "几": "jǐ", "生日": "shēngrì", "快乐": "kuàilè", "名": "míng", "四": "sì", "两": "liǎng", "墨西哥": "Mòxīgē", "马丁": "Mǎdīng", "四十五": "sìshíwǔ", "二": "èr", "我六岁。": "wǒ liù suì", "我叫花花。": "wǒ jiào Huāhua", "对不起！": "duìbuqǐ", "二名学生": "èr míng xuésheng", "两名学生": "liǎng míng xuésheng", "两学生名": "liǎng xuésheng míng", "谁": "shéi", "爸爸": "bàba", "有": "yǒu", "哥哥": "gēge", "姐姐": "jiějie", "妹妹": "mèimei", "没有": "méiyǒu", "妈妈": "māma", "家": "jiā", "口": "kǒu", "爷爷": "yéye", "奶奶": "nǎinai", "的": "de", "没有。": "méiyǒu", "不有。": "bù yǒu", "不是。": "bú shì", "我有四个。": "wǒ yǒu sì ge", "我家有四口人。": "wǒ jiā yǒu sì kǒu rén", "我是四口人。": "wǒ shì sì kǒu rén", "他是我爸爸。": "tā shì wǒ bàba", "他五岁。": "tā wǔ suì", "他有弟弟。": "tā yǒu dìdi", "十": "shí", "孩子": "háizi", "他们": "tāmen", "朋友": "péngyou", "个子": "gèzi", "很": "hěn", "高": "gāo", "李丽丽": "Lǐ Lìli", "认识": "rènshi", "高兴": "gāoxìng", "女儿": "nǚ’ér", "张女士": "Zhāng nǚshì", "先生": "xiānsheng", "们": "men", "女士": "nǚshì", "我也很高兴认识你！": "wǒ yě hěn gāoxìng rènshi nǐ", "有没有。": "yǒu méiyǒu", "她是个子高。": "tā shì gèzi gāo", "她个子很高。": "tā gèzi hěn gāo", "她很是高。": "tā hěn shì gāo", "王明": "Wáng Míng", "张": "Zhāng", "丽丽": "Lìli", "张先生": "Zhāng xiānsheng", "张乐乐": "Zhāng Lèle", "乐乐": "Lèle", "美国": "Měiguó", "外国人": "wàiguó rén", "老师们": "lǎoshīmen", "学生们": "xuéshengmen", "她们": "tāmen", "个": "gè", "不好意思": "bù hǎoyìsi", "姓名": "xìngmíng", "妻子": "qīzi", "丈夫": "zhàngfu", "男孩儿": "nánháir", "女孩儿": "nǚháir", "小孩儿": "xiǎoháir", "告诉": "gàosu", "记得": "jìde", "有意思": "yǒu yìsi", "没意思": "méi yìsi", "最": "zuì"};
+
+const LESSONS=[{"id": 1, "zh": "第1课", "es": "Saludos y presentaciones", "words": [["你好", "nǐ hǎo", "hola"], ["你", "nǐ", "tú"], ["您", "nín", "usted"], ["好", "hǎo", "bueno, bien"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["不", "bù", "no"], ["谢谢", "xièxie", "gracias"], ["不客气", "bú kèqi", "de nada"], ["对不起", "duìbuqǐ", "perdón, lo siento"], ["没关系", "méi guānxi", "no pasa nada"], ["再见", "zàijiàn", "adiós"]], "apoyo": [["啊", "a", "¡ah!"], ["不好意思", "bù hǎoyìsi", "perdón, qué pena"], ["姓", "xìng", "apellidarse"], ["不错", "búcuò", "nada mal"]], "sp": {"A": {"n": "安娜", "a": "安", "p": 1.3}, "B": {"n": "小雨", "a": "小", "p": 1.45}, "C": {"n": "王明", "a": "王", "p": 0.8}, "D": {"n": "王老师", "a": "王", "p": 0.8}, "E": {"n": "大卫", "a": "大", "p": 0.95}, "F": {"n": "张", "a": "张", "p": 1.2}}, "dlgs": [{"title": "对话1 · En la entrada de la escuela", "desc": "Ana llega a la escuela y saluda a Xiaoyu. Después llega el señor Wang Ming, que es mayor.", "lines": [["A", "你好！", "Nǐ hǎo!", "¡Hola!"], ["B", "你好！", "Nǐ hǎo!", "¡Hola!"], ["C", "你好！", "Nǐ hǎo!", "¡Hola!"], ["A", "您好！", "Nín hǎo!", "¡Buenos días! (respetuoso)"], ["B", "您好！", "Nín hǎo!", "¡Buenos días! (respetuoso)"]]}, {"title": "对话2 · En el salón", "desc": "El maestro Wang se presenta con sus alumnos.", "lines": [["C", "你好！我是老师。我姓王。", "Nǐ hǎo! Wǒ shì lǎoshī. Wǒ xìng Wáng.", "¡Hola! Soy el maestro. Me apellido Wang."], ["A", "王老师，您好！我是安娜。我是学生。", "Wáng lǎoshī, nín hǎo! Wǒ shì Ānnà. Wǒ shì xuésheng.", "¡Buenos días, maestro Wang! Soy Ana. Soy estudiante."], ["B", "王老师好！我是小雨。我是学生。", "Wáng lǎoshī hǎo! Wǒ shì Xiǎoyǔ. Wǒ shì xuésheng.", "¡Hola, maestro Wang! Soy Xiaoyu. Soy estudiante."], ["D", "安娜，你好！小雨，你好！", "Ānnà, nǐ hǎo! Xiǎoyǔ, nǐ hǎo!", "¡Hola, Ana! ¡Hola, Xiaoyu!"]]}, {"title": "对话3 · ¿Eres maestro?", "desc": "Llega un alumno nuevo, David.", "lines": [["E", "您好！您是老师吗？", "Nín hǎo! Nín shì lǎoshī ma?", "¡Buenos días! ¿Usted es el maestro?"], ["D", "是，我是老师。你是学生吗？", "Shì, wǒ shì lǎoshī. Nǐ shì xuésheng ma?", "Sí, soy el maestro. ¿Tú eres estudiante?"], ["E", "是，我是学生。我是大卫。", "Shì, wǒ shì xuésheng. Wǒ shì Dàwèi.", "Sí, soy estudiante. Soy David."], ["D", "大卫，你好！不错，不错！", "Dàwèi, nǐ hǎo! Búcuò, búcuò!", "¡Hola, David! ¡Muy bien, muy bien!"], ["E", "谢谢！", "Xièxie!", "¡Gracias!"], ["D", "不客气！", "Bú kèqi!", "¡De nada!"], ["A", "大卫，你是老师吗？", "Dàwèi, nǐ shì lǎoshī ma?", "David, ¿tú eres maestro?"], ["E", "不是，不是！我是学生。", "Bú shì, bú shì! Wǒ shì xuésheng.", "¡No, no! Soy estudiante."]]}, {"title": "对话4 · Perdón", "desc": "Ana ve a una muchacha de espaldas y cree que es Xiaoyu.", "lines": [["A", "小雨！小雨！", "Xiǎoyǔ! Xiǎoyǔ!", "¡Xiaoyu! ¡Xiaoyu!"], ["F", "我不是小雨。", "Wǒ bú shì Xiǎoyǔ.", "No soy Xiaoyu."], ["A", "啊！对不起，对不起！", "A! Duìbuqǐ, duìbuqǐ!", "¡Ah! ¡Perdón, perdón!"], ["F", "没关系。", "Méi guānxi.", "No pasa nada."], ["A", "不好意思！", "Bù hǎoyìsi!", "¡Qué pena!"], ["A", "王老师，再见！", "Wáng lǎoshī, zàijiàn!", "¡Adiós, maestro Wang!"], ["D", "再见！", "Zàijiàn!", "¡Adiós!"]]}], "tip": [{"t": "<b>Saludar: 你好 y 您好</b><br>Para saludar se dice 你好. Literalmente es “tú + bien”.<br>Con una persona mayor, un maestro o alguien que no conoces bien, se usa 您 en lugar de 你. Es la forma de respeto, como “usted”.<br>你 y 您 son pronombres: el sujeto de la frase. 你 es para amigos y personas de tu edad; 您 es para mostrar respeto.", "ex": ["你好！", "nǐ hǎo", "", "你好！"], "exs": [["您好！", "nín hǎo", "", "您好！"]]}, {"t": "<b>Oraciones con 是</b><br>是 une dos cosas: “A es B”.<br>Sujeto + 是 + nombre<br>是 nunca cambia: es igual para yo, tú, él. Para decir el apellido se usa 姓 (apellidarse): 我姓王.", "ex": ["我是老师。", "wǒ shì lǎoshī", "", "我是老师。"], "exs": [["我是学生。", "wǒ shì xuésheng", "", "我是学生。"], ["我是安娜。", "wǒ shì Ānnà", "", "我是安娜。"]], "ojo": "en chino el apellido va antes del cargo: 王老师 = “maestro Wang”."}, {"t": "<b>Preguntas con 吗 y negación con 不</b><br>Para hacer una pregunta de “sí o no”, se pone 吗 al final de la frase. El orden de las palabras no cambia.<br>Para decir “no”, se pone 不 antes del verbo:<br>Respuestas cortas: 是 (sí) / 不是 (no).", "ex": ["你是学生。→ 你是学生吗？", "nǐ shì xuésheng → nǐ shì xuésheng ma", "", "你是学生。你是学生吗？"], "exs": [["您是老师。→ 您是老师吗？", "nín shì lǎoshī → nín shì lǎoshī ma", "", "您是老师。您是老师吗？"], ["我不是老师。", "wǒ bú shì lǎoshī", "", "我不是老师。"]], "ojo": "Ojo con el tono: 不 es bù, pero antes de un cuarto tono cambia a bú: 不是 bú shì, 不客气 bú kèqi."}, {"t": "<b>Orden básico de la frase</b><br>El orden básico en chino es como en español:<br>Sujeto + verbo + objeto<br>Frases de cortesía para usar ya:", "ex": ["我 + 是 + 学生。", "wǒ + shì + xuésheng", "", "我是学生。"], "exs": [["您 + 是 + 老师。", "nín + shì + lǎoshī", "", "您是老师。"], ["谢谢！→ 不客气！", "xièxie → bú kèqi", "", "谢谢！不客气！"], ["对不起！→ 没关系！", "duìbuqǐ → méi guānxi", "", "对不起！没关系！"], ["不好意思！", "bù hǎoyìsi", "más suave que 对不起: “qué pena”, “disculpa”", "不好意思！"], ["再见！", "zàijiàn", "", "再见！"]]}], "sent": [[{"b": ["您", "好"], "p": "！", "es": "¡Buenos días! (respetuoso)", "show": "您好！"}, {"b": ["啊", "对不起", "对不起"], "p": "！", "es": "¡Ah! ¡Perdón, perdón!", "show": "啊！对不起，对不起！"}, {"b": ["王老师", "再见"], "p": "！", "es": "¡Adiós, maestro Wang!", "show": "王老师，再见！"}], [{"b": ["安娜", "你好", "小雨", "你好"], "p": "！", "es": "¡Hola, Ana! ¡Hola, Xiaoyu!", "show": "安娜，你好！小雨，你好！"}, {"b": ["大卫", "你好", "不错", "不错"], "p": "！", "es": "¡Hola, David! ¡Muy bien, muy bien!", "show": "大卫，你好！不错，不错！"}, {"b": ["大卫", "你", "是", "老师", "吗"], "p": "？", "es": "David, ¿tú eres maestro?", "show": "大卫，你是老师吗？"}, {"b": ["我", "不", "是", "小雨"], "p": "。", "es": "No soy Xiaoyu.", "show": "我不是小雨。"}], [{"b": ["你好", "我", "是", "老师", "我", "姓", "王"], "p": "。", "es": "¡Hola! Soy el maestro. Me apellido Wang.", "show": "你好！我是老师。我姓王。"}, {"b": ["王老师", "您", "好", "我", "是", "安娜", "我", "是", "学生"], "p": "。", "es": "¡Buenos días, maestro Wang! Soy Ana. Soy estudiante.", "show": "王老师，您好！我是安娜。我是学生。"}, {"b": ["王老师", "好", "我", "是", "小雨", "我", "是", "学生"], "p": "。", "es": "¡Hola, maestro Wang! Soy Xiaoyu. Soy estudiante.", "show": "王老师好！我是小雨。我是学生。"}, {"b": ["您", "好", "您", "是", "老师", "吗"], "p": "？", "es": "¡Buenos días! ¿Usted es el maestro?", "show": "您好！您是老师吗？"}]], "q": [{"s": "你是老师__？", "a": "吗", "o": ["吗", "不", "是", "您"], "es": "", "why": ""}, {"s": "我__是老师，我是学生。", "a": "不", "o": ["吗", "不", "是", "您"], "es": "", "why": ""}, {"s": "王老师，__好！", "a": "您", "o": ["吗", "不", "是", "您"], "es": "", "why": ""}, {"s": "我__安娜。", "a": "是", "o": ["吗", "不", "是", "您"], "es": "", "why": ""}, {"s": "谢谢！——__", "a": "不客气！", "o": ["不客气！", "没关系！", "再见！"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "对不起！——__", "a": "没关系！", "o": ["谢谢！", "没关系！", "您好！"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "你是学生吗？——__", "a": "是，我是学生。", "o": ["不客气。", "是，我是学生。", "再见。"], "es": "Elige la respuesta correcta.", "why": ""}]}, {"id": 2, "zh": "第2课", "es": "¿Cómo te llamas? ¿De dónde eres?", "words": [["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["请问", "qǐngwèn", "disculpe, ¿puedo preguntar?"], ["他", "tā", "él"], ["她", "tā", "ella"], ["人", "rén", "persona"], ["中国", "Zhōngguó", "China"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["呢", "ne", "¿y…? (partícula)"], ["们", "men", "plural (personas)"], ["我们", "wǒmen", "nosotros"], ["你们", "nǐmen", "ustedes"], ["也", "yě", "también"]], "apoyo": [["姓名", "xìngmíng", "nombre completo"], ["位", "wèi", "clasificador cortés de personas"], ["外国", "wàiguó", "extranjero"], ["那么", "nàme", "entonces, tan"]], "sp": {"A": {"n": "大卫", "a": "大", "p": 0.95}, "B": {"n": "小雨", "a": "小", "p": 1.45}, "C": {"n": "王老师", "a": "王", "p": 0.8}, "D": {"n": "张", "a": "张", "p": 1.2}, "E": {"n": "安娜", "a": "安", "p": 1.3}, "F": {"n": "马丁", "a": "马", "p": 0.85}}, "dlgs": [{"title": "对话1 · ¿Cómo te llamas?", "desc": "En el primer día de clase, David habla con una compañera china.", "lines": [["A", "你好！请问，你叫什么名字？", "Nǐ hǎo! Qǐngwèn, nǐ jiào shénme míngzi?", "¡Hola! Disculpa, ¿cómo te llamas?"], ["B", "我叫李小雨。你叫什么名字？", "Wǒ jiào Lǐ Xiǎoyǔ. Nǐ jiào shénme míngzi?", "Me llamo Li Xiaoyu. ¿Cómo te llamas?"], ["A", "我叫大卫。", "Wǒ jiào Dàwèi.", "Me llamo David."], ["B", "大卫，你好！", "Dàwèi, nǐ hǎo!", "¡Hola, David!"], ["C", "请问，您姓什么？", "Qǐngwèn, nín xìng shénme?", "Disculpe, ¿cuál es su apellido?"], ["D", "我姓张，我叫张乐乐。", "Wǒ xìng Zhāng, wǒ jiào Zhāng Lèle.", "Me apellido Zhang, me llamo Zhang Lele."], ["C", "好，谢谢！", "Hǎo, xièxie!", "Bien, ¡gracias!"]]}, {"title": "对话2 · ¿Quién es?", "desc": "Ana y Xiaoyu miran a las personas en el patio.", "lines": [["E", "小雨，他是老师吗？", "Xiǎoyǔ, tā shì lǎoshī ma?", "Xiaoyu, ¿él es maestro?"], ["B", "是，他是王老师。他是中国人。", "Shì, tā shì Wáng lǎoshī. Tā shì Zhōngguó rén.", "Sí, es el maestro Wang. Es chino."], ["E", "她是中国人吗？", "Tā shì Zhōngguó rén ma?", "¿Ella es china?"], ["B", "是，她是中国人，她是张乐乐。", "Shì, tā shì Zhōngguó rén, tā shì Zhāng Lèle.", "Sí, es china, es Zhang Lele."], ["A", "我不是中国人，我是外国人。我是美国人。", "Wǒ bú shì Zhōngguó rén, wǒ shì wàiguó rén. Wǒ shì Měiguó rén.", "Yo no soy chino, soy extranjero. Soy estadounidense."], ["E", "我不是中国人。我是墨西哥人。", "Wǒ bú shì Zhōngguó rén. Wǒ shì Mòxīgē rén.", "Yo no soy china. Soy mexicana."]]}, {"title": "对话3 · ¿De qué país eres?", "desc": "El maestro Wang pregunta a sus alumnos de dónde son.", "lines": [["C", "大卫，你是哪国人？", "Dàwèi, nǐ shì nǎ guó rén?", "David, ¿de qué país eres?"], ["A", "我是美国人。", "Wǒ shì Měiguó rén.", "Soy estadounidense."], ["C", "安娜，你呢？", "Ānnà, nǐ ne?", "Ana, ¿y tú?"], ["E", "我是墨西哥人。", "Wǒ shì Mòxīgē rén.", "Soy mexicana."], ["C", "那么，您是哪位？", "Nàme, nín shì nǎ wèi?", "Entonces, ¿usted quién es?"], ["F", "我叫马丁。我是墨西哥人！", "Wǒ jiào Mǎdīng. Wǒ shì Mòxīgē rén!", "Me llamo Martín, ¡soy mexicano!"], ["C", "好，好！", "Hǎo, hǎo!", "¡Bien, bien!"]]}, {"title": "对话4 · Somos estudiantes", "desc": "El maestro saluda al grupo completo.", "lines": [["C", "你们好！你们是学生吗？", "Nǐmen hǎo! Nǐmen shì xuésheng ma?", "¡Hola a todos! ¿Ustedes son estudiantes?"], ["E", "是，我们是学生。", "Shì, wǒmen shì xuésheng.", "Sí, somos estudiantes."], ["A", "我们是外国学生。", "Wǒmen shì wàiguó xuésheng.", "Somos estudiantes extranjeros."], ["C", "小雨，你也是学生吗？", "Xiǎoyǔ, nǐ yě shì xuésheng ma?", "Xiaoyu, ¿tú también eres estudiante?"], ["B", "是，我也是学生。我是中国学生。", "Shì, wǒ yě shì xuésheng. Wǒ shì Zhōngguó xuésheng.", "Sí, yo también soy estudiante. Soy estudiante china."], ["F", "老师，您也是墨西哥人吗？", "Lǎoshī, nín yě shì Mòxīgē rén ma?", "Maestro, ¿usted también es mexicano?"], ["C", "不是，不是！我是中国人。", "Bú shì, bú shì! Wǒ shì Zhōngguó rén.", "¡No, no! Soy chino."]]}], "tip": [{"t": "<b>Preguntas con 什么</b><br>什么 significa “qué”. En chino la palabra de pregunta va en el mismo lugar donde irá la respuesta. No se mueve al principio como en español.<br>Fíjate: la pregunta y la respuesta tienen el mismo orden. Solo cambias 什么 por la respuesta.<br>请问 se pone al principio para preguntar con cortesía: “disculpe, ¿…?”", "ex": ["你叫什么名字？→ 我叫大卫。", "nǐ jiào shénme míngzi → wǒ jiào Dàwèi", "", "你叫什么名字？我叫大卫。"], "exs": [["您姓什么？→ 我姓张。", "nín xìng shénme → wǒ xìng Zhāng", "", "您姓什么？我姓张。"]]}, {"t": "<b>他, 她 y la nacionalidad</b><br>他 = él, 她 = ella. Las dos se pronuncian igual: tā. Solo cambia la escritura.<br>Para decir la nacionalidad: nombre del país + 人.<br>Sujeto + 是 + país + 人", "ex": ["中国 + 人 = 中国人", "Zhōngguó + rén = Zhōngguó rén", "", "中国人中国人"], "exs": [["美国 + 人 = 美国人", "Měiguó + rén = Měiguó rén", "", "美国人美国人"], ["墨西哥 + 人 = 墨西哥人", "Mòxīgē + rén = Mòxīgē rén", "", "墨西哥人墨西哥人"], ["外国 + 人 = 外国人", "wàiguó + rén = wàiguó rén", "extranjero", "外国人外国人"], ["他是中国人。", "tā shì Zhōngguó rén", "", "他是中国人。"], ["她不是美国人。", "tā bú shì Měiguó rén", "", "她不是美国人。"]]}, {"t": "<b>哪国人 y la pregunta con 呢</b><br>哪 significa “cuál, qué”. Con 国 forma la pregunta 哪国人? (¿de qué país?).<br>呢 regresa la misma pregunta a otra persona. Es como “¿y tú?”.<br>Con 呢 no tienes que repetir toda la pregunta.", "ex": ["你是哪国人？→ 我是墨西哥人。", "nǐ shì nǎ guó rén → wǒ shì Mòxīgē rén", "", "你是哪国人？我是墨西哥人。"], "exs": [["我是美国人，你呢？", "wǒ shì Měiguó rén nǐ ne", "¿y tú de qué país eres?", "我是美国人，你呢？"], ["我叫安娜，你呢？", "wǒ jiào Ānnà nǐ ne", "¿y tú cómo te llamas?", "我叫安娜，你呢？"]]}, {"t": "<b>El plural con 们 y “también” con 也</b><br>们 se pone después de un pronombre o de una palabra de personas para hacer el plural:<br>也 significa “también”. Va antes del verbo, nunca al final como en español:", "ex": ["我 → 我们", "wǒ → wǒmen", "nosotros", "我我们"], "exs": [["你 → 你们", "nǐ → nǐmen", "ustedes", "你你们"], ["老师 → 老师们 · 学生 → 学生们", "lǎoshī → lǎoshīmen · xuésheng → xuéshengmen", "", "老师老师们学生学生们"], ["我也是学生。", "wǒ yě shì xuésheng", "Yo también soy estudiante.", "我也是学生。"], ["我也不是中国人。", "wǒ yě bú shì Zhōngguó rén", "Yo tampoco soy chino.", "我也不是中国人。"]], "ojo": "也 va antes de 不: 也不."}], "sent": [[{"b": ["我", "叫", "大卫"], "p": "。", "es": "Me llamo David.", "show": "我叫大卫。"}, {"b": ["大卫", "你好"], "p": "！", "es": "¡Hola, David!", "show": "大卫，你好！"}, {"b": ["好", "谢谢"], "p": "！", "es": "Bien, ¡gracias!", "show": "好，谢谢！"}, {"b": ["我", "是", "美国人"], "p": "。", "es": "Soy estadounidense.", "show": "我是美国人。"}, {"b": ["安娜", "你", "呢"], "p": "？", "es": "Ana, ¿y tú?", "show": "安娜，你呢？"}, {"b": ["我", "是", "墨西哥人"], "p": "。", "es": "Soy mexicana.", "show": "我是墨西哥人。"}], [{"b": ["请问", "您", "姓", "什么"], "p": "？", "es": "Disculpe, ¿cuál es su apellido?", "show": "请问，您姓什么？"}, {"b": ["小雨", "他", "是", "老师", "吗"], "p": "？", "es": "Xiaoyu, ¿él es maestro?", "show": "小雨，他是老师吗？"}, {"b": ["她", "是", "中国人", "吗"], "p": "？", "es": "¿Ella es china?", "show": "她是中国人吗？"}, {"b": ["那么", "您", "是", "哪", "位"], "p": "？", "es": "Entonces, ¿usted quién es?", "show": "那么，您是哪位？"}, {"b": ["是", "我们", "是", "学生"], "p": "。", "es": "Sí, somos estudiantes.", "show": "是，我们是学生。"}, {"b": ["我们", "是", "外国", "学生"], "p": "。", "es": "Somos estudiantes extranjeros.", "show": "我们是外国学生。"}], [{"b": ["你好", "请问", "你", "叫", "什么", "名字"], "p": "？", "es": "¡Hola! Disculpa, ¿cómo te llamas?", "show": "你好！请问，你叫什么名字？"}, {"b": ["我", "叫", "李小雨", "你", "叫", "什么", "名字"], "p": "？", "es": "Me llamo Li Xiaoyu. ¿Cómo te llamas?", "show": "我叫李小雨。你叫什么名字？"}, {"b": ["我", "不", "是", "中国人", "我", "是", "墨西哥人"], "p": "。", "es": "Yo no soy china. Soy mexicana.", "show": "我不是中国人。我是墨西哥人。"}, {"b": ["大卫", "你", "是", "哪", "国", "人"], "p": "？", "es": "David, ¿de qué país eres?", "show": "大卫，你是哪国人？"}, {"b": ["你们", "好", "你们", "是", "学生", "吗"], "p": "？", "es": "¡Hola a todos! ¿Ustedes son estudiantes?", "show": "你们好！你们是学生吗？"}, {"b": ["小雨", "你", "也", "是", "学生", "吗"], "p": "？", "es": "Xiaoyu, ¿tú también eres estudiante?", "show": "小雨，你也是学生吗？"}]], "q": [{"s": "你叫__名字？", "a": "什么", "o": ["什么", "呢", "也", "哪"], "es": "", "why": ""}, {"s": "我是墨西哥人，你__？", "a": "呢", "o": ["什么", "呢", "也", "哪"], "es": "", "why": ""}, {"s": "你是__国人？", "a": "哪", "o": ["什么", "呢", "也", "哪"], "es": "", "why": ""}, {"s": "我__是学生。", "a": "也", "o": ["什么", "呢", "也", "哪"], "es": "", "why": ""}, {"s": "你叫什么名字？——__", "a": "我叫安娜。", "o": ["我是学生。", "我叫安娜。", "我是中国人。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "你是哪国人？——__", "a": "我是美国人。", "o": ["我是美国人。", "我姓王。", "不客气。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "我是学生，你呢？——__", "a": "我也是学生。", "o": ["我叫小雨。", "我也是学生。", "再见。"], "es": "Elige la respuesta correcta.", "why": ""}]}, {"id": 3, "zh": "第3课", "es": "Números y edad", "words": [["一", "yī", "uno"], ["二", "èr", "dos"], ["三", "sān", "tres"], ["四", "sì", "cuatro"], ["五", "wǔ", "cinco"], ["六", "liù", "seis"], ["七", "qī", "siete"], ["八", "bā", "ocho"], ["九", "jiǔ", "nueve"], ["十", "shí", "diez"], ["零", "líng", "cero"], ["百", "bǎi", "cien"], ["两", "liǎng", "dos (con clasificador)"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"]], "apoyo": [["名", "míng", "clasificador de personas"], ["快乐", "kuàilè", "feliz"], ["生日", "shēngrì", "cumpleaños"]], "sp": {"A": {"n": "王老师", "a": "王", "p": 0.8}, "B": {"n": "安娜", "a": "安", "p": 1.3}, "C": {"n": "大卫", "a": "大", "p": 0.95}, "D": {"n": "小雨", "a": "小", "p": 1.45}, "E": {"n": "马丁", "a": "马", "p": 0.85}, "F": {"n": "花花", "a": "花", "p": 1.75}}, "dlgs": [{"title": "对话1 · Contamos del uno al cinco", "desc": "El maestro Wang enseña los números. Los alumnos repiten.", "lines": [["A", "一、二、三！", "Yī, èr, sān!", "¡Uno, dos, tres!"], ["B", "一、二、三！", "Yī, èr, sān!", "¡Uno, dos, tres!"], ["A", "四、五！", "Sì, wǔ!", "¡Cuatro, cinco!"], ["C", "四、五！", "Sì, wǔ!", "¡Cuatro, cinco!"], ["A", "不错！你们是五名学生吗？", "Búcuò! Nǐmen shì wǔ míng xuésheng ma?", "¡Muy bien! ¿Ustedes son cinco estudiantes?"], ["D", "不是，老师。我们是四名学生！", "Bú shì, lǎoshī. Wǒmen shì sì míng xuésheng!", "No, maestro. ¡Somos cuatro estudiantes!"]]}, {"title": "对话2 · Del seis al diez", "desc": "Ahora cuentan los alumnos, uno por uno.", "lines": [["C", "六、七、八、九、十！", "Liù, qī, bā, jiǔ, shí!", "¡Seis, siete, ocho, nueve, diez!"], ["B", "十一、十二、十三！", "Shíyī, shíèr, shísān!", "¡Once, doce, trece!"], ["E", "二十、三十、四十！", "Èrshí, sānshí, sìshí!", "¡Veinte, treinta, cuarenta!"], ["A", "好！九十九！", "Hǎo! Jiǔshíjiǔ!", "¡Bien! ¡Noventa y nueve!"], ["D", "老师，九十九！", "Lǎoshī, jiǔshíjiǔ!", "¡Maestro, noventa y nueve!"]]}, {"title": "对话3 · ¡Cien!", "desc": "El maestro entrega las calificaciones del examen de números.", "lines": [["A", "大卫，一百！", "Dàwèi, yìbǎi!", "David, ¡cien!"], ["C", "一百？谢谢老师！", "Yìbǎi? Xièxie lǎoshī!", "¿Cien? ¡Gracias, maestro!"], ["A", "安娜，九十八。小雨，九十九。", "Ānnà, jiǔshíbā. Xiǎoyǔ, jiǔshíjiǔ.", "Ana, noventa y ocho. Xiaoyu, noventa y nueve."], ["E", "老师，我是零吗？", "Lǎoshī, wǒ shì líng ma?", "Maestro, ¿yo tengo cero?"], ["A", "不是，不是！你是六十。", "Bú shì, bú shì! Nǐ shì liùshí.", "¡No, no! Tú tienes sesenta."], ["B", "我们是两名墨西哥学生：马丁、我！", "Wǒmen shì liǎng míng Mòxīgē xuésheng: Mǎdīng, wǒ!", "Somos dos estudiantes mexicanos: Martín ¡y yo!"]]}, {"title": "对话4 · ¿Cuántos años tienes?", "desc": "Es la fiesta de cumpleaños de Huahua, una niña.", "lines": [["B", "你好！你叫什么名字？", "Nǐ hǎo! Nǐ jiào shénme míngzi?", "¡Hola! ¿Cómo te llamas?"], ["F", "我叫花花。", "Wǒ jiào Huāhua.", "Me llamo Huahua."], ["B", "花花，你几岁？", "Huāhua, nǐ jǐ suì?", "Huahua, ¿cuántos años tienes?"], ["F", "我五岁！", "Wǒ wǔ suì!", "¡Tengo cinco años!"], ["B", "五岁！生日快乐！", "Wǔ suì! Shēngrì kuàilè!", "¡Cinco años! ¡Feliz cumpleaños!"], ["F", "谢谢！", "Xièxie!", "¡Gracias!"], ["C", "王老师，您几岁？", "Wáng lǎoshī, nín jǐ suì?", "Maestro Wang, ¿cuántos años tiene?"], ["A", "大卫，我不是五岁！我四十五岁。", "Dàwèi, wǒ bú shì wǔ suì! Wǒ sìshíwǔ suì.", "David, ¡no tengo cinco años! Tengo cuarenta y cinco."]]}], "tip": [{"t": "<b>Los números del 1 al 5</b><br>Para contar personas en la escuela se puede usar 名: 五名学生 (cinco estudiantes). El número va antes y la palabra de la persona después.", "ex": null, "exs": [], "ojo": "Ojo con 一: cuando cuentas solo, se dice yī. Antes de otra palabra cambia de tono (lo verás en los diálogos con su pinyin)."}, {"t": "<b>Del 6 al 99</b><br>Los números del 11 al 99 se arman como piezas:<br>No hay palabras nuevas: solo juntas 一 a 十.", "ex": ["十 + número = 11 a 19: 十一 (11), 十五 (15)", "", "", "十十一十五"], "exs": [["número + 十 = decenas: 二十 (20), 五十 (50)", "", "", "十二十五十"], ["número + 十 + número: 二十五 (25), 九十九 (99)", "", "", "十二十五九十九"]]}, {"t": "<b>百, 零 y la diferencia entre 两 y 二</b><br>百 = cien. 一百 (100), 两百 / 二百 (200).<br>零 = cero. Se usa para el cero solo o dentro de un número: 一百零五 (105).<br>Hay dos formas de decir “dos”:<br>Número + clasificador + persona/cosa: 两名老师, 五名学生.", "ex": ["二 para contar y en los números: 一、二、三… · 十二 · 二十", "", "", "二一、二、三十二二十"], "exs": [["两 antes de un clasificador: 两名学生 (dos estudiantes), nunca 二名学生.", "", "", "两两名学生二名学生"]]}, {"t": "<b>La edad: 几岁</b><br>几 pregunta un número pequeño (normalmente menos de 10). 岁 = años de edad.<br>Sujeto + número + 岁 — sin 是:<br>Pregunta: 你几岁？ Úsala solo con niños. Con un adulto suena raro (por eso el maestro Wang se ríe de David).<br>Para decir “no tengo… años” sí se usa 不是: 我不是五岁。<br>生日快乐！ = ¡Feliz cumpleaños!", "ex": ["我五岁。", "wǒ wǔ suì", "", "我五岁。"], "exs": [["她四十五岁。", "tā sìshíwǔ suì", "", "她四十五岁。"]]}], "sent": [[{"b": ["好", "九十九"], "p": "！", "es": "¡Bien! ¡Noventa y nueve!", "show": "好！九十九！"}, {"b": ["老师", "九十九"], "p": "！", "es": "¡Maestro, noventa y nueve!", "show": "老师，九十九！"}, {"b": ["大卫", "一百"], "p": "！", "es": "David, ¡cien!", "show": "大卫，一百！"}, {"b": ["一百", "谢谢", "老师"], "p": "！", "es": "¿Cien? ¡Gracias, maestro!", "show": "一百？谢谢老师！"}, {"b": ["我", "叫", "花花"], "p": "。", "es": "Me llamo Huahua.", "show": "我叫花花。"}, {"b": ["我", "五", "岁"], "p": "！", "es": "¡Tengo cinco años!", "show": "我五岁！"}], [{"b": ["安娜", "九十八", "小雨", "九十九"], "p": "。", "es": "Ana, noventa y ocho. Xiaoyu, noventa y nueve.", "show": "安娜，九十八。小雨，九十九。"}, {"b": ["老师", "我", "是", "零", "吗"], "p": "？", "es": "Maestro, ¿yo tengo cero?", "show": "老师，我是零吗？"}, {"b": ["你好", "你", "叫", "什么", "名字"], "p": "？", "es": "¡Hola! ¿Cómo te llamas?", "show": "你好！你叫什么名字？"}, {"b": ["花花", "你", "几", "岁"], "p": "？", "es": "Huahua, ¿cuántos años tienes?", "show": "花花，你几岁？"}, {"b": ["五", "岁", "生日", "快乐"], "p": "！", "es": "¡Cinco años! ¡Feliz cumpleaños!", "show": "五岁！生日快乐！"}, {"b": ["王老师", "您", "几", "岁"], "p": "？", "es": "Maestro Wang, ¿cuántos años tiene?", "show": "王老师，您几岁？"}], [{"b": ["不错", "你们", "是", "五", "名", "学生", "吗"], "p": "？", "es": "¡Muy bien! ¿Ustedes son cinco estudiantes?", "show": "不错！你们是五名学生吗？"}, {"b": ["不", "是", "老师", "我们", "是", "四", "名", "学生"], "p": "！", "es": "No, maestro. ¡Somos cuatro estudiantes!", "show": "不是，老师。我们是四名学生！"}, {"b": ["我们", "是", "两", "名", "墨西哥", "学生", "马丁", "我"], "p": "！", "es": "Somos dos estudiantes mexicanos: Martín ¡y yo!", "show": "我们是两名墨西哥学生：马丁、我！"}, {"b": ["大卫", "我", "不", "是", "五", "岁", "我", "四十五", "岁"], "p": "。", "es": "David, ¡no tengo cinco años! Tengo cuarenta y cinco.", "show": "大卫，我不是五岁！我四十五岁。"}]], "q": [{"s": "花花，你__岁？", "a": "几", "o": ["两", "二", "几", "岁"], "es": "", "why": ""}, {"s": "我七__。", "a": "岁", "o": ["两", "二", "几", "岁"], "es": "", "why": ""}, {"s": "我们是__名学生。", "a": "两", "o": ["两", "二", "几", "岁"], "es": "", "why": ""}, {"s": "一、__、三！", "a": "二", "o": ["两", "二", "几", "岁"], "es": "", "why": ""}, {"s": "你几岁？——__", "a": "我六岁。", "o": ["我是学生。", "我六岁。", "我叫花花。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "生日快乐！——__", "a": "谢谢！", "o": ["谢谢！", "没关系！", "对不起！"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "“Dos estudiantes”——__", "a": "两名学生", "o": ["二名学生", "两名学生", "两学生名"], "es": "Elige la respuesta correcta.", "why": ""}]}, {"id": 4, "zh": "第4课", "es": "Mi familia", "words": [["家", "jiā", "casa, familia"], ["爸爸", "bàba", "papá"], ["妈妈", "māma", "mamá"], ["的", "de", "partícula de posesión"], ["哥哥", "gēge", "hermano mayor"], ["姐姐", "jiějie", "hermana mayor"], ["有", "yǒu", "tener, haber"], ["没有", "méiyǒu", "no tener, no haber"], ["弟弟", "dìdi", "hermano menor"], ["妹妹", "mèimei", "hermana menor"], ["个", "gè", "clasificador general"], ["口", "kǒu", "clasificador de miembros de familia; boca"], ["和", "hé", "y, con"], ["谁", "shéi", "quién"], ["家人", "jiārén", "familiares"]], "apoyo": [["奶奶", "nǎinai", "abuela"], ["爷爷", "yéye", "abuelo"], ["妻子", "qīzi", "esposa"], ["丈夫", "zhàngfu", "esposo"], ["男孩儿", "nánháir", "niño"], ["女孩儿", "nǚháir", "niña"], ["小孩儿", "xiǎoháir", "niño pequeño"]], "sp": {"A": {"n": "小雨", "a": "小", "p": 1.45}, "B": {"n": "安娜", "a": "安", "p": 1.3}, "C": {"n": "大卫", "a": "大", "p": 0.95}, "D": {"n": "王老师", "a": "王", "p": 0.8}, "E": {"n": "马丁", "a": "马", "p": 0.85}}, "dlgs": [{"title": "对话1 · La foto de la familia", "desc": "Ana le enseña a Xiaoyu una foto de su familia en el celular.", "lines": [["A", "安娜，他是你爸爸吗？", "Ānnà, tā shì nǐ bàba ma?", "Ana, ¿él es tu papá?"], ["B", "是，他是我爸爸。她是我的妈妈。", "Shì, tā shì wǒ bàba. Tā shì wǒ de māma.", "Sí, es mi papá. Ella es mi mamá."], ["A", "你爸爸是老师吗？", "Nǐ bàba shì lǎoshī ma?", "¿Tu papá es maestro?"], ["B", "不是。我妈妈是老师。", "Bú shì. Wǒ māma shì lǎoshī.", "No. Mi mamá es maestra."], ["A", "你爸爸、妈妈是墨西哥人吗？", "Nǐ bàba, māma shì Mòxīgē rén ma?", "¿Tu papá y tu mamá son mexicanos?"], ["B", "是，我家是墨西哥人。我爷爷、奶奶也是墨西哥人。", "Shì, wǒ jiā shì Mòxīgē rén. Wǒ yéye, nǎinai yě shì Mòxīgē rén.", "Sí, mi familia es mexicana. Mis abuelos también son mexicanos."]]}, {"title": "对话2 · ¿Tienes hermanos?", "desc": "Xiaoyu y Ana platican de sus hermanos.", "lines": [["A", "你有哥哥吗？", "Nǐ yǒu gēge ma?", "¿Tienes hermano mayor?"], ["B", "有，我有哥哥。你呢？", "Yǒu, wǒ yǒu gēge. Nǐ ne?", "Sí, tengo un hermano mayor. ¿Y tú?"], ["A", "我没有哥哥。我有姐姐。", "Wǒ méiyǒu gēge. Wǒ yǒu jiějie.", "No tengo hermano mayor. Tengo una hermana mayor."], ["B", "你姐姐是学生吗？", "Nǐ jiějie shì xuésheng ma?", "¿Tu hermana es estudiante?"], ["A", "不是，她是老师。", "Bú shì, tā shì lǎoshī.", "No, es maestra."], ["C", "我没有哥哥，也没有姐姐。", "Wǒ méiyǒu gēge, yě méiyǒu jiějie.", "Yo no tengo hermano mayor ni hermana mayor."]]}, {"title": "对话3 · ¿Cuántas personas hay en tu familia?", "desc": "En clase, el maestro Wang pregunta por las familias.", "lines": [["D", "大卫，你家有几口人？", "Dàwèi, nǐ jiā yǒu jǐ kǒu rén?", "David, ¿cuántas personas hay en tu familia?"], ["C", "我家有五口人：爸爸、妈妈、两个弟弟、我。", "Wǒ jiā yǒu wǔ kǒu rén: bàba, māma, liǎng gè dìdi, wǒ.", "En mi familia somos cinco: papá, mamá, dos hermanos menores y yo."], ["D", "你有妹妹吗？", "Nǐ yǒu mèimei ma?", "¿Tienes hermana menor?"], ["C", "没有，我没有妹妹。", "Méiyǒu, wǒ méiyǒu mèimei.", "No, no tengo hermana menor."], ["D", "安娜，你呢？", "Ānnà, nǐ ne?", "Ana, ¿y tú?"], ["B", "我家有五口人。我有一个哥哥、一个妹妹。", "Wǒ jiā yǒu wǔ kǒu rén. Wǒ yǒu yí gè gēge, yí gè mèimei.", "En mi familia somos cinco. Tengo un hermano mayor y una hermana menor."]]}, {"title": "对话4 · ¿Quién es?", "desc": "Martín enseña una foto de su familia en un cumpleaños.", "lines": [["B", "马丁，他是谁？", "Mǎdīng, tā shì shéi?", "Martín, ¿quién es él?"], ["E", "他是我爷爷。她是我奶奶。", "Tā shì wǒ yéye. Tā shì wǒ nǎinai.", "Es mi abuelo. Ella es mi abuela."], ["B", "两个小孩儿是谁？", "Liǎng gè xiǎoháir shì shéi?", "¿Quiénes son los dos niños?"], ["E", "男孩儿是我弟弟，女孩儿是我妹妹。", "Nánháir shì wǒ dìdi, nǚháir shì wǒ mèimei.", "El niño es mi hermano menor y la niña es mi hermana menor."], ["B", "她是谁？", "Tā shì shéi?", "¿Quién es ella?"], ["E", "她是王老师的妻子！王老师是她的丈夫。", "Tā shì Wáng lǎoshī de qīzi! Wáng lǎoshī shì tā de zhàngfu.", "¡Es la esposa del maestro Wang! El maestro Wang es su esposo."], ["B", "王老师和他的妻子也是你的家人吗？", "Wáng lǎoshī hé tā de qīzi yě shì nǐ de jiārén ma?", "¿El maestro Wang y su esposa también son de tu familia?"], ["E", "不是，不是！王老师是我爸爸的老师！", "Bú shì, bú shì! Wáng lǎoshī shì wǒ bàba de lǎoshī!", "¡No, no! El maestro Wang es el maestro de mi papá."]]}], "tip": [{"t": "<b>的 para decir de quién es algo</b><br>的 une al dueño con la cosa o la persona: dueño + 的 + cosa/persona.<br>Con la familia y con personas cercanas se puede quitar el 的:<br>家 significa “casa” y también “familia”: 我家 (mi casa / mi familia).", "ex": ["我的妈妈", "wǒ de māma", "mi mamá", "我的妈妈"], "exs": [["老师的名字", "lǎoshī de míngzi", "el nombre del maestro", "老师的名字"], ["王老师的家", "Wáng lǎoshī de jiā", "la casa del maestro Wang", "王老师的家"], ["我妈妈 = 我的妈妈", "wǒ māma = wǒ de māma", "", "我妈妈我的妈妈"], ["你爸爸 = 你的爸爸", "nǐ bàba = nǐ de bàba", "", "你爸爸你的爸爸"]]}, {"t": "<b>有 y 没有</b><br>有 = tener / haber. Sujeto + 有 + cosa/persona:<br>Para negar 有 se usa 没有, nunca 不有:<br>Pregunta: 你有…吗？ Respuesta corta: 有 (sí) / 没有 (no).", "ex": ["我有哥哥。", "wǒ yǒu gēge", "", "我有哥哥。"], "exs": [["她有姐姐。", "tā yǒu jiějie", "", "她有姐姐。"], ["我没有哥哥。 ✓", "wǒ méiyǒu gēge", "", "我没有哥哥。"], ["我不有哥哥。 ✗", "wǒ bù yǒu gēge", "", "我不有哥哥。"]]}, {"t": "<b>Clasificadores: 个 y 口</b><br>En chino, entre el número y la persona o cosa va un clasificador:<br>Número + clasificador + persona/cosa<br>Pregunta fija: 你家有几口人？ (¿Cuántas personas hay en tu familia?)<br>Recuerda: antes de clasificador, “dos” es 两: 两个妹妹.", "ex": ["个: el clasificador más común. 一个哥哥, 两个弟弟, 三个学生.", "", "", "个一个哥哥两个弟弟三个学生"], "exs": [["口: solo para contar a los miembros de una familia: 我家有五口人.", "", "", "口我家有五口人"]]}, {"t": "<b>和 y las preguntas con 谁</b><br>和 = “y”. Une personas o cosas, no frases completas:<br>Para unir tres o más se usa la coma de lista 、 y 和 antes del último: 爸爸、妈妈和我.<br>谁 = quién. Va donde va la respuesta:<br>家人 = los miembros de la familia.", "ex": ["爸爸和妈妈", "bàba hé māma", "", "爸爸和妈妈"], "exs": [["男孩儿和女孩儿是我弟弟、妹妹。", "nánháir hé nǚháir shì wǒ dìdi mèimei", "", "男孩儿和女孩儿是我弟弟、妹妹。"], ["他是谁？→ 他是我爷爷。", "tā shì shéi → tā shì wǒ yéye", "", "他是谁？他是我爷爷。"], ["谁是你哥哥？→ 他是我哥哥。", "shéi shì nǐ gēge → tā shì wǒ gēge", "", "谁是你哥哥？他是我哥哥。"]]}], "sent": [[{"b": ["安娜", "你", "呢"], "p": "？", "es": "Ana, ¿y tú?", "show": "安娜，你呢？"}, {"b": ["她", "是", "谁"], "p": "？", "es": "¿Quién es ella?", "show": "她是谁？"}, {"b": ["不", "是", "她", "是", "老师"], "p": "。", "es": "No, es maestra.", "show": "不是，她是老师。"}], [{"b": ["你", "爸爸", "是", "老师", "吗"], "p": "？", "es": "¿Tu papá es maestro?", "show": "你爸爸是老师吗？"}, {"b": ["你", "有", "哥哥", "吗"], "p": "？", "es": "¿Tienes hermano mayor?", "show": "你有哥哥吗？"}, {"b": ["你", "姐姐", "是", "学生", "吗"], "p": "？", "es": "¿Tu hermana es estudiante?", "show": "你姐姐是学生吗？"}, {"b": ["你", "有", "妹妹", "吗"], "p": "？", "es": "¿Tienes hermana menor?", "show": "你有妹妹吗？"}, {"b": ["没有", "我", "没有", "妹妹"], "p": "。", "es": "No, no tengo hermana menor.", "show": "没有，我没有妹妹。"}, {"b": ["马丁", "他", "是", "谁"], "p": "？", "es": "Martín, ¿quién es él?", "show": "马丁，他是谁？"}], [{"b": ["安娜", "他", "是", "你", "爸爸", "吗"], "p": "？", "es": "Ana, ¿él es tu papá?", "show": "安娜，他是你爸爸吗？"}, {"b": ["不", "是", "我", "妈妈", "是", "老师"], "p": "。", "es": "No. Mi mamá es maestra.", "show": "不是。我妈妈是老师。"}, {"b": ["有", "我", "有", "哥哥", "你", "呢"], "p": "？", "es": "Sí, tengo un hermano mayor. ¿Y tú?", "show": "有，我有哥哥。你呢？"}, {"b": ["我", "没有", "哥哥", "我", "有", "姐姐"], "p": "。", "es": "No tengo hermano mayor. Tengo una hermana mayor.", "show": "我没有哥哥。我有姐姐。"}, {"b": ["大卫", "你", "家", "有", "几", "口", "人"], "p": "？", "es": "David, ¿cuántas personas hay en tu familia?", "show": "大卫，你家有几口人？"}, {"b": ["他", "是", "我", "爷爷", "她", "是", "我", "奶奶"], "p": "。", "es": "Es mi abuelo. Ella es mi abuela.", "show": "他是我爷爷。她是我奶奶。"}]], "q": [{"s": "你家有几__人？", "a": "口", "o": ["的", "没有", "口", "谁"], "es": "", "why": ""}, {"s": "我__妹妹。", "a": "没有", "o": ["的", "没有", "口", "谁"], "es": "", "why": ""}, {"s": "他是__？", "a": "谁", "o": ["的", "没有", "口", "谁"], "es": "", "why": ""}, {"s": "她是王老师__妻子。", "a": "的", "o": ["的", "没有", "口", "谁"], "es": "", "why": ""}, {"s": "你有姐姐吗？——__", "a": "没有。", "o": ["没有。", "不有。", "不是。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "你家有几口人？——__", "a": "我家有四口人。", "o": ["我有四个。", "我家有四口人。", "我是四口人。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "他是谁？——__", "a": "他是我爸爸。", "o": ["他是我爸爸。", "他五岁。", "他有弟弟。"], "es": "Elige la respuesta correcta.", "why": ""}]}, {"id": 5, "zh": "第5课", "es": "Amigos y conocidos", "words": [["认识", "rènshi", "conocer"], ["很", "hěn", "muy"], ["高兴", "gāoxìng", "contento"], ["朋友", "péngyou", "amigo"], ["男朋友", "nánpéngyou", "novio"], ["女朋友", "nǚpéngyou", "novia"], ["他们", "tāmen", "ellos"], ["男", "nán", "hombre, masculino"], ["女", "nǚ", "mujer, femenino"], ["儿子", "érzi", "hijo"], ["女儿", "nǚ’ér", "hija"], ["孩子", "háizi", "niño, hijo"], ["同学", "tóngxué", "compañero de clase"], ["先生", "xiānsheng", "señor"], ["女士", "nǚshì", "señora"]], "apoyo": [["个子", "gèzi", "estatura"], ["高", "gāo", "alto"], ["告诉", "gàosu", "decirle a alguien"], ["记得", "jìde", "acordarse"], ["有意思", "yǒu yìsi", "interesante"], ["没意思", "méi yìsi", "aburrido"], ["最", "zuì", "el más"]], "sp": {"A": {"n": "大卫", "a": "大", "p": 0.95}, "B": {"n": "小雨", "a": "小", "p": 1.45}, "C": {"n": "丽丽", "a": "丽", "p": 1.2}, "D": {"n": "安娜", "a": "安", "p": 1.3}, "E": {"n": "王老师", "a": "王", "p": 0.8}, "F": {"n": "张女士", "a": "女", "p": 1.15}, "G": {"n": "张先生", "a": "先", "p": 0.75}}, "dlgs": [{"title": "对话1 · Mucho gusto", "desc": "En la cafetería, Xiaoyu presenta a su hermana mayor, Lili.", "lines": [["A", "小雨，她是谁？", "Xiǎoyǔ, tā shì shéi?", "Xiaoyu, ¿quién es ella?"], ["B", "她是我姐姐，她叫李丽丽。", "Tā shì wǒ jiějie, tā jiào Lǐ Lìli.", "Es mi hermana mayor, se llama Li Lili."], ["A", "你好！我叫大卫。认识你很高兴！", "Nǐ hǎo! Wǒ jiào Dàwèi. Rènshi nǐ hěn gāoxìng!", "¡Hola! Me llamo David. ¡Mucho gusto!"], ["C", "你好，大卫！认识你，我也很高兴。", "Nǐ hǎo, Dàwèi! Rènshi nǐ, wǒ yě hěn gāoxìng.", "¡Hola, David! Mucho gusto también."], ["A", "你是学生吗？", "Nǐ shì xuésheng ma?", "¿Eres estudiante?"], ["C", "不是，我是老师。", "Bú shì, wǒ shì lǎoshī.", "No, soy maestra."]]}, {"title": "对话2 · Mis amigos", "desc": "Ana y Xiaoyu ven a dos muchachos en el patio.", "lines": [["D", "小雨，他们是谁？", "Xiǎoyǔ, tāmen shì shéi?", "Xiaoyu, ¿quiénes son ellos?"], ["B", "他们是我的朋友。", "Tāmen shì wǒ de péngyou.", "Son mis amigos."], ["D", "他是你的男朋友吗？", "Tā shì nǐ de nánpéngyou ma?", "¿Él es tu novio?"], ["B", "不是，不是！他是我最好的朋友。他有女朋友。", "Bú shì, bú shì! Tā shì wǒ zuì hǎo de péngyou. Tā yǒu nǚpéngyou.", "¡No, no! Es mi mejor amigo. Él tiene novia."], ["D", "他个子很高！", "Tā gèzi hěn gāo!", "¡Es muy alto!"], ["B", "是，他个子很高。他也是学生。", "Shì, tā gèzi hěn gāo. Tā yě shì xuésheng.", "Sí, es muy alto. También es estudiante."]]}, {"title": "对话3 · ¿Tiene hijos?", "desc": "Ana platica con el maestro Wang después de clase.", "lines": [["D", "王老师，您有没有孩子？", "Wáng lǎoshī, nín yǒu méiyǒu háizi?", "Maestro Wang, ¿tiene hijos?"], ["E", "有，我有两个孩子：一个儿子，一个女儿。", "Yǒu, wǒ yǒu liǎng gè háizi: yí gè érzi, yí gè nǚ’ér.", "Sí, tengo dos hijos: un hijo y una hija."], ["D", "您的女儿是不是花花？", "Nín de nǚ’ér shì bú shì Huāhua?", "¿Su hija es Huahua?"], ["E", "是，花花是我的女儿。她五岁。", "Shì, Huāhua shì wǒ de nǚ’ér. Tā wǔ suì.", "Sí, Huahua es mi hija. Tiene cinco años."], ["D", "花花很有意思！您的儿子几岁？", "Huāhua hěn yǒu yìsi! Nín de érzi jǐ suì?", "¡Huahua es muy divertida! ¿Cuántos años tiene su hijo?"], ["E", "他十岁。", "Tā shí suì.", "Tiene diez años."], ["A", "老师，我们有几个男学生、几个女学生？", "Lǎoshī, wǒmen yǒu jǐ gè nán xuésheng, jǐ gè nǚ xuésheng?", "Maestro, ¿cuántos alumnos hombres y cuántas mujeres somos?"], ["E", "我们有两个男学生，三个女学生。", "Wǒmen yǒu liǎng gè nán xuésheng, sān gè nǚ xuésheng.", "Tenemos dos alumnos y tres alumnas."]]}, {"title": "对话4 · En la fiesta", "desc": "En una fiesta, Ana conoce a los papás de su compañero Martín.", "lines": [["D", "您好！您是不是张女士？", "Nín hǎo! Nín shì bú shì Zhāng nǚshì?", "Buenas tardes, ¿usted es la señora Zhang?"], ["F", "是，我是。你是……？", "Shì, wǒ shì. Nǐ shì……?", "Sí, soy yo. ¿Tú eres…?"], ["D", "我叫安娜。我是马丁的同学。", "Wǒ jiào Ānnà. Wǒ shì Mǎdīng de tóngxué.", "Me llamo Ana. Soy compañera de Martín."], ["F", "安娜，你好！他是我的先生。", "Ānnà, nǐ hǎo! Tā shì wǒ de xiānsheng.", "¡Hola, Ana! Él es mi esposo."], ["G", "认识你很高兴！马丁告诉我，你很有意思。", "Rènshi nǐ hěn gāoxìng! Mǎdīng gàosu wǒ, nǐ hěn yǒu yìsi.", "¡Mucho gusto! Martín me dijo que eres muy divertida."], ["D", "张先生，您好！我也很高兴认识您。", "Zhāng xiānsheng, nín hǎo! Wǒ yě hěn gāoxìng rènshi nín.", "¡Buenas tardes, señor Zhang! Yo también estoy muy contenta de conocerlo."], ["F", "我记得你！你是墨西哥人。", "Wǒ jìde nǐ! Nǐ shì Mòxīgē rén.", "¡Me acuerdo de ti! Eres mexicana."]]}], "tip": [{"t": "<b>很 + adjetivo</b><br>Para describir a alguien se usa 很 + adjetivo. ¡Sin 是!<br>A veces 很 no significa “muy”: solo acompaña al adjetivo. 我很高兴 puede ser simplemente “estoy contento”.<br>Frase fija para presentarse: 认识你很高兴！ (¡Mucho gusto en conocerte!)<br>认识 = conocer a una persona: 我认识他。", "ex": ["我很高兴。 ✓", "wǒ hěn gāoxìng", "", "我很高兴。"], "exs": [["我是高兴。 ✗", "wǒ shì gāoxìng", "", "我是高兴。"]]}, {"t": "<b>Palabras que describen a otra</b><br>En chino, la palabra que describe va antes:<br>他们 = ellos. Si el grupo es de hombres y mujeres, también se usa 他们.<br>最 = “el más”: 最好的朋友 (el mejor amigo).", "ex": ["男 + 朋友 = 男朋友", "nán + péngyou = nánpéngyou", "novio", "男朋友男朋友"], "exs": [["女 + 朋友 = 女朋友", "nǚ + péngyou = nǚpéngyou", "novia", "女朋友女朋友"], ["我的 + 朋友 = 我的朋友", "wǒ de + péngyou = wǒ de péngyou", "mi amigo", "我的朋友我的朋友"]], "ojo": "男朋友 es “novio”, no “amigo hombre”. Para “un amigo” se dice solo 朋友."}, {"t": "<b>Preguntas “sí o no” sin 吗</b><br>Otra forma de preguntar “sí o no” es poner el verbo en positivo y en negativo:<br>Significa lo mismo que con 吗:<br>¡Ojo! Con esta forma no se pone 吗 al final.<br>También con adjetivos: 你高兴不高兴？", "ex": ["是不是？ → 她是不是花花？", "shì bú shì → tā shì bú shì Huāhua", "", "是不是？她是不是花花？"], "exs": [["有没有？ → 您有没有孩子？", "yǒu méiyǒu → nín yǒu méiyǒu háizi", "", "有没有？您有没有孩子？"], ["您有孩子吗？ = 您有没有孩子？", "nín yǒu háizi ma = nín yǒu méiyǒu háizi", "", "您有孩子吗？您有没有孩子？"]]}, {"t": "<b>Verbo + persona, y los títulos 先生 y 女士</b><br>Muchos verbos llevan a una persona como objeto:<br>先生 y 女士 van después del apellido, como 老师:<br>我的先生 / 她的先生 = mi / su esposo.<br>同学 = compañero de clase (de la escuela).", "ex": ["我认识他们。", "wǒ rènshi tāmen", "", "我认识他们。"], "exs": [["我有一个同学。", "wǒ yǒu yí ge tóngxué", "", "我有一个同学。"], ["马丁告诉我……", "Mǎdīng gàosu wǒ", "Martín me dijo…", "马丁告诉我"], ["张先生 (señor Zhang) · 张女士 (señora Zhang) · 王老师", "", "", "张先生张女士王老师"]]}], "sent": [[{"b": ["他", "十", "岁"], "p": "。", "es": "Tiene diez años.", "show": "他十岁。"}, {"b": ["王老师", "您", "有", "没有", "孩子"], "p": "？", "es": "Maestro Wang, ¿tiene hijos?", "show": "王老师，您有没有孩子？"}, {"b": ["小雨", "她", "是", "谁"], "p": "？", "es": "Xiaoyu, ¿quién es ella?", "show": "小雨，她是谁？"}], [{"b": ["你", "是", "学生", "吗"], "p": "？", "es": "¿Eres estudiante?", "show": "你是学生吗？"}, {"b": ["不", "是", "我", "是", "老师"], "p": "。", "es": "No, soy maestra.", "show": "不是，我是老师。"}, {"b": ["小雨", "他们", "是", "谁"], "p": "？", "es": "Xiaoyu, ¿quiénes son ellos?", "show": "小雨，他们是谁？"}, {"b": ["他们", "是", "我", "的", "朋友"], "p": "。", "es": "Son mis amigos.", "show": "他们是我的朋友。"}, {"b": ["他", "个子", "很", "高"], "p": "！", "es": "¡Es muy alto!", "show": "他个子很高！"}], [{"b": ["她", "是", "我", "姐姐", "她", "叫", "李丽丽"], "p": "。", "es": "Es mi hermana mayor, se llama Li Lili.", "show": "她是我姐姐，她叫李丽丽。"}, {"b": ["你好", "大卫", "认识", "你", "我", "也", "很", "高兴"], "p": "。", "es": "¡Hola, David! Mucho gusto también.", "show": "你好，大卫！认识你，我也很高兴。"}, {"b": ["是", "他", "个子", "很", "高", "他", "也", "是", "学生"], "p": "。", "es": "Sí, es muy alto. También es estudiante.", "show": "是，他个子很高。他也是学生。"}, {"b": ["是", "花花", "是", "我", "的", "女儿", "她", "五", "岁"], "p": "。", "es": "Sí, Huahua es mi hija. Tiene cinco años.", "show": "是，花花是我的女儿。她五岁。"}, {"b": ["您", "好", "您", "是", "不", "是", "张女士"], "p": "？", "es": "Buenas tardes, ¿usted es la señora Zhang?", "show": "您好！您是不是张女士？"}, {"b": ["安娜", "你好", "他", "是", "我", "的", "先生"], "p": "。", "es": "¡Hola, Ana! Él es mi esposo.", "show": "安娜，你好！他是我的先生。"}]], "q": [{"s": "我__高兴。", "a": "很", "o": ["很", "不", "们", "女士"], "es": "", "why": ""}, {"s": "他__是我的同学。", "a": "不", "o": ["很", "不", "们", "女士"], "es": "", "why": ""}, {"s": "他__是我的朋友。", "a": "们", "o": ["很", "不", "们", "女士"], "es": "", "why": ""}, {"s": "张__，您好！", "a": "女士", "o": ["很", "不", "们", "女士"], "es": "", "why": ""}, {"s": "认识你很高兴！——__", "a": "我也很高兴认识你！", "o": ["我也很高兴认识你！", "没关系！", "不客气！"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "你有没有女朋友？——__", "a": "没有。", "o": ["有没有。", "没有。", "不是。"], "es": "Elige la respuesta correcta.", "why": ""}, {"s": "“Ella es muy alta”——__", "a": "她个子很高。", "o": ["她是个子高。", "她个子很高。", "她很是高。"], "es": "Elige la respuesta correcta.", "why": ""}]}];
+const CUAL={};
+LESSONS.forEach(l=>{l.q=(l.q&&l.q.length)?l.q:(CUAL[l.id]||[])});
+const EXTRA={};
+const DICT={};[...REVIEW,...LESSONS.flatMap(l=>l.words)].forEach(w=>{DICT[w[0]]=w[1]});Object.assign(DICT,EXTRA2,EXTRA);
+const pyOf=t=>DICT[t]||[...t].map(c=>DICT[c]||'').join(' ');
+
+const GAMES=[{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'r',ic:'三',name:'Triángulo',d:'Carácter → pinyin → significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'d',ic:'话',name:'Diálogo',d:'Escucha cada línea con su voz'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Ejercicios del libro'}];
+
+const prevWords=l=>{const p=LESSONS.slice(0,LESSONS.indexOf(l)).flatMap(x=>x.words);return p.length?p:REVIEW};
+const eLevelCount=l=>Math.ceil(l.words.length/8);
+const levelCount=(l,k)=>k==='e'?eLevelCount(l):k==='a'?l.sent.length:1;
+const lessonMax=l=>21+3*eLevelCount(l)+3*l.sent.length;
+
+/* ---------- guardado ---------- */
+let S={stars:{},lesson:1,py:true,rec:{},lbest:{},name:'',cmode:'py',lmode:'py'};
+try{const r=localStorage.getItem('alonsoLaoshiHSK1AL');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem('alonsoLaoshiHSK1AL',JSON.stringify(S))}catch(e){}}
+function st(id){const s=S.stars[id]||(S.stars[id]={});['t','m','c','l','r','z','q'].forEach(k=>{if(typeof s[k]!=='number')s[k]=0});['e','a'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s}
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+const lessonStars=id=>{const s=st(id);return s.t+s.m+s.c+s.l+s.r+s.z+s.q+sum(s.e)+sum(s.a)};
+const lvStars=(k,i)=>st(cur.id)[k][i]||0;
+const lvOpen=(k,i)=>i===0||lvStars(k,i-1)>=2;
+function defaultLevel(k){const n=levelCount(cur,k);let last=0;for(let i=0;i<n;i++){if(!lvOpen(k,i))break;last=i;if(lvStars(k,i)<3)return i}return last}
+
+/* ---------- voz ---------- */
+let zhVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t,pitch,onend){if(!('speechSynthesis' in window)){onend&&onend();return}try{speechSynthesis.cancel();t=String(t).replace(/…/g,'');const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;if(pitch)u.pitch=pitch;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}}
+
+/* ---------- ayuda de sonido ---------- */
+const IN_APP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger/i.test(navigator.userAgent||'');
+function soundHelp(){
+  let d=document.getElementById('sndBox');if(d){d.remove();return}
+  const ok='speechSynthesis' in window;
+  const stt=!ok?'⚠️ Este navegador no tiene voz. Ábrelo en Chrome o Safari.':IN_APP?'⚠️ Abriste el link dentro de otra app (WhatsApp, Facebook…). Ahí a veces no suena: ábrelo en Chrome o Safari.':!zhVoice?'⚠️ Tu celular no tiene la voz en chino instalada.':`✅ Tu celular sí tiene voz en chino.`;
+  d=document.createElement('div');d.id='sndBox';
+  d.innerHTML=`<div class="sndIn" role="dialog" aria-label="Ayuda de sonido"><h3 style="margin:0 0 8px">🔊 ¿No se escucha la voz?</h3><p><b>${stt}</b></p>
+  <ol style="padding-left:20px;margin:8px 0">
+  <li>Sube el volumen. En <b>iPhone</b> quita el <b>modo silencio</b> (el botoncito del costado).</li>
+  <li>Si lo abriste desde <b>WhatsApp, Facebook o Instagram</b>, toca el menú (⋮ o ···) y elige <b>"Abrir en el navegador"</b> (Chrome o Safari).</li>
+  <li><b>Android:</b> Ajustes → busca <b>"Texto a voz"</b> → Motor de Google → <b>Instalar datos de voz</b> → <b>Chino (Mandarín)</b>. Luego cierra y abre otra vez el link.</li>
+  <li><b>iPhone / iPad:</b> Ajustes → Accesibilidad → Contenido leído → Voces → <b>Chino</b> → descarga una voz.</li>
+  </ol>
+  <div class="row" style="justify-content:flex-start"><button class="btn primary" id="sndTest">Probar: 你好</button><button class="btn" id="sndClose">Cerrar</button></div></div>`;
+  document.body.appendChild(d);
+  d.onclick=e=>{if(e.target===d||e.target.id==='sndClose')d.remove();if(e.target.id==='sndTest'){pickVoice();say('你好')}};
+}
+(function(){const st=document.createElement('style');st.textContent='#sndBox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:999;padding:16px}#sndBox .sndIn{background:var(--surface,#fff);color:var(--ink,#222);max-width:460px;width:100%;border-radius:18px;padding:18px 20px;max-height:90vh;overflow:auto;line-height:1.45}#sndBox li{margin:6px 0}';document.head.appendChild(st)})();
+setTimeout(()=>{let shown=false;try{shown=sessionStorage.getItem('sndShown')==='1'}catch(e){}
+  if(shown)return;if(!('speechSynthesis' in window)||!zhVoice||IN_APP){try{sessionStorage.setItem('sndShown','1')}catch(e){}soundHelp()}},2500);
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=p=>p.toLowerCase().replace(/[\s’'-]/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const starsHtml=n=>[0,1,2].map(i=>`<span class="${i<n?'on':'off'}">★</span>`).join('');
+function pickUnique(list,n){const out=[],py=new Set(),es=new Set();
+  for(const w of shuffle(list).concat(shuffle(REVIEW))){if(out.length>=n)break;const a=norm(w[1]),b=w[2];if(py.has(a)||es.has(b)||out.some(x=>x[0]===w[0]))continue;py.add(a);es.add(b);out.push(w)}return out}
+
+let cur=LESSONS.find(l=>l.id===S.lesson)||LESSONS[0];
+let game='t',level=0,cleanup=null;
+const stage=$('#stage');
+function stopActive(){if(cleanup){try{cleanup()}catch(e){}cleanup=null}}
+
+/* ---------- interfaz ---------- */
+function renderHeader(){
+  const tot=LESSONS.reduce((a,l)=>a+lessonStars(l.id),0),max=LESSONS.reduce((a,l)=>a+lessonMax(l),0);
+  $('#total').textContent=`${tot} / ${max}`;
+  const b=$('#pyToggle');b.setAttribute('aria-pressed',S.py);b.textContent='Pinyin: '+(S.py?'sí':'no');
+}
+function renderTabs(){
+  $('#tabs').innerHTML=LESSONS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===cur.id}" data-l="${l.id}"><small>Lección ${l.id}</small><span class="zh">${l.zh}</span><span class="bar"><i style="width:${lessonStars(l.id)/lessonMax(l)*100}%"></i></span></button>`).join('');
+}
+function renderIntro(){
+  const n=lessonStars(cur.id),m=lessonMax(cur);
+  $('#intro').innerHTML=`<div><h2 class="zh">${cur.zh}</h2><p class="es">${cur.es} · ${cur.words.length} palabras</p>${cur.note?`<span class="note">${cur.note}</span>`:''}</div>
+  <div class="big-prog"><div class="lbl"><span>Avance de la lección</span><span>${n} / ${m} ★</span></div><div class="bar"><i style="width:${n/m*100}%"></i></div></div>`;
+  const exH=e=>`<div class="ex"><span class="zh">${e[0]}</span>${S.py&&e[1]?`<span class="py">${e[1]}</span>`:''}${e[2]?`<span class="t">${e[2]}</span>`:''}<button class="btn" data-say="${esc(e[3]||e[0])}" aria-label="Escuchar">${SPK}</button></div>`;
+  $('#tipBody').innerHTML='<ul class="tip-list">'+cur.tip.map(t=>`<li><p>${t.t}</p>${[t.ex,...(t.exs||[])].filter(Boolean).map(exH).join('')}${t.ojo?`<p class="ojo"><b>Ojo:</b> ${t.ojo}</p>`:''}</li>`).join('')+'</ul>';
+}
+function renderGames(){
+  const s=st(cur.id);
+  $('#games').innerHTML=GAMES.filter(g=>g.k!=='d'||cur.dlgs).map(g=>{
+    const n=levelCount(cur,g.k);
+    const tail=g.k==='d'?`<span class="tot">${cur.dlgs.length} textos del libro</span>`:(g.k==='e'||g.k==='a')?`<span class="tot"><span class="s">★</span> ${sum(s[g.k])} / ${n*3} · ${n} niveles</span>`:`<span class="st">${starsHtml(s[g.k])}</span>${g.k==='m'&&s.mt?`<span class="tot">${s.mt} ★ jugando</span>`:''}`;
+    return `<button class="game" aria-pressed="${g.k===game}" data-g="${g.k}"><span class="ic">${g.ic}</span><span><b>${g.name}</b><span class="d">${g.d}</span>${tail}</span></button>`}).join('');
+}
+function renderAll(){renderHeader();renderTabs();renderIntro();renderGames()}
+function award(k,n,lv){const s=st(cur.id);
+  if(k==='e'||k==='a'){if(n>(s[k][lv]||0))s[k][lv]=n}else if(n>s[k])s[k]=n;
+  save();renderHeader();renderTabs();renderIntro();renderGames()}
+
+function levelsBar(k){
+  const n=levelCount(cur,k);
+  return `<div class="levels">${Array.from({length:n},(_,i)=>{const open=lvOpen(k,i);
+    return `<button class="lv" data-lv="${i}" aria-pressed="${i===level}" ${open?'':'disabled'}><b>Nivel ${i+1}</b>${open?`<span class="st">${starsHtml(lvStars(k,i))}</span>`:'<span class="lock">Bloqueado</span>'}</button>`}).join('')}</div>`;
+}
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<14;i++){const e=document.createElement('span');e.className='burst';e.textContent='★';
+    const a=Math.random()*Math.PI*2,r=120+Math.random()*140;
+    e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');e.style.setProperty('--r',(Math.random()*360)+'deg');
+    stage.appendChild(e);setTimeout(()=>e.remove(),1200)}
+}
+const voiceNote=()=>('speechSynthesis' in window)?'':'<div class="notice">Este navegador no tiene voz. Prueba con Chrome o Edge.</div>';
+const msgFor=n=>n===3?'¡Excelente! 太棒了！':n===2?'¡Muy bien! 很好！':'¡Buen intento! 加油！';
+
+function finish(k,ratio,detail){
+  const n=ratio>=.85?3:ratio>=.6?2:1;
+  award(k,n,level);celebrate();
+  let extra='',nextBtn=`<button class="btn" data-next>Siguiente juego →</button>`;
+  const total=levelCount(cur,k);
+  if(level+1<total){
+    if(lvOpen(k,level+1)){extra=`<p>¡Abriste el nivel ${level+2}!</p>`;nextBtn=`<button class="btn go" data-nextlv>Nivel ${level+2} →</button>`}
+    else extra=`<p>Saca 2 estrellas para abrir el nivel ${level+2}.</p>`;
+  }else if(n>=2)extra='<p>¡Terminaste todos los niveles de esta lección!</p>';
+  stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>Nivel ${level+1} · ${detail}</p>${extra}
+  <div class="row"><button class="btn primary" data-again>Jugar otra vez</button>${nextBtn}</div></div>`;
+}
+
+/* ---------- tarjetas ---------- */
+function gTarjetas(){
+  const AP=cur.apoyo||[];let mode='n';
+  let deck=cur.words.slice(),i=0,flip=false,seen=new Set([0]),done=st(cur.id).t>=3;
+  function draw(){
+    const w=deck[i],ap=mode==='a';
+    stage.innerHTML=`<h3>Tarjetas</h3>${AP.length?`<div class="scn"><button data-md="n" aria-pressed="${!ap}">Palabras nuevas (${cur.words.length})</button><button data-md="a" aria-pressed="${ap}">Palabras de apoyo (${AP.length})</button></div>`:''}
+    <p class="sub">${ap?'Palabras de apoyo: solo para reconocerlas. <b>No se califican.</b>':'Toca la tarjeta para voltearla y escuchar.'}</p>${voiceNote()}
+    <button class="flash ${flip?'flip':''}" id="fc" aria-label="Voltear tarjeta"><span class="in">
+      <span class="face front"><span class="hz">${w[0]}</span><span class="hint">Toca para voltear</span></span>
+      <span class="face back"><span class="hz">${w[0]}</span><span class="py">${w[1]}</span><span class="es">${w[2]}</span></span></span></button>
+    <div class="row"><button class="btn" id="prev" aria-label="Anterior">←</button><span class="count">${i+1} / ${deck.length}</span><button class="btn" id="next" aria-label="Siguiente">→</button></div>
+    <div class="row"><button class="btn" id="sp">${SPK} Escuchar</button><button class="btn" id="mix">Revolver</button></div>
+    ${ap?'':done?'<div class="banner">¡Ya viste todas! ★★★</div>':`<p class="sub" style="margin:0">Vistas: ${seen.size} de ${deck.length}</p>`}`;
+    $('#fc').onclick=()=>{flip=!flip;$('#fc').classList.toggle('flip',flip);if(flip)say(w[0])};
+    $('#sp').onclick=()=>say(w[0]);
+    $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+    $('#mix').onclick=()=>{deck=shuffle(deck);i=0;flip=false;seen=new Set([0]);draw()};
+    stage.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{mode=b.dataset.md;deck=(mode==='a'?AP:cur.words).slice();i=0;flip=false;seen=new Set([0]);draw()});
+  }
+  function go(d){i=(i+d+deck.length)%deck.length;flip=false;seen.add(i);
+    if(mode==='n'&&!done&&seen.size===deck.length){done=true;award('t',3);celebrate()}draw()}
+  draw();
+}
+
+/* ---------- memorama 4×4 ---------- */
+function gMemorama(){
+  const pick=pickUnique(cur.words,8);
+  const P=pick.length;
+  let cards=shuffle(pick.flatMap((w,i)=>[{p:i,type:'hz',w},{p:i,type:'es',w}]));
+  let open=[],lock=false,errs=0,pairs=0;const seen=new Set();
+  const mate=i=>cards.findIndex((c,j)=>j!==i&&c.p===cards[i].p);
+  stage.innerHTML=`<h3>Memorama</h3><p class="sub">Encuentra cada carácter con su significado. ${P} parejas.</p>
+  <p class="sub" style="margin-top:-4px">Fallar con cartas nuevas <b>no cuenta</b>. Solo cuenta si ya habías visto la pareja. <b>★★★</b> con 8 errores o menos · <b>★★</b> hasta 10 · siempre ganas <b>★</b></p>
+  <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}"><span class="back">学</span></button>`).join('')}</div>
+  <div class="row"><span class="count" id="tries">Errores: 0</span><span class="count" id="pairs">Parejas: 0 / ${P}</span></div>`;
+  const els=[...stage.querySelectorAll('.mc')];
+  function face(i){const c=cards[i];return c.type==='hz'?`<span><span class="hz">${c.w[0]}</span>${S.py?`<span class="py">${c.w[1]}</span>`:''}</span>`:`<span class="es">${c.w[2]}</span>`}
+  els.forEach((el,i)=>el.onclick=()=>{
+    if(lock||el.classList.contains('open')||el.classList.contains('done'))return;
+    el.classList.add('open');el.innerHTML=face(i);if(cards[i].type==='hz')say(cards[i].w[0]);
+    open.push(i);
+    if(open.length===2){
+      const [a,b]=open;open=[];
+      if(cards[a].p===cards[b].p&&cards[a].type!==cards[b].type){
+        [a,b].forEach(k=>els[k].classList.add('done','open'));
+        say(cards[a].w[0]);pairs++;$('#pairs').textContent=`Parejas: ${pairs} / ${P}`;
+        if(pairs===P)setTimeout(()=>{const s=errs<=8?3:errs<=10?2:1;const ss=st(cur.id);ss.mt=(ss.mt||0)+s;award('m',s);celebrate();
+          const hint=s===3?'¡Perfecto!':`Con ${s===2?'8':'10'} errores o menos sacas ${s===2?'★★★':'★★'}.`;
+          stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(s)}</div><p class="msg">${msgFor(s)}</p><p>Ganaste <b>${s} ★</b> en esta ronda (${errs} ${errs===1?'error':'errores'}). ${hint}</p><p>Llevas <b>${ss.mt} ★</b> jugando memorama en esta lección.</p><div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`},700);
+      }else{
+        if(seen.has(mate(a))||(seen.has(a)&&seen.has(b))){errs++;$('#tries').textContent='Errores: '+errs}
+        lock=true;[a,b].forEach(k=>els[k].classList.add('bad'));
+        setTimeout(()=>{[a,b].forEach(k=>{els[k].classList.remove('open','bad');els[k].innerHTML='<span class="back">学</span>'});lock=false},1000)}
+      seen.add(a);seen.add(b);
+    }
+  });
+}
+
+/* ---------- escucha y elige ---------- */
+function escuchaRounds(lv){
+  const fresh=cur.words.slice(lv*8,lv*8+8);
+  if(lv===0)return shuffle(fresh);
+  const need=Math.max(8,fresh.length+2)-fresh.length;
+  const have=new Set(fresh.map(w=>w[0]));
+  return shuffle(fresh.concat(shuffle(prevWords(cur).filter(w=>!have.has(w[0]))).slice(0,need)));
+}
+function gEscucha(){
+  const rounds=escuchaRounds(level);
+  const pool=cur.words.concat(rounds.filter(w=>!cur.words.includes(w)));
+  let r=0,ok=0;
+  function draw(){
+    const w=rounds[r];
+    const dis=shuffle(pool.filter(x=>x[0]!==w[0]&&norm(x[1])!==norm(w[1]))).slice(0,3);
+    const opts=shuffle([w,...dis]);let answered=false;
+    const isRev=!cur.words.includes(w);
+    stage.innerHTML=`<h3>Escucha y elige</h3>${levelsBar('e')}<p class="sub" style="margin:0">Toca el botón rojo y escoge la palabra que oíste.</p>${voiceNote()}
+    <button class="play" id="play" aria-label="Escuchar palabra">${SPK}</button>
+    ${isRev?'<span class="note" style="margin:-6px 0 0">Repaso de otra lección</span>':''}
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz">${o[0]}</span></button>`).join('')}</div>
+    <div class="row"><span class="count">${r+1} / ${rounds.length}</span><span class="count">Aciertos: ${ok}</span></div>
+    <div class="row" id="nx"></div>`;
+    $('#play').onclick=()=>say(w[0]);
+    setTimeout(()=>say(w[0]),250);
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const o=opts[+b.dataset.i];const right=o[0]===w[0];if(right)ok++;
+      stage.querySelectorAll('.opt').forEach((x,i)=>{const oo=opts[i];x.innerHTML=`<span class="hz">${oo[0]}</span><span class="py">${oo[1]}</span><span class="es">${oo[2]}</span>`;if(oo[0]===w[0])x.classList.add('ok')});
+      if(!right)b.classList.add('no');else celebrate();
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<rounds.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<rounds.length)draw();else finish('e',ok/rounds.length,`Acertaste ${ok} de ${rounds.length}.`)};
+    });
+  }
+  draw();
+}
+
+/* ---------- arma la frase ---------- */
+function gArma(){
+  const rounds=shuffle(cur.sent[level]);let r=0,firstOk=0;
+  function draw(){
+    const s=rounds[r],target=s.b.join(''),accept=[target,...(s.alt||[])];
+    let pool=s.b.map((t,i)=>({t,i}));
+    do{pool=shuffle(pool)}while(pool.length>1&&accept.includes(pool.map(x=>x.t).join('')));
+    let ans=[],tries=0,solved=false;
+    const shown=s.show||target+s.p;
+    stage.innerHTML=`<h3>Arma la frase</h3>${levelsBar('a')}<p class="sub" style="margin:0">Ordena los bloques para decir esto en chino:</p>
+    <p class="prompt">“${s.es}”</p>
+    <div class="answer" id="ans"></div><div class="pool" id="pool"></div>
+    <p class="feedback" id="fb"></p>
+    <div class="row" id="ctl"><button class="btn" id="hear">${SPK} Escuchar la frase</button><button class="btn primary" id="chk" disabled>Revisar</button></div>
+    <div class="row"><span class="count">${r+1} / ${rounds.length}</span></div>`;
+    const blk=x=>`<button class="blk" data-k="${x.i}"><span class="hz">${x.t}</span>${S.py?`<span class="py">${pyOf(x.t)}</span>`:''}</button>`;
+    function paint(){
+      $('#ans').innerHTML=ans.map(blk).join('');$('#pool').innerHTML=pool.map(blk).join('');
+      $('#chk').disabled=solved||pool.length>0;
+      $('#ans').querySelectorAll('.blk').forEach(b=>b.onclick=()=>{if(solved)return;const k=+b.dataset.k;const x=ans.find(y=>y.i===k);ans=ans.filter(y=>y!==x);pool.push(x);clearFb();paint()});
+      $('#pool').querySelectorAll('.blk').forEach(b=>b.onclick=()=>{if(solved)return;const k=+b.dataset.k;const x=pool.find(y=>y.i===k);pool=pool.filter(y=>y!==x);ans.push(x);say(x.t);clearFb();paint()});
+    }
+    function clearFb(){$('#ans').classList.remove('no');$('#fb').className='feedback';$('#fb').textContent=''}
+    $('#hear').onclick=()=>say(target);
+    $('#chk').onclick=()=>{
+      const got=ans.map(x=>x.t).join('');
+      if(accept.includes(got)){solved=true;if(tries===0)firstOk++;
+        $('#ans').classList.add('ok');$('#fb').className='feedback ok';$('#fb').innerHTML=`¡Correcto! <span class="zh">${shown}</span>`;
+        say(got);celebrate();paint();
+        $('#ctl').innerHTML=`<button class="btn" id="hear2">${SPK} Otra vez</button><button class="btn go" id="go">${r+1<rounds.length?'Siguiente →':'Ver resultado'}</button>`;
+        $('#hear2').onclick=()=>say(got);
+        $('#go').onclick=()=>{r++;if(r<rounds.length)draw();else finish('a',firstOk/rounds.length,`${firstOk} de ${rounds.length} frases al primer intento.`)};
+      }else{tries++;$('#ans').classList.remove('no');void $('#ans').offsetWidth;$('#ans').classList.add('no');
+        $('#fb').className='feedback no';
+        $('#fb').innerHTML=tries>=2?`Así va: <span class="zh">${shown}</span> — acomódala tú.`:'Casi… cambia el orden e intenta otra vez.';
+        if(tries>=2)say(target)}
+    };
+    paint();
+  }
+  draw();
+}
+
+/* ---------- contra reloj (4×4, 8 parejas) ---------- */
+const MEDAL=t=>t<=20?['oro','Oro',3]:t<=35?['plata','Plata',2]:['bronce','Bronce',1];
+function recTable(list,hi){
+  if(!list.length)return '<p class="sub" style="margin:0">Todavía no hay marcas. ¡Sé el primero!</p>';
+  return `<table class="rec"><thead><tr><th>#</th><th>Nombre</th><th>Medalla</th><th>Tiempo</th></tr></thead><tbody>${list.slice(0,5).map((r,i)=>`<tr class="${r===hi?'me':''}"><td>${i+1}</td><td>${esc(r.n)}</td><td>${MEDAL(r.t)[1]}</td><td>${r.t.toFixed(1)} s</td></tr>`).join('')}</tbody></table>`;
+}
+function gReloj(){
+  let mode=S.cmode==='es'?'es':'py';
+  const recs=()=>((S.rec[cur.id]||(S.rec[cur.id]={}))[mode]||(S.rec[cur.id][mode]=[]));
+  function setup(){
+    stage.innerHTML=`<h3>Contra reloj</h3><p class="sub">Une cada carácter con su ${mode==='py'?'pinyin':'significado'} lo más rápido que puedas. Cada error suma 1 segundo.</p>
+    <div class="setup">
+      <label for="pname">¿Quién juega?</label><input id="pname" class="name" maxlength="16" value="${esc(S.name||'')}" placeholder="Tu nombre" autocomplete="off">
+      <div class="seg" role="group" aria-label="Qué unir"><button data-mode="py" aria-pressed="${mode==='py'}">Carácter + pinyin</button><button data-mode="es" aria-pressed="${mode==='es'}">Carácter + español</button></div>
+      <button class="btn primary" id="go">¡Empezar!</button>
+      <p class="sub" style="margin:0">Oro: 20 s o menos · Plata: 35 s o menos</p>
+      ${recTable(recs())}
+    </div>`;
+    stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;S.cmode=mode;S.name=($('#pname').value||'').trim().slice(0,16);save();setup()});
+    $('#go').onclick=()=>{S.name=($('#pname').value||'').trim().slice(0,16);save();play()};
+  }
+  function play(){
+    const words=pickUnique(cur.words,8);
+    const tiles=shuffle(words.flatMap((w,i)=>[{p:i,type:'hz',w},{p:i,type:mode,w}]));
+    let sel=null,left=words.length,pen=0,t0=null,timer=null,busy=false;
+    stage.innerHTML=`<h3>Contra reloj</h3><div class="clock" id="clk">0.0 s</div><p class="sub" style="margin:0" id="hintc">El reloj arranca con tu primer toque.</p>
+    <div class="match">${tiles.map((c,i)=>`<button class="mt" data-i="${i}">${c.type==='hz'?`<span class="hz">${c.w[0]}</span>`:c.type==='py'?`<span class="py">${c.w[1]}</span>`:`<span class="es">${c.w[2]}</span>`}</button>`).join('')}</div>`;
+    const els=[...stage.querySelectorAll('.mt')];
+    const now=()=>(t0?(performance.now()-t0)/1000:0)+pen;
+    const tick=()=>{const c=$('#clk');if(c)c.textContent=now().toFixed(1)+' s'};
+    cleanup=()=>clearInterval(timer);
+    function pop(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();const p=document.createElement('span');p.className='pen';p.textContent='+1 s';p.style.left=(r.left-s.left+r.width/2-22)+'px';p.style.top=(r.top-s.top)+'px';stage.appendChild(p);setTimeout(()=>p.remove(),900)}
+    els.forEach((el,i)=>el.onclick=()=>{
+      if(busy||el.classList.contains('gone'))return;
+      if(!t0){t0=performance.now();timer=setInterval(tick,100);$('#hintc').textContent='¡Rápido!'}
+      if(sel===null){sel=i;el.classList.add('sel');if(tiles[i].type==='hz')say(tiles[i].w[0]);return}
+      if(sel===i){el.classList.remove('sel');sel=null;return}
+      const a=tiles[sel],b=tiles[i];
+      if(a.type===b.type){els[sel].classList.remove('sel');sel=i;el.classList.add('sel');if(b.type==='hz')say(b.w[0]);return}
+      if(a.p===b.p){say(a.w[0]);[sel,i].forEach(k=>{els[k].classList.remove('sel');els[k].classList.add('gone')});sel=null;left--;
+        if(left===0){clearInterval(timer);cleanup=null;const total=Math.round(now()*10)/10;tick();setTimeout(()=>done(total),400)}}
+      else{pen+=1;busy=true;const s=sel;sel=null;[s,i].forEach(k=>{els[k].classList.remove('sel');els[k].classList.add('bad')});pop(el);tick();
+        setTimeout(()=>{[s,i].forEach(k=>els[k].classList.remove('bad'));busy=false},400)}
+    });
+  }
+  function done(total){
+    const list=recs();const prevBest=list.length?list[0].t:Infinity;
+    const entry={n:S.name||'Jugador',t:total};list.push(entry);list.sort((x,y)=>x.t-y.t);list.splice(10);save();
+    const [cls,label,stars]=MEDAL(total);award('c',stars);celebrate();
+    stage.innerHTML=`<div class="result"><div class="medal ${cls}">${label}</div><p class="msg">${total.toFixed(1)} segundos</p>
+    <p>${total<prevBest?'¡Nueva mejor marca!':`Mejor marca: ${prevBest.toFixed(1)} s`}</p>
+    ${recTable(list,entry)}
+    <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+  }
+  setup();
+}
+
+/* ---------- lluvia de caracteres ---------- */
+function gLluvia(){
+  let mode=S.lmode==='au'?'au':'py';
+  function setup(){
+    const best=S.lbest[cur.id]||0;
+    stage.innerHTML=`<h3>Lluvia de caracteres</h3><p class="sub">Toca el carácter correcto antes de que llegue al suelo. Cada vez caen más rápido. Tienes 3 vidas.</p>${voiceNote()}
+    <div class="setup">
+      <div class="seg" role="group" aria-label="Pista"><button data-mode="py" aria-pressed="${mode==='py'}">Ver el pinyin</button><button data-mode="au" aria-pressed="${mode==='au'}">Escuchar la palabra</button></div>
+      <button class="btn primary" id="go">¡Empezar!</button>
+      <p class="count">Mejor puntaje: ${best}</p>
+      <p class="sub" style="margin:0">3 estrellas: 15 puntos · 2 estrellas: 8 puntos</p>
+    </div>`;
+    stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;S.lmode=mode;save();setup()});
+    $('#go').onclick=play;
+  }
+  function play(){
+    const pool=cur.words.concat(shuffle(prevWords(cur)).slice(0,6));
+    let score=0,lives=3,round=0,raf=null,drops=[],target=null,dur=7000,t0=0,over=false,locked=false;
+    stage.innerHTML=`<h3>Lluvia de caracteres</h3>
+    <div class="hud"><div class="target" id="tg"></div><span class="lives" id="lv"></span><span class="count" id="sc">Puntos: 0</span></div>
+    <div class="sky" id="sky"><div class="ground"></div></div>`;
+    const sky=$('#sky');
+    const hud=()=>{$('#lv').innerHTML=[0,1,2].map(i=>`<span class="${i<lives?'':'off'}">♥</span>`).join('');$('#sc').textContent='Puntos: '+score};
+    function next(){
+      if(over)return;
+      drops.forEach(d=>d.el.remove());drops=[];
+      if(lives<=0)return end();
+      round++;dur=Math.max(2600,7000-(round-1)*250);
+      const lanes=sky.clientWidth<480?3:4;
+      target=pool[Math.floor(Math.random()*pool.length)];
+      const others=shuffle(pool.filter(w=>w[0]!==target[0]&&norm(w[1])!==norm(target[1]))).slice(0,lanes-1);
+      shuffle([target,...others]).forEach((w,i,arr)=>{
+        const el=document.createElement('button');el.className='drop';el.textContent=w[0];el.setAttribute('aria-label',w[0]);
+        el.style.left=`calc(${(i+.5)/arr.length*100}% - clamp(36px,9.5%,55px))`;
+        const d={el,w,f:.88+Math.random()*.27};el.onclick=()=>hit(d);sky.appendChild(d.el);drops.push(d)});
+      $('#tg').innerHTML=mode==='py'?`<span>${target[1]}</span>`:`<button class="btn" id="rep">${SPK} Otra vez</button>`;
+      if(mode==='au'){say(target[0]);$('#rep').onclick=()=>say(target[0])}
+      t0=performance.now();locked=false;
+    }
+    const reveal=()=>drops.forEach(x=>{if(x.w[0]===target[0])x.el.classList.add('ok')});
+    function hit(d){
+      if(locked||over)return;
+      if(d.w[0]===target[0]){locked=true;score++;d.el.classList.add('ok');say(target[0]);hud();setTimeout(next,450)}
+      else if(!d.el.classList.contains('no')){d.el.classList.add('no');lives--;hud();if(lives<=0){locked=true;reveal();setTimeout(next,1000)}}
+    }
+    function frame(t){
+      if(over)return;
+      if(!locked&&drops.length){
+        const H=sky.clientHeight-10,p=(t-t0)/dur;
+        for(const d of drops){const sz=d.el.offsetHeight;const y=Math.min(H-sz,-sz+p*d.f*H);d.el.style.transform=`translateY(${y}px)`;
+          if(d.w[0]===target[0]&&y>=H-sz){locked=true;lives--;hud();reveal();say(target[0]);setTimeout(next,1000);break}}
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function end(){
+      over=true;cancelAnimationFrame(raf);cleanup=null;
+      const best=S.lbest[cur.id]||0;if(score>best){S.lbest[cur.id]=score;save()}
+      const n=score>=15?3:score>=8?2:1;award('l',n);if(score>0)celebrate();
+      stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>Hiciste ${score} puntos. ${score>best?'¡Nuevo récord!':`Récord: ${best}`}</p>
+      <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+    }
+    cleanup=()=>{over=true;cancelAnimationFrame(raf)};
+    hud();next();raf=requestAnimationFrame(frame);
+  }
+  setup();
+}
+
+/* ---------- completa el hueco (como la lectura del examen) ---------- */
+const fold=s=>s.replace(/[()]/g,'');
+function gHueco(){
+  const words=cur.words.map(w=>({k:fold(w[0]),w}));
+  const items=shuffle(cur.sent.flat()).map(s=>{
+    const OKR=new Set([...'了着过的地得一两这那到给上下起来出好跑走在']);
+    const cand=s.b.map((b,i)=>{const m=words.filter(o=>b.includes(o.k)&&(o.k.length>1||b===o.k||[...b.replace(o.k,'')].every(ch=>OKR.has(ch)))).sort((a,c)=>c.k.length-a.k.length)[0];return m?{b,i,x:m}:null}).filter(Boolean);
+    if(!cand.length)return null;const c=cand[Math.floor(Math.random()*cand.length)];return {s,i:c.i,x:c.x};
+  }).filter(Boolean).slice(0,8);
+  let r=0,ok=0;
+  function sentenceHtml(it,fill){
+    const s=it.s,blk=s.b[it.i],before=s.b.slice(0,it.i).join('')+blk.slice(0,blk.indexOf(it.x.k)),n=(before.split(it.x.k).length-1);
+    const base=s.show||s.b.join('')+s.p;let idx=-1;for(let k=0;k<=n;k++)idx=base.indexOf(it.x.k,idx+1);
+    const gap=`<span class="gap">${fill?it.x.k:'?'}</span>`;
+    return idx<0?s.b.map((b,k)=>k===it.i?b.replace(it.x.k,gap):b).join('')+s.p:esc(base.slice(0,idx))+gap+esc(base.slice(idx+it.x.k.length));
+  }
+  function draw(){
+    const it=items[r];let done=false;
+    const pos=it.x.w[3],inS=new Set(it.s.b);
+    const pool=words.filter(o=>o.k!==it.x.k&&!inS.has(o.k)&&norm(o.w[1])!==norm(it.x.w[1]));
+    const same=shuffle(pool.filter(o=>o.w[3]===pos)),other=shuffle(pool.filter(o=>o.w[3]!==pos));
+    const opts=shuffle([it.x,...same.concat(other).slice(0,3)]);
+    stage.innerHTML=`<h3>Completa el hueco</h3><p class="sub" style="margin:0">Como en la parte de lectura del examen: ¿qué palabra va?</p>
+    <p class="sentence zh" id="sen">${sentenceHtml(it,false)}</p><p class="trans" id="tr" hidden>${it.s.es}</p>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz" style="font-size:clamp(24px,5vw,32px)">${o.k}</span>${S.py?`<span class="py">${o.w[1]}</span>`:''}</button>`).join('')}</div>
+    <div class="row"><span class="count">${r+1} / ${items.length}</span><span class="count">Aciertos: ${ok}</span></div><div class="row" id="nx"></div>`;
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.i],right=o===it.x;
+      if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');stage.querySelector(`.opt[data-i="${opts.indexOf(it.x)}"]`).classList.add('ok')}
+      stage.querySelectorAll('.opt').forEach((x,i)=>{x.insertAdjacentHTML('beforeend',`<span class="es">${opts[i].w[2]}</span>`)});
+      $('#sen').innerHTML=sentenceHtml(it,true);$('#tr').hidden=false;say(it.s.b.join(''));
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<items.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<items.length)draw();else finishOne('z',ok/items.length,`Acertaste ${ok} de ${items.length}.`)}});
+  }
+  draw();
+}
+/* ---------- ¿cuál va? palabras parecidas (词语辨析) ---------- */
+function gCual(){
+  const items=shuffle(cur.q);let r=0,ok=0;
+  function draw(){
+    const it=items[r];let done=false;const [pre,post]=it.s.split('__');
+    stage.innerHTML=`<h3>¿Cuál va?</h3><p class="sub" style="margin:0">Ejercicios del libro: elige lo que va en el hueco.</p>
+    <p class="sentence zh" id="sen">${esc(pre)}<span class="gap">?</span>${esc(post)}</p><p class="trans">${it.es}</p>
+    <div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span>${S.py?`<span class="py">${pyOf(o)}</span>`:''}</button>`).join('')}</div>
+    <p class="feedback" id="fb"></p><div class="row"><span class="count">${r+1} / ${items.length}</span></div><div class="row" id="nx"></div>`;
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=b.dataset.o===it.a;
+      if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');[...stage.querySelectorAll('.opt')].find(x=>x.dataset.o===it.a).classList.add('ok')}
+      $('#sen').innerHTML=`${esc(pre)}<span class="gap">${it.a}</span>${esc(post)}`;say(pre+it.a+post);
+      $('#fb').className='feedback '+(right?'ok':'no');$('#fb').innerHTML=`${right?'¡Bien!':'Va'} <span class="zh">${it.a}</span>. ${it.why}`;
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<items.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<items.length)draw();else finishOne('q',ok/items.length,`Acertaste ${ok} de ${items.length}.`)}});
+  }
+  draw();
+}
+function finishOne(k,ratio,detail){
+  const n=ratio>=.85?3:ratio>=.6?2:1;award(k,n);celebrate();
+  stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>${detail}</p>
+  <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+}
+
+/* ---------- triángulo: carácter → pinyin → significado ---------- */
+function gTriangulo(){
+  const base=shuffle(cur.words).slice(0,10);let list=base.slice(),r=0,ok=0,review=false;const fails=[];
+  const all=cur.words.concat(REVIEW);
+  function others(w,f){const out=[];for(const x of shuffle(cur.words).concat(shuffle(REVIEW))){if(out.length>=2)break;
+    if(x[0]===w[0]||norm(x[f])===norm(w[f])||out.some(o=>norm(o[f])===norm(x[f])))continue;out.push(x)}return out}
+  function draw(){
+    if(r>=list.length){
+      if(!review&&fails.length){review=true;list=list.concat(fails);}
+      else return finishOne('r',ok/base.length,`${ok} de ${base.length} perfectas (pinyin y significado al primer intento).`);
+    }
+    const w=list[r];let step=0,perfect=true;const myId=RID;
+    function paint(){
+      const f=step===0?1:2,opts=shuffle([w,...others(w,f)]);let done=false;
+      stage.innerHTML=`<h3>Triángulo</h3><p class="sub" style="margin:0">${step===0?'¿Cómo se lee? Toca 🔊 para escuchar cada pinyin.':'Ahora: ¿qué significa?'} Ganas el punto si aciertas los dos.</p>${voiceNote()}
+      ${review&&r>=base.length?'<span class="note">Repaso de las que fallaste</span>':''}
+      <div class="steps"><span class="ok">汉字</span><span class="${step===0?'on':'ok'}">pinyin</span><span class="${step===1?'on':''}">significado</span></div>
+      <div class="bigzh">${w[0]}</div>${step===1?`<div class="row" style="margin-top:-8px"><b style="color:var(--sky);font-size:22px">${w[1]}</b><button class="btn" id="sp" aria-label="Escuchar">${SPK}</button></div>`:''}
+      <div class="opts one">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${f===1?`<span class="spk" data-s="${i}" role="button" aria-label="Escuchar">${SPK}</span>`:''}<span>${esc(o[f])}</span></button>`).join('')}</div>
+      <div class="row"><span class="count">${Math.min(r+1,list.length)} / ${list.length}</span><span class="count">Perfectas: ${ok}</span></div><div class="row" id="nx"></div>`;
+      if($('#sp'))$('#sp').onclick=()=>say(w[0]);
+      stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();say(opts[+b.dataset.s][0])});
+      stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(done)return;done=true;const o=opts[+b.dataset.i],right=o===w;
+        stage.querySelectorAll('.opt').forEach((x,i)=>{if(opts[i]===w)x.classList.add('ok')});
+        if(!right){b.classList.add('no');perfect=false}
+        say(w[0]);
+        setTimeout(()=>{if(myId!==RID)return;if(step===0){step=1;paint();return}
+          if(perfect){if(r<base.length)ok++;celebrate()}else if(r<base.length)fails.push(w);
+          r++;draw()},right?750:1500);
+      });
+    }
+    paint();
+  }
+  draw();
+}
+
+/* ---------- diálogo del libro, con voz por personaje ---------- */
+let dScene=0;
+function gDialogo(){
+  const SP=cur.sp||{};const P={A:.85,B:1.3,C:1.05};Object.keys(SP).forEach(k=>P[k]=SP[k].p);
+  if(dScene>=cur.dlgs.length)dScene=0;
+  const d=cur.dlgs[dScene];let showPy=S.py,showEs=true,playing=false;
+  const names=[...new Set(d.lines.map(l=>l[0]))];
+  stage.innerHTML=`<h3>Diálogo</h3><div class="scn">${cur.dlgs.map((x,i)=>`<button data-sc="${i}" aria-pressed="${i===dScene}">Texto ${i+1}</button>`).join('')}</div>
+  ${d.desc?`<p class="sub" style="margin:0 0 4px"><i>${esc(d.desc)}</i></p>`:''}<p class="sub" style="margin:0"><span class="zh">${esc(d.title)}</span>${Object.keys(SP).length?' · '+[...new Set(d.lines.map(l=>l[0]))].map(k=>SP[k]?`<b class="zh">${SP[k].a}</b> = ${SP[k].n}`:'').join(', '):''} · Toca cualquier línea para escucharla. Cada personaje tiene su voz.</p>${voiceNote()}
+  <div class="dtools"><button class="btn primary" id="dall">${SPK} Escuchar todo</button><button class="btn" id="dstop">Detener</button><button class="btn ${showPy?'on':''}" id="dpy">Pinyin</button><button class="btn on" id="des">Español</button></div>
+  <div class="dlg ${showPy?'':'hidepy'}" id="dlg">${d.lines.map((l,i)=>`<div class="dl ${names.indexOf(l[0])%2===1?'r':''}"><div class="dav" title="${SP[l[0]]?SP[l[0]].n:''}" ${l[0]==='C'||l[0]==='S'?'style="background:var(--jade)"':''}>${SP[l[0]]?SP[l[0]].a:l[0]}</div><button class="dbub" data-i="${i}"><span class="zh">${l[1]}</span><span class="py">${l[2]}</span><span class="es">${l[3]}</span></button></div>`).join('')}</div>
+  <div class="row"><button class="btn go" id="dnext">${dScene+1<cur.dlgs.length?'Siguiente texto →':'Volver al texto 1'}</button></div>`;
+  const bubs=[...stage.querySelectorAll('.dbub')];
+  function mark(i){bubs.forEach((b,k)=>b.classList.toggle('play',k===i))}
+  function playLine(i,next){const l=d.lines[i];mark(i);try{bubs[i].scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}say(l[1],P[l[0]]||1,()=>{mark(-1);next&&next()})}
+  bubs.forEach((b,i)=>b.onclick=()=>{playing=false;playLine(i)});
+  $('#dall').onclick=()=>{playing=true;let i=0;const go=()=>{if(!playing||i>=d.lines.length){playing=false;mark(-1);return}playLine(i++,()=>setTimeout(go,350))};go()};
+  $('#dstop').onclick=()=>{playing=false;try{speechSynthesis.cancel()}catch(e){}mark(-1)};
+  $('#dpy').onclick=()=>{showPy=!showPy;$('#dpy').classList.toggle('on',showPy);$('#dlg').classList.toggle('hidepy',!showPy)};
+  $('#des').onclick=()=>{showEs=!showEs;$('#des').classList.toggle('on',showEs);$('#dlg').classList.toggle('hidees',!showEs)};
+  stage.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{stopActive();dScene=+b.dataset.sc;gDialogo()});
+  $('#dnext').onclick=()=>{stopActive();dScene=(dScene+1)%cur.dlgs.length;gDialogo()};
+  cleanup=()=>{playing=false;try{speechSynthesis.cancel()}catch(e){}};
+}
+const RUN={d:gDialogo,t:gTarjetas,m:gMemorama,r:gTriangulo,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
+let RID=0;
+function start(k,lv){stopActive();RID++;game=k;level=(k==='e'||k==='a')?(lv??defaultLevel(k)):0;renderGames();RUN[k]()}
+
+/* ---------- eventos ---------- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=LESSONS.find(l=>l.id===+b.dataset.l);S.lesson=cur.id;dScene=0;save();renderAll();start('t')});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('.game');if(!b)return;start(b.dataset.g);try{stage.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(x){}});
+$('#sndBtn').onclick=soundHelp;
+$('#pyToggle').onclick=()=>{S.py=!S.py;save();renderHeader();renderIntro();start(game,level)};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s)say(s.dataset.say);
+  const lv=e.target.closest('.lv');if(lv&&!lv.disabled){start(game,+lv.dataset.lv);return}
+  if(e.target.closest('[data-again]'))start(game,level);
+  if(e.target.closest('[data-nextlv]'))start(game,level+1);
+  if(e.target.closest('[data-next]')){const G=GAMES.filter(g=>g.k!=='d'||cur.dlgs);const i=G.findIndex(g=>g.k===game);start(G[(i+1)%G.length].k)}
+});
+
+renderAll();start('t');
+</script>
+
+<style>
+/* ---------- Puente del panda ---------- */
+.pz{max-width:760px;margin:0 auto;text-align:center}
+.pz .levels{margin-bottom:10px}
+.pz-scene{position:relative;height:200px;border-radius:18px;overflow:hidden;margin:4px 0 8px;
+  background:linear-gradient(#cdeeff 0,#e9f7ff 36%,#62b6e8 36%,#2f86c4 100%);box-shadow:inset 0 -6px 0 #2373ad}
+.pz-water{position:absolute;left:0;right:0;top:36%;bottom:0;opacity:.35;
+  background:repeating-radial-gradient(circle at 0 100%,transparent 0 14px,#fff 15px 16px,transparent 17px 30px);
+  background-size:60px 30px;animation:pzw 6s linear infinite}
+@keyframes pzw{to{background-position:240px 0}}
+.pz-bank{position:absolute;top:30%;bottom:0;width:9%;background:linear-gradient(#8fd16f,#5aa548);}
+.pz-bank.l{left:0;border-radius:0 14px 0 0}.pz-bank.r{right:0;border-radius:14px 0 0 0}
+.pz-bamboo{position:absolute;right:1%;top:4%;font-size:34px}
+.pz-bridge{position:absolute;left:9%;right:9%;top:34%;display:flex;gap:3px;padding:0 2px}
+.pz-plank{flex:1;height:20px;border-radius:4px;background:#c58b4c;border:2px solid #8a5a2b;opacity:.28;transition:opacity .3s}
+.pz-plank.ok{opacity:1}
+.pz-plank.next{opacity:.6;outline:3px dashed #fff3;outline-offset:2px}
+.pz-plank.broke{opacity:0;transform:translateY(60px) rotate(25deg);transition:all .6s}
+.pz-rope{position:absolute;left:9%;right:9%;top:calc(34% - 26px);height:2px;background:#8a5a2b55}
+.pz-panda{position:absolute;top:calc(34% - 46px);font-size:42px;line-height:1;transform:translateX(-50%);transition:left .45s ease;z-index:2}
+.pz-panda.hop{animation:pzhop .45s ease}
+@keyframes pzhop{50%{margin-top:-28px}}
+.pz-panda.fall{animation:pzfall 1.1s ease-in forwards}
+@keyframes pzfall{30%{margin-top:-14px}100%{margin-top:150px;transform:translateX(-50%) rotate(200deg);opacity:0}}
+.pz-panda.win{animation:pzwin .5s ease 3}
+@keyframes pzwin{50%{margin-top:-22px}}
+.pz-splash{position:absolute;bottom:14%;font-size:40px;transform:translateX(-50%);animation:pzsp 1s ease-out forwards;z-index:3}
+@keyframes pzsp{0%{opacity:0;transform:translateX(-50%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.6)}}
+.pz-count{position:absolute;left:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#5a3a1a}
+.pz-falls{position:absolute;right:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#2373ad}
+.pz-msg{min-height:26px;font-size:17px;margin:6px 0}
+.pz-opts{display:grid;gap:10px;margin:8px 0}
+.pz-opt{font:inherit;cursor:pointer;color:#3a1a1a;border:3px solid #8a5a2b;border-radius:12px;padding:12px 10px;
+  background:repeating-linear-gradient(90deg,#e2b47c 0 22px,#d9a76c 22px 26px);box-shadow:0 4px 0 #8a5a2b;transition:transform .1s}
+.pz-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a2b}
+.pz-opt .zh{display:block;font-size:30px;font-weight:700;line-height:1.25}
+.pz-opt .py{display:block;font-size:15px;opacity:.8}
+.pz-opts.sen .pz-opt .zh{font-size:22px}
+.pz-opt.good{background:#9bdc8f;border-color:#3f8a33;box-shadow:0 4px 0 #3f8a33}
+.pz-opt.bad{background:#f1a0a0;border-color:#a33;box-shadow:0 4px 0 #a33;animation:pzsh .4s}
+@keyframes pzsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pz-big{font-size:20px;padding:12px 26px}
+@media (prefers-reduced-motion: reduce){.pz-water{animation:none}}
+</style>
+<script>
+/* ---------- Puente del panda: escucha y cruza el río ---------- */
+(function(){
+  var PANDA_LESSONS=[1,2,3,4,5];
+  var PG={k:'p',ic:'桥',name:'Puente del panda',d:'Escucha y cruza el río'};
+  var STEPS=8, LVN=['Palabras','Oraciones','Oración completa'];
+  var has=function(){return !!cur&&PANDA_LESSONS.indexOf(cur.id)>=0};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var pick1=function(a){return a[Math.floor(Math.random()*a.length)]};
+  var stxt=function(x){return x.show||(x.b.join('')+(x.p||''))};
+
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.p))s.p=[];return s};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='p')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s.p[lv]||0))s.p[lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    box.insertAdjacentHTML('beforeend','<button class="game" aria-pressed="'+(game==='p')+'" data-g="p"><span class="ic">'+PG.ic+'</span><span><b>'+PG.name+'</b><span class="d">'+PG.d+'</span><span class="tot"><span class="s">★</span> '+psum(s.p)+' / 9 · 3 niveles</span></span></button>')};
+  var _start=start; start=function(k,lv,go){
+    if(k!=='p')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game='p';level=0;renderGames();gPanda(lv,go)};
+
+  function gPanda(lv,go){
+    var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s.p[i]||0)<3)break}}
+    if(!open(lv))lv=0;
+    var bar='<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>';
+    var planks='';for(var j=0;j<STEPS;j++)planks+='<div class="pz-plank"></div>';
+    stage.innerHTML='<div class="pz">'+bar+
+      '<div class="pz-scene"><div class="pz-water"></div><div class="pz-bank l"></div><div class="pz-bank r"></div><div class="pz-bamboo">🎋</div>'+
+      '<div class="pz-rope"></div><div class="pz-bridge">'+planks+'</div><div class="pz-panda">🐼</div>'+
+      '<div class="pz-count">0 / '+STEPS+'</div><div class="pz-falls">💦 0</div></div>'+
+      '<p class="pz-msg"></p><div class="pz-opts"></div>'+
+      '<p><button class="btn pz-hear" hidden>🔊 Escuchar otra vez</button></p></div>';
+    var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda'),pl=root.querySelectorAll('.pz-plank'),
+        msg=root.querySelector('.pz-msg'),opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
+        cnt=root.querySelector('.pz-count'),fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene');
+    root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}});
+    var T=[],alive=true;
+    cleanup=function(){alive=false;T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
+    var later=function(f,ms){T.push(setTimeout(function(){if(alive)f()},ms))};
+    var xOf=function(p){return p<=0?4.5:p>STEPS?95.5:9+(p-.5)*(82/STEPS)};
+    var place=function(p){panda.style.left='clamp(22px, '+xOf(p)+'%, calc(100% - 22px))'};
+    place(0);
+
+    var help=['Escucha la palabra y toca la tabla correcta.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
+    if(!go){
+      msg.innerHTML=help+'<br>Si te equivocas, ¡el panda se cae al río y vuelve a empezar! Cruza sin caerte para ganar ★★★.';
+      opts.innerHTML='<div><button class="btn go pz-big">¡Empezar! 🐼</button></div>';
+      opts.querySelector('button').onclick=function(){start('p',lv,true)};
+      return;
+    }
+
+    // ----- preguntas -----
+    var words=cur.words.filter(function(w){return w&&w[0]});
+    var sents=[].concat.apply([],cur.sent||[]).filter(function(x){return x&&x.b&&x.b.length});
+    var allW=[].concat.apply([],LESSONS.map(function(l){return l.words}));
+    var deck=[];
+    function draw(src){if(!deck.length)deck=shuffle(src);return deck.pop()}
+    function q(){
+      if(lv===0){
+        var w=draw(words),o=shuffle(words.filter(function(x){return x[0]!==w[0]}))[0]||pick1(allW.filter(function(x){return x[0]!==w[0]}));
+        return {say:w[0],cls:'',opts:shuffle([w,o]).map(function(x){return {zh:x[0],py:x[1],ok:x[0]===w[0]}})};
+      }
+      var x=draw(sents),t=stxt(x);
+      if(lv===1){
+        var inL=x.b.filter(function(b){return words.some(function(w){return w[0]===b})});
+        var a=pick1(inL.length?inL:(x.b.filter(function(b){return b.length>1}).length?x.b.filter(function(b){return b.length>1}):x.b));
+        var bad=function(w){return t.indexOf(w[0])<0&&w[0].indexOf(a)<0};
+        var ds=shuffle(words.filter(bad));if(ds.length<2)ds=ds.concat(shuffle(allW.filter(bad)));
+        var seen={};ds=ds.filter(function(w){if(seen[w[0]])return false;seen[w[0]]=1;return true}).slice(0,2);
+        return {say:x.b.join(''),cls:'',opts:shuffle([{zh:a,ok:true}].concat(ds.map(function(w){return {zh:w[0],ok:false}})))};
+      }
+      var others=sents.filter(function(y){return stxt(y)!==t}).map(function(y){
+        return {y:y,n:y.b.filter(function(b){return x.b.indexOf(b)>=0}).length+Math.random()}}).sort(function(p,r){return r.n-p.n}).slice(0,4);
+      var two=shuffle(others).slice(0,2).map(function(o){return {zh:stxt(o.y),ok:false}});
+      return {say:x.b.join(''),cls:'sen',opts:shuffle([{zh:t,ok:true}].concat(two))};
+    }
+
+    var pos=0,falls=0,busy=false,cq=null;
+    var speak=function(){if(cq)say(cq.say)};
+    hear.hidden=false;hear.onclick=speak;
+    var ask=['¿Qué palabra oíste? 👂','¿Qué palabra está en la oración? 👂','¿Qué oración oíste? 👂'][lv];
+    function paint(){
+      pl.forEach(function(e,i){e.className='pz-plank'+(i<pos?' ok':i===pos?' next':'')});
+      cnt.textContent=pos+' / '+STEPS;fl.textContent='💦 '+falls;
+    }
+    function next(){
+      cq=q();busy=false;paint();msg.innerHTML=ask;
+      opts.className='pz-opts '+cq.cls;
+      opts.style.gridTemplateColumns=cq.cls==='sen'?'1fr':'repeat('+cq.opts.length+',1fr)';
+      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
+      later(speak,350);
+    }
+    opts.onclick=function(e){
+      var b=e.target.closest('.pz-opt');if(!b||busy||!cq)return;busy=true;
+      var o=cq.opts[+b.dataset.i];
+      if(o.ok){
+        b.classList.add('good');pos++;place(pos);panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('hop');paint();
+        if(pos>=STEPS){later(function(){place(STEPS+1);later(win,600)},450)}else later(next,650);
+      }else{
+        b.classList.add('bad');
+        opts.querySelectorAll('.pz-opt').forEach(function(e,i){if(cq.opts[i].ok)e.classList.add('good')});
+        falls++;fl.textContent='💦 '+falls;
+        if(pl[pos])pl[pos].classList.add('broke');
+        panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('fall');
+        later(function(){var sp=document.createElement('div');sp.className='pz-splash';sp.textContent='💦';sp.style.left=xOf(Math.max(pos,1))+'%';scene.appendChild(sp);later(function(){sp.remove()},1000)},500);
+        msg.innerHTML='¡Splash! 🐼💦 Era <b>'+cq.opts.filter(function(x){return x.ok})[0].zh+'</b>. ¡Vuelve a empezar!';
+        later(function(){say(cq.say)},300);
+        later(function(){pos=0;panda.style.transition='none';panda.classList.remove('fall');place(0);void panda.offsetWidth;panda.style.transition='';next()},2400);
+      }
+    };
+    function win(){
+      panda.classList.add('win');
+      var n=falls===0?3:falls<=2?2:1;
+      award('p',n,lv);celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.p[lv]||0)>=2;
+      var hint=n===3?'¡Cruzaste sin caerte!':'Cruza sin caerte para ganar ★★★.';
+      opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;
+      msg.innerHTML='';
+      opts.innerHTML='<div class="result"><div class="stars">'+starsHtml(n)+'</div><p class="msg">'+msgFor(n)+'</p><p>¡El panda llegó al bambú! 🎋 Ganaste <b>'+n+' ★</b> en el nivel '+(lv+1)+' ('+falls+' '+(falls===1?'caída':'caídas')+'). '+hint+'</p>'+
+        '<div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-again>Otra vez</button>'+(nextOpen?'<button class="btn go" data-nx>Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      var a=opts.querySelector('[data-again]');a.onclick=function(){start('p',lv,true)};
+      var nx=opts.querySelector('[data-nx]');if(nx)nx.onclick=function(){start('p',lv+1,true)};
+    }
+    next();
+  }
+  renderGames();
+})();
+</script>
+
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
+<script>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+(function(){
+  var NEW={"1": {"qd": [[{"hz": "谢谢！", "ok": "¡Gracias!", "bad": ["¡De nada!", "¡Perdón!"]}, {"hz": "没关系。", "ok": "No pasa nada.", "bad": ["¡De nada!", "¡Qué pena!"]}, {"hz": "我不是小雨。", "ok": "No soy Xiaoyu.", "bad": ["Soy Xiaoyu.", "No eres Xiaoyu."]}], [{"hz": "王老师，再见！", "ok": "¡Adiós, maestro Wang!", "bad": ["¡Hola, maestro Wang!", "¡Adiós, maestro Zhang!"]}, {"hz": "啊！对不起，对不起！", "ok": "¡Ah! ¡Perdón, perdón!", "bad": ["¡Ah! ¡Gracias, gracias!", "¡Ah! ¡No pasa nada!"]}, {"hz": "您好！您是老师吗？", "ok": "¡Buenos días! ¿Usted es el maestro?", "bad": ["¡Buenos días! Usted es el maestro.", "¡Buenos días! ¿Usted es estudiante?"]}, {"hz": "大卫，你是老师吗？", "ok": "David, ¿tú eres maestro?", "bad": ["David, ¿tú eres estudiante?", "David, ¿usted es maestro?"]}, {"hz": "不是，不是！我是学生。", "ok": "¡No, no! Soy estudiante.", "bad": ["¡Sí, sí! Soy estudiante.", "¡No, no! Soy maestro."]}], [{"hz": "你好！我是老师。我姓王。", "ok": "¡Hola! Soy el maestro. Me apellido Wang.", "bad": ["¡Hola! Soy estudiante. Me apellido Wang.", "¡Hola! Soy el maestro. Me apellido Zhang."]}, {"hz": "王老师，您好！我是安娜。我是学生。", "ok": "¡Buenos días, maestro Wang! Soy Ana. Soy estudiante.", "bad": ["¡Buenos días, maestro Wang! Soy Ana. Soy maestra.", "¡Buenos días, maestro Wang! Soy Xiaoyu. Soy estudiante."]}, {"hz": "王老师好！我是小雨。我是学生。", "ok": "¡Hola, maestro Wang! Soy Xiaoyu. Soy estudiante.", "bad": ["¡Hola, maestro Wang! Soy Xiaoyu. No soy estudiante.", "¡Hola, maestro Wang! Soy Ana. Soy estudiante."]}, {"hz": "安娜，你好！小雨，你好！", "ok": "¡Hola, Ana! ¡Hola, Xiaoyu!", "bad": ["¡Hola, Ana! ¡Adiós, Xiaoyu!", "¡Hola, Xiaoyu! ¡Hola, David!"]}, {"hz": "是，我是老师。你是学生吗？", "ok": "Sí, soy el maestro. ¿Tú eres estudiante?", "bad": ["Sí, soy el maestro. Tú eres estudiante.", "No, no soy el maestro. ¿Tú eres estudiante?"]}, {"hz": "是，我是学生。我是大卫。", "ok": "Sí, soy estudiante. Soy David.", "bad": ["Sí, soy maestro. Soy David.", "No, soy estudiante. Soy David."]}, {"hz": "大卫，你好！不错，不错！", "ok": "¡Hola, David! ¡Muy bien, muy bien!", "bad": ["¡Adiós, David! ¡Muy bien, muy bien!", "¡Hola, David! ¡Perdón, perdón!"]}]], "mc": {"t": [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"]], "lines": [[["你好", "nǐ hǎo", "hola"], ["！"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["安娜", "Ānnà", "Ana (nombre)"], ["。"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["，"], ["我", "wǒ", "yo"], ["不", "bù", "no"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["姓", "xìng", "apellidarse"], ["王", "Wáng", "Wang (apellido)"], ["。"]], [["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"], ["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"], ["大卫", "Dàwèi", "David (nombre)"], ["不", "bù", "no"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"]], [["我", "wǒ", "yo"], ["：“"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["，"], ["您", "nín", "usted"], ["好", "hǎo", "bueno, bien"], ["！”"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["安娜", "Ānnà", "Ana (nombre)"], ["，"], ["你好", "nǐ hǎo", "hola"], ["！"], ["不错", "búcuò", "nada mal"], ["，"], ["不错", "búcuò", "nada mal"], ["！”"]], [["我", "wǒ", "yo"], ["：“"], ["谢谢", "xièxie", "gracias"], ["！”"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["不客气", "bú kèqi", "de nada"], ["！”"]], [["我", "wǒ", "yo"], ["：“"], ["对不起", "duìbuqǐ", "perdón, lo siento"], ["，"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["。”"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["没关系", "méi guānxi", "no pasa nada"], ["。"], ["再见", "zàijiàn", "adiós"], ["！”"]], [["我", "wǒ", "yo"], ["：“"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["，"], ["再见", "zàijiàn", "adiós"], ["！”"]]], "q": [{"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["姓", "xìng", "apellidarse"], ["______。"]], "a": "王", "alt": []}, {"tk": [["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["不错", "búcuò", "nada mal"], ["，"], ["不错", "búcuò", "nada mal"], ["！”"], ["安娜", "Ānnà", "Ana (nombre)"], ["：“______！”"]], "a": "谢谢", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["：“"], ["谢谢", "xièxie", "gracias"], ["！”"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“______！”"]], "a": "不客气", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["：“"], ["对不起", "duìbuqǐ", "perdón, lo siento"], ["。”"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“______。”"]], "a": "没关系", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["再见", "zàijiàn", "adiós"], ["！”"], ["安娜", "Ānnà", "Ana (nombre)"], ["：“"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["，______！”"]], "a": "再见", "alt": []}], "n": [5, 8, 10]}}, "2": {"qd": [[{"hz": "我叫大卫。", "ok": "Me llamo David.", "bad": ["Me llamo Martín.", "Se llama David."]}, {"hz": "我是美国人。", "ok": "Soy estadounidense.", "bad": ["Soy mexicano.", "No soy estadounidense."]}, {"hz": "安娜，你呢？", "ok": "Ana, ¿y tú?", "bad": ["Ana, ¿y él?", "Ana, ¿y ustedes?"]}], [{"hz": "小雨，他是老师吗？", "ok": "Xiaoyu, ¿él es maestro?", "bad": ["Xiaoyu, ¿él es estudiante?", "Xiaoyu, ¿tú eres maestra?"]}, {"hz": "她是中国人吗？", "ok": "¿Ella es china?", "bad": ["¿Ella es mexicana?", "Ella es china."]}, {"hz": "大卫，你是哪国人？", "ok": "David, ¿de qué país eres?", "bad": ["David, ¿cómo te llamas?", "David, ¿de qué país es él?"]}, {"hz": "是，我们是学生。", "ok": "Sí, somos estudiantes.", "bad": ["Sí, ustedes son estudiantes.", "No, no somos estudiantes."]}, {"hz": "我们是外国学生。", "ok": "Somos estudiantes extranjeros.", "bad": ["Somos estudiantes chinos.", "Somos maestros extranjeros."]}], [{"hz": "你好！请问，你叫什么名字？", "ok": "¡Hola! Disculpa, ¿cómo te llamas?", "bad": ["¡Hola! Disculpa, ¿cuál es tu apellido?", "¡Hola! Disculpa, ¿cómo se llama él?"]}, {"hz": "我叫李小雨。你叫什么名字？", "ok": "Me llamo Li Xiaoyu. ¿Cómo te llamas?", "bad": ["Me llamo Li Xiaoyu. ¿De qué país eres?", "Me llamo Zhang Lele. ¿Cómo te llamas?"]}, {"hz": "我姓张，我叫张乐乐。", "ok": "Me apellido Zhang, me llamo Zhang Lele.", "bad": ["Me apellido Wang, me llamo Wang Lele.", "Me apellido Zhang, me llamo Zhang Xiaoyu."]}, {"hz": "是，他是王老师。他是中国人。", "ok": "Sí, es el maestro Wang. Es chino.", "bad": ["Sí, es el maestro Wang. Es mexicano.", "No, no es el maestro Wang. Es chino."]}, {"hz": "我不是中国人，我是外国人。我是美国人。", "ok": "Yo no soy chino, soy extranjero. Soy estadounidense.", "bad": ["Yo no soy chino, soy extranjero. Soy mexicano.", "Él no es chino, es extranjero. Es estadounidense."]}, {"hz": "小雨，你也是学生吗？", "ok": "Xiaoyu, ¿tú también eres estudiante?", "bad": ["Xiaoyu, ¿tú eres estudiante?", "Xiaoyu, ¿ella también es estudiante?"]}, {"hz": "老师，您也是墨西哥人吗？", "ok": "Maestro, ¿usted también es mexicano?", "bad": ["Maestro, ¿usted también es chino?", "Maestro, ¿usted es mexicano?"]}]], "mc": {"t": [["我们", "wǒmen", "nosotros"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"]], "lines": [[["我", "wǒ", "yo"], ["叫", "jiào", "llamarse"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["，"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["墨西哥", "Mòxīgē", "México"], ["人", "rén", "persona"], ["。"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"]], [["安娜", "Ānnà", "Ana (nombre)"], ["也", "yě", "también"], ["是", "shì", "ser"], ["墨西哥", "Mòxīgē", "México"], ["人", "rén", "persona"], ["，"], ["她", "tā", "ella"], ["也", "yě", "también"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"]], [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["美国", "Měiguó", "Estados Unidos"], ["人", "rén", "persona"], ["。"], ["他", "tā", "él"], ["是", "shì", "ser"], ["外国", "wàiguó", "extranjero"], ["学生", "xuésheng", "estudiante"], ["。"]], [["她", "tā", "ella"], ["叫", "jiào", "llamarse"], ["李小雨", "Lǐ Xiǎoyǔ", "Li Xiaoyu (nombre)"], ["，"], ["她", "tā", "ella"], ["是", "shì", "ser"], ["中国", "Zhōngguó", "China"], ["人", "rén", "persona"], ["。"], ["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["也", "yě", "también"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["也", "yě", "también"], ["是", "shì", "ser"], ["中国", "Zhōngguó", "China"], ["人", "rén", "persona"], ["。"], ["他", "tā", "él"], ["姓", "xìng", "apellidarse"], ["王", "Wáng", "Wang (apellido)"], ["，"], ["他", "tā", "él"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["你们", "nǐmen", "ustedes"], ["好", "hǎo", "bueno, bien"], ["！"], ["你们", "nǐmen", "ustedes"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？”"]], [["我们", "wǒmen", "nosotros"], ["：“"], ["王老师", "Wáng lǎoshī", "maestro Wang"], ["，"], ["您", "nín", "usted"], ["好", "hǎo", "bueno, bien"], ["！"], ["我们", "wǒmen", "nosotros"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。”"]]], "q": [{"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "墨西哥人", "alt": ["墨西哥"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "美国人", "alt": ["美国"]}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "中国人", "alt": ["中国"]}, {"tk": [["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["？"]], "a": "李小雨", "alt": ["小雨"]}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["姓", "xìng", "apellidarse"], ["什么", "shénme", "qué"], ["？"]], "a": "王", "alt": ["姓王"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["中国", "Zhōngguó", "China"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "墨西哥人", "alt": ["墨西哥"]}, {"tk": [["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["是", "shì", "ser"], ["外国", "wàiguó", "extranjero"], ["人", "rén", "persona"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}], "n": [5, 8, 10]}}, "3": {"qd": [[{"hz": "我五岁！", "ok": "¡Tengo cinco años!", "bad": ["¡Tengo cuatro años!", "¡Tengo quince años!"]}, {"hz": "我叫花花。", "ok": "Me llamo Huahua.", "bad": ["Me llamo Xiaoyu.", "Se llama Huahua."]}, {"hz": "四、五！", "ok": "¡Cuatro, cinco!", "bad": ["¡Cuatro, seis!", "¡Diez, cinco!"]}], [{"hz": "花花，你几岁？", "ok": "Huahua, ¿cuántos años tienes?", "bad": ["Huahua, ¿cómo te llamas?", "Huahua, ¿cuántos años tiene ella?"]}, {"hz": "大卫，一百！", "ok": "David, ¡cien!", "bad": ["David, ¡diez!", "Ana, ¡cien!"]}, {"hz": "老师，九十九！", "ok": "¡Maestro, noventa y nueve!", "bad": ["¡Maestro, diecinueve!", "¡Maestro, noventa y ocho!"]}, {"hz": "王老师，您几岁？", "ok": "Maestro Wang, ¿cuántos años tiene?", "bad": ["Maestro Wang, ¿cómo se llama?", "Maestro Zhang, ¿cuántos años tiene?"]}, {"hz": "十一、十二、十三！", "ok": "¡Once, doce, trece!", "bad": ["¡Once, doce, catorce!", "¡Uno, dos, tres!"]}], [{"hz": "不错！你们是五名学生吗？", "ok": "¡Muy bien! ¿Ustedes son cinco estudiantes?", "bad": ["¡Muy bien! ¿Ustedes son cuatro estudiantes?", "¡Muy bien! Ustedes son cinco estudiantes."]}, {"hz": "不是，老师。我们是四名学生！", "ok": "No, maestro. ¡Somos cuatro estudiantes!", "bad": ["No, maestro. ¡Somos diez estudiantes!", "Sí, maestro. ¡Somos cuatro estudiantes!"]}, {"hz": "安娜，九十八。小雨，九十九。", "ok": "Ana, noventa y ocho. Xiaoyu, noventa y nueve.", "bad": ["Ana, noventa y nueve. Xiaoyu, noventa y ocho.", "Ana, noventa y ocho. Xiaoyu, diecinueve."]}, {"hz": "老师，我是零吗？", "ok": "Maestro, ¿yo tengo cero?", "bad": ["Maestro, ¿yo tengo diez?", "Maestro, yo tengo cero."]}, {"hz": "不是，不是！你是六十。", "ok": "¡No, no! Tú tienes sesenta.", "bad": ["¡No, no! Tú tienes setenta.", "¡No, no! Tú tienes dieciséis."]}, {"hz": "我们是两名墨西哥学生：马丁、我！", "ok": "Somos dos estudiantes mexicanos: Martín ¡y yo!", "bad": ["Somos tres estudiantes mexicanos: Martín ¡y yo!", "Somos dos estudiantes estadounidenses: Martín ¡y yo!"]}, {"hz": "大卫，我不是五岁！我四十五岁。", "ok": "David, ¡no tengo cinco años! Tengo cuarenta y cinco.", "bad": ["David, ¡no tengo cinco años! Tengo cuarenta y cuatro.", "David, ¡no tengo cinco años! Tengo cincuenta y cinco."]}]], "mc": {"t": [["花花", "Huāhua", "Huahua (nombre)"], ["五", "wǔ", "cinco"], ["岁", "suì", "años (de edad)"]], "lines": [[["你好", "nǐ hǎo", "hola"], ["！"], ["我", "wǒ", "yo"], ["叫", "jiào", "llamarse"], ["花花", "Huāhua", "Huahua (nombre)"], ["，"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["中国", "Zhōngguó", "China"], ["人", "rén", "persona"], ["。"], ["我", "wǒ", "yo"], ["五", "wǔ", "cinco"], ["岁", "suì", "años (de edad)"], ["。"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["，"], ["他", "tā", "él"], ["四", "sì", "cuatro"], ["十", "shí", "diez"], ["五", "wǔ", "cinco"], ["岁", "suì", "años (de edad)"], ["。"]], [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["，"], ["她", "tā", "ella"], ["二", "èr", "dos"], ["十", "shí", "diez"], ["岁", "suì", "años (de edad)"], ["。"], ["大卫", "Dàwèi", "David (nombre)"], ["也", "yě", "también"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["，"], ["他", "tā", "él"], ["十", "shí", "diez"], ["九", "jiǔ", "nueve"], ["岁", "suì", "años (de edad)"], ["。"]], [["安娜", "Ānnà", "Ana (nombre)"], ["、"], ["大卫", "Dàwèi", "David (nombre)"], ["、"], ["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["、"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["四", "sì", "cuatro"], ["名", "míng", "clasificador de personas"], ["学生", "xuésheng", "estudiante"], ["。"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["花花", "Huāhua", "Huahua (nombre)"], ["，"], ["生日", "shēngrì", "cumpleaños"], ["快乐", "kuàilè", "feliz"], ["！”"]], [["我", "wǒ", "yo"], ["：“"], ["谢谢", "xièxie", "gracias"], ["！”"]]], "q": [{"tk": [["花花", "Huāhua", "Huahua (nombre)"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "五岁", "alt": ["五"]}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "四十五岁", "alt": ["四十五"]}, {"tk": [["花花", "Huāhua", "Huahua (nombre)"], ["是", "shì", "ser"], ["中国", "Zhōngguó", "China"], ["人", "rén", "persona"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "二十岁", "alt": ["二十"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "十九岁", "alt": ["十九"]}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["、"], ["大卫", "Dàwèi", "David (nombre)"], ["、"], ["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["、"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["几", "jǐ", "cuántos"], ["名", "míng", "clasificador de personas"], ["学生", "xuésheng", "estudiante"], ["？"]], "a": "四名", "alt": ["四", "四名学生"]}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["花花", "Huāhua", "Huahua (nombre)"], ["，"], ["生日", "shēngrì", "cumpleaños"], ["______！”"]], "a": "快乐", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["：“"], ["生日", "shēngrì", "cumpleaños"], ["快乐", "kuàilè", "feliz"], ["！”"], ["花花", "Huāhua", "Huahua (nombre)"], ["：“______！”"]], "a": "谢谢", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}], "n": [5, 8, 10]}}, "4": {"qd": [[{"hz": "你有哥哥吗？", "ok": "¿Tienes hermano mayor?", "bad": ["¿Tienes hermana mayor?", "¿Tienes hermano menor?"]}, {"hz": "不是，她是老师。", "ok": "No, es maestra.", "bad": ["Sí, es maestra.", "No, es estudiante."]}, {"hz": "马丁，他是谁？", "ok": "Martín, ¿quién es él?", "bad": ["Martín, ¿quién eres?", "Martín, ¿él es tu papá?"]}], [{"hz": "安娜，他是你爸爸吗？", "ok": "Ana, ¿él es tu papá?", "bad": ["Ana, ¿él es tu hermano mayor?", "Ana, ¿ella es tu mamá?"]}, {"hz": "你爸爸是老师吗？", "ok": "¿Tu papá es maestro?", "bad": ["¿Tu mamá es maestra?", "¿Tu papá es estudiante?"]}, {"hz": "我没有哥哥。我有姐姐。", "ok": "No tengo hermano mayor. Tengo una hermana mayor.", "bad": ["Tengo un hermano mayor. No tengo hermana mayor.", "No tengo hermano mayor. Tengo una hermana menor."]}, {"hz": "没有，我没有妹妹。", "ok": "No, no tengo hermana menor.", "bad": ["No, no tengo hermano menor.", "Sí, tengo una hermana menor."]}, {"hz": "他是我爷爷。她是我奶奶。", "ok": "Es mi abuelo. Ella es mi abuela.", "bad": ["Es mi papá. Ella es mi mamá.", "Es mi abuelo. Ella es mi hermana mayor."]}], [{"hz": "是，他是我爸爸。她是我的妈妈。", "ok": "Sí, es mi papá. Ella es mi mamá.", "bad": ["No, no es mi papá. Ella es mi mamá.", "Sí, es mi papá. Ella es mi hermana mayor."]}, {"hz": "我没有哥哥，也没有姐姐。", "ok": "Yo no tengo hermano mayor ni hermana mayor.", "bad": ["Yo no tengo hermano mayor, pero sí tengo hermana mayor.", "Yo no tengo hermano menor ni hermana menor."]}, {"hz": "大卫，你家有几口人？", "ok": "David, ¿cuántas personas hay en tu familia?", "bad": ["David, ¿cuántos hermanos tienes?", "David, ¿tu familia es mexicana?"]}, {"hz": "我家有五口人：爸爸、妈妈、两个弟弟、我。", "ok": "En mi familia somos cinco: papá, mamá, dos hermanos menores y yo.", "bad": ["En mi familia somos cinco: papá, mamá, dos hermanas menores y yo.", "En mi familia somos cuatro: papá, mamá, un hermano menor y yo."]}, {"hz": "我家有五口人。我有一个哥哥、一个妹妹。", "ok": "En mi familia somos cinco. Tengo un hermano mayor y una hermana menor.", "bad": ["En mi familia somos cinco. Tengo un hermano menor y una hermana mayor.", "En mi familia somos seis. Tengo un hermano mayor y una hermana menor."]}, {"hz": "男孩儿是我弟弟，女孩儿是我妹妹。", "ok": "El niño es mi hermano menor y la niña es mi hermana menor.", "bad": ["El niño es mi hermano mayor y la niña es mi hermana menor.", "El niño es mi hermano menor y la niña es mi hermana mayor."]}, {"hz": "不是，不是！王老师是我爸爸的老师！", "ok": "¡No, no! El maestro Wang es el maestro de mi papá.", "bad": ["¡No, no! El maestro Wang es el maestro de mi mamá.", "¡No, no! El maestro Wang es mi papá."]}]], "mc": {"t": [["大卫", "Dàwèi", "David (nombre)"], ["的", "de", "partícula de posesión"], ["家", "jiā", "casa, familia"]], "lines": [[["我", "wǒ", "yo"], ["叫", "jiào", "llamarse"], ["大卫", "Dàwèi", "David (nombre)"], ["，"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["美国", "Měiguó", "Estados Unidos"], ["人", "rén", "persona"], ["。"]], [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, haber"], ["五", "wǔ", "cinco"], ["口", "kǒu", "clasificador de miembros de familia; boca"], ["人", "rén", "persona"], ["："], ["爸爸", "bàba", "papá"], ["、"], ["妈妈", "māma", "mamá"], ["、"], ["两", "liǎng", "dos (con clasificador)"], ["个", "gè", "clasificador general"], ["弟弟", "dìdi", "hermano menor"], ["和", "hé", "y, con"], ["我", "wǒ", "yo"], ["。"]], [["我", "wǒ", "yo"], ["没有", "méiyǒu", "no tener, no haber"], ["哥哥", "gēge", "hermano mayor"], ["，"], ["也", "yě", "también"], ["没有", "méiyǒu", "no tener, no haber"], ["姐姐", "jiějie", "hermana mayor"], ["，"], ["也", "yě", "también"], ["没有", "méiyǒu", "no tener, no haber"], ["妹妹", "mèimei", "hermana menor"], ["。"]], [["我", "wǒ", "yo"], ["爸爸", "bàba", "papá"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["，"], ["我", "wǒ", "yo"], ["妈妈", "māma", "mamá"], ["也", "yě", "también"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"]], [["安娜", "Ānnà", "Ana (nombre)"], ["是", "shì", "ser"], ["墨西哥", "Mòxīgē", "México"], ["人", "rén", "persona"], ["。"], ["安娜", "Ānnà", "Ana (nombre)"], ["家", "jiā", "casa, familia"], ["也", "yě", "también"], ["有", "yǒu", "tener, haber"], ["五", "wǔ", "cinco"], ["口", "kǒu", "clasificador de miembros de familia; boca"], ["人", "rén", "persona"], ["。"]], [["她", "tā", "ella"], ["有", "yǒu", "tener, haber"], ["一", "yī", "uno"], ["个", "gè", "clasificador general"], ["哥哥", "gēge", "hermano mayor"], ["、"], ["一", "yī", "uno"], ["个", "gè", "clasificador general"], ["妹妹", "mèimei", "hermana menor"], ["。"], ["她", "tā", "ella"], ["没有", "méiyǒu", "no tener, no haber"], ["姐姐", "jiějie", "hermana mayor"], ["。"]], [["安娜", "Ānnà", "Ana (nombre)"], ["的", "de", "partícula de posesión"], ["爷爷", "yéye", "abuelo"], ["、"], ["奶奶", "nǎinai", "abuela"], ["也", "yě", "también"], ["是", "shì", "ser"], ["墨西哥", "Mòxīgē", "México"], ["人", "rén", "persona"], ["。"]]], "q": [{"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "美国人", "alt": ["美国"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, haber"], ["几", "jǐ", "cuántos"], ["口", "kǒu", "clasificador de miembros de familia; boca"], ["人", "rén", "persona"], ["？"]], "a": "五口人", "alt": ["五口", "五"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["有", "yǒu", "tener, haber"], ["几", "jǐ", "cuántos"], ["个", "gè", "clasificador general"], ["弟弟", "dìdi", "hermano menor"], ["？"]], "a": "两个", "alt": ["两"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["有", "yǒu", "tener, haber"], ["哥哥", "gēge", "hermano mayor"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "没有", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["的", "de", "partícula de posesión"], ["爸爸", "bàba", "papá"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "是", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["的", "de", "partícula de posesión"], ["妈妈", "māma", "mamá"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["有", "yǒu", "tener, haber"], ["几", "jǐ", "cuántos"], ["个", "gè", "clasificador general"], ["妹妹", "mèimei", "hermana menor"], ["？"]], "a": "一个", "alt": ["一"]}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["有", "yǒu", "tener, haber"], ["姐姐", "jiějie", "hermana mayor"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "没有", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, haber"], ["几", "jǐ", "cuántos"], ["口", "kǒu", "clasificador de miembros de familia; boca"], ["人", "rén", "persona"], ["？"]], "a": "五口人", "alt": ["五口", "五"]}, {"tk": [["安娜", "Ānnà", "Ana (nombre)"], ["的", "de", "partícula de posesión"], ["爷爷", "yéye", "abuelo"], ["、"], ["奶奶", "nǎinai", "abuela"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "墨西哥人", "alt": ["墨西哥"]}], "n": [5, 8, 10]}}, "5": {"qd": [[{"hz": "他十岁。", "ok": "Tiene diez años.", "bad": ["Tiene cuatro años.", "Tiene once años."]}, {"hz": "他们是我的朋友。", "ok": "Son mis amigos.", "bad": ["Es mi amigo.", "Son mis compañeros."]}, {"hz": "你是学生吗？", "ok": "¿Eres estudiante?", "bad": ["¿Eres maestra?", "Eres estudiante."]}], [{"hz": "小雨，她是谁？", "ok": "Xiaoyu, ¿quién es ella?", "bad": ["Xiaoyu, ¿quiénes son ellos?", "Xiaoyu, ¿ella es tu hermana?"]}, {"hz": "他是你的男朋友吗？", "ok": "¿Él es tu novio?", "bad": ["¿Él es tu amigo?", "¿Él es tu compañero?"]}, {"hz": "他个子很高！", "ok": "¡Es muy alto!", "bad": ["¡No es muy alto!", "¡Es muy divertido!"]}, {"hz": "我叫安娜。我是马丁的同学。", "ok": "Me llamo Ana. Soy compañera de Martín.", "bad": ["Me llamo Ana. Soy amiga de Martín.", "Me llamo Ana. Soy hermana de Martín."]}, {"hz": "安娜，你好！他是我的先生。", "ok": "¡Hola, Ana! Él es mi esposo.", "bad": ["¡Hola, Ana! Él es mi hijo.", "¡Hola, Ana! Él es mi hermano mayor."]}], [{"hz": "她是我姐姐，她叫李丽丽。", "ok": "Es mi hermana mayor, se llama Li Lili.", "bad": ["Es mi hermana menor, se llama Li Lili.", "Es mi hermana mayor, se llama Li Xiaoyu."]}, {"hz": "你好！我叫大卫。认识你很高兴！", "ok": "¡Hola! Me llamo David. ¡Mucho gusto!", "bad": ["¡Hola! Me llamo Martín. ¡Mucho gusto!", "¡Adiós! Me llamo David. ¡Mucho gusto!"]}, {"hz": "不是，不是！他是我最好的朋友。他有女朋友。", "ok": "¡No, no! Es mi mejor amigo. Él tiene novia.", "bad": ["¡No, no! Es mi mejor amigo. Él no tiene novia.", "¡No, no! Es mi compañero. Él tiene novia."]}, {"hz": "有，我有两个孩子：一个儿子，一个女儿。", "ok": "Sí, tengo dos hijos: un hijo y una hija.", "bad": ["Sí, tengo tres hijos: dos hijos y una hija.", "Sí, tengo dos hijos: un hijo y otro hijo."]}, {"hz": "是，花花是我的女儿。她五岁。", "ok": "Sí, Huahua es mi hija. Tiene cinco años.", "bad": ["Sí, Huahua es mi hija. Tiene cuatro años.", "Sí, Huahua es mi hermana menor. Tiene cinco años."]}, {"hz": "我们有两个男学生，三个女学生。", "ok": "Tenemos dos alumnos y tres alumnas.", "bad": ["Tenemos tres alumnos y dos alumnas.", "Tenemos dos alumnos y cuatro alumnas."]}, {"hz": "我记得你！你是墨西哥人。", "ok": "¡Me acuerdo de ti! Eres mexicana.", "bad": ["¡Me acuerdo de ti! Eres estadounidense.", "¡Me acuerdo de ti! Eres china."]}]], "mc": {"t": [["我", "wǒ", "yo"], ["的", "de", "partícula de posesión"], ["朋友", "péngyou", "amigo"]], "lines": [[["我", "wǒ", "yo"], ["叫", "jiào", "llamarse"], ["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["，"], ["我", "wǒ", "yo"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["。"], ["我", "wǒ", "yo"], ["有", "yǒu", "tener, haber"], ["一", "yī", "uno"], ["个", "gè", "clasificador general"], ["姐姐", "jiějie", "hermana mayor"], ["，"], ["她", "tā", "ella"], ["叫", "jiào", "llamarse"], ["李丽丽", "Lǐ Lìli", "Li Lili (nombre)"], ["。"], ["她", "tā", "ella"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro, maestra"], ["。"]], [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["我", "wǒ", "yo"], ["的", "de", "partícula de posesión"], ["同学", "tóngxué", "compañero de clase"], ["，"], ["他", "tā", "él"], ["是", "shì", "ser"], ["美国", "Měiguó", "Estados Unidos"], ["人", "rén", "persona"], ["。"], ["他", "tā", "él"], ["个子", "gèzi", "estatura"], ["很", "hěn", "muy"], ["高", "gāo", "alto"], ["，"], ["他", "tā", "él"], ["很", "hěn", "muy"], ["有意思", "yǒu yìsi", "interesante"], ["。"]], [["大卫", "Dàwèi", "David (nombre)"], ["：“"], ["丽丽", "Lìli", "Lili (nombre)"], ["，"], ["你好", "nǐ hǎo", "hola"], ["！"], ["认识", "rènshi", "conocer"], ["你", "nǐ", "tú"], ["很", "hěn", "muy"], ["高兴", "gāoxìng", "contento"], ["！”"]], [["王老师", "Wáng lǎoshī", "maestro Wang"], ["有", "yǒu", "tener, haber"], ["两", "liǎng", "dos (con clasificador)"], ["个", "gè", "clasificador general"], ["孩子", "háizi", "niño, hijo"], ["："], ["一", "yī", "uno"], ["个", "gè", "clasificador general"], ["儿子", "érzi", "hijo"], ["，"], ["一", "yī", "uno"], ["个", "gè", "clasificador general"], ["女儿", "nǚ’ér", "hija"], ["。"]], [["他", "tā", "él"], ["的", "de", "partícula de posesión"], ["女儿", "nǚ’ér", "hija"], ["叫", "jiào", "llamarse"], ["花花", "Huāhua", "Huahua (nombre)"], ["，"], ["花花", "Huāhua", "Huahua (nombre)"], ["五", "wǔ", "cinco"], ["岁", "suì", "años (de edad)"], ["。"], ["他", "tā", "él"], ["的", "de", "partícula de posesión"], ["儿子", "érzi", "hijo"], ["十", "shí", "diez"], ["岁", "suì", "años (de edad)"], ["。"]], [["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["安娜", "Ānnà", "Ana (nombre)"], ["的", "de", "partícula de posesión"], ["同学", "tóngxué", "compañero de clase"], ["。"], ["张先生", "Zhāng xiānsheng", "señor Zhang"], ["和", "hé", "y, con"], ["张女士", "Zhāng nǚshì", "señora Zhang"], ["也", "yě", "también"], ["认识", "rènshi", "conocer"], ["安娜", "Ānnà", "Ana (nombre)"], ["。"]]], "q": [{"tk": [["小雨", "Xiǎoyǔ", "Xiaoyu (nombre)"], ["的", "de", "partícula de posesión"], ["姐姐", "jiějie", "hermana mayor"], ["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["？"]], "a": "李丽丽", "alt": ["丽丽"]}, {"tk": [["李丽丽", "Lǐ Lìli", "Li Lili (nombre)"], ["是", "shì", "ser"], ["学生", "xuésheng", "estudiante"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "不是", "alt": []}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "美国人", "alt": ["美国"]}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["有", "yǒu", "tener, haber"], ["几", "jǐ", "cuántos"], ["个", "gè", "clasificador general"], ["孩子", "háizi", "niño, hijo"], ["？"]], "a": "两个", "alt": ["两"]}, {"tk": [["花花", "Huāhua", "Huahua (nombre)"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "五岁", "alt": ["五"]}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["的", "de", "partícula de posesión"], ["女儿", "nǚ’ér", "hija"], ["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["？"]], "a": "花花", "alt": []}, {"tk": [["王老师", "Wáng lǎoshī", "maestro Wang"], ["的", "de", "partícula de posesión"], ["儿子", "érzi", "hijo"], ["几", "jǐ", "cuántos"], ["岁", "suì", "años (de edad)"], ["？"]], "a": "十岁", "alt": ["十"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["个子", "gèzi", "estatura"], ["高", "gāo", "alto"], ["吗", "ma", "partícula de pregunta"], ["？"]], "a": "很高", "alt": ["高"]}, {"tk": [["大卫", "Dàwèi", "David (nombre)"], ["是", "shì", "ser"], ["谁", "shéi", "quién"], ["的", "de", "partícula de posesión"], ["同学", "tóngxué", "compañero de clase"], ["？"]], "a": "小雨", "alt": ["小雨的同学"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["谁", "shéi", "quién"], ["的", "de", "partícula de posesión"], ["同学", "tóngxué", "compañero de clase"], ["？"]], "a": "安娜", "alt": ["安娜的同学"]}], "n": [5, 8, 10]}}};
+  var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
+  var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
+  var has=function(k){return !!cur&&!!NEW[cur.id]};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var e2=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.w))s.w=[];if(!Array.isArray(s.x))s.x=[];return s};
+  if(!S.dif)S.dif={};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='w'&&k!=='x')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s[k][lv]||0))s[k][lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var btn=function(g,s){return '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'"><span class="ic">'+g.ic+'</span><span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="tot"><span class="s">★</span> '+psum(s[g.k])+' / 9 · 3 niveles</span></span></button>'};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    var d=box.querySelector('[data-g="d"]');
+    if(d)d.insertAdjacentHTML('afterend',btn(GW,s));else box.insertAdjacentHTML('beforeend',btn(GW,s));
+    box.insertAdjacentHTML('beforeend',btn(GX,s));   // el Mini cuento siempre al final
+  };
+  var _start=start; start=function(k,lv,go){
+    if(k!=='w'&&k!=='x')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game=k;level=0;renderGames();
+    if(k==='w')gQueDijo(lv);else gCuento(lv,go)};
+  function pickLv(k,lv){var s=st(cur.id),open=function(i){return i===0||(s[k][i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s[k][i]||0)<3)break}}
+    if(!open(lv))lv=0;return {lv:lv,open:open,s:s}}
+  function bar(k,lv,open,s,names){return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-'+k+'lv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+names[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s[k][i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+  function starsFor(err){return err===0?3:err<=2?2:1}
+
+  /* ===== ¿Qué dijo? ===== */
+  function gQueDijo(lv0){
+    var P=pickLv('w',lv0),lv=P.lv,items=NEW[cur.id].qd[lv];
+    var names=items.map?['3 frases','5 frases','7 frases']:[];
+    names=NEW[cur.id].qd.map(function(x){return x.length+' frases'});
+    var deck=shuffle(items),i=0,err=0,busy=false,alive=true;
+    cleanup=function(){alive=false;try{speechSynthesis.cancel()}catch(e){}};
+    function draw(){
+      if(!alive)return;
+      if(i>=deck.length)return fin();
+      var it=deck[i],ops=shuffle([{t:it.ok,ok:true}].concat(it.bad.map(function(b){return {t:b,ok:false}})));
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,P.s,names)+
+        '<h3>¿Qué dijo?</h3><p class="sub">Escucha la frase y elige lo que significa. Las otras dos opciones tienen un error muy pequeño: escucha con atención.</p>'+voiceNote()+
+        '<div class="qd-ear"><button class="btn primary qd-say">🔊 Escuchar</button><span class="count">'+(i+1)+' / '+deck.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<div class="qd-ops">'+ops.map(function(o,j){return '<button class="qd-op" data-j="'+j+'">'+e2(o.t)+'</button>'}).join('')+'</div><p class="qd-fb" aria-live="polite"></p></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var sayIt=function(){say(it.hz)};
+      stage.querySelector('.qd-say').onclick=sayIt;setTimeout(function(){if(alive)sayIt()},300);
+      busy=false;
+      stage.querySelector('.qd-ops').onclick=function(e){
+        var b=e.target.closest('.qd-op');if(!b||busy)return;busy=true;
+        var o=ops[+b.dataset.j],fb=stage.querySelector('.qd-fb');
+        stage.querySelectorAll('.qd-op').forEach(function(x,j){if(ops[j].ok)x.classList.add('good')});
+        if(o.ok){fb.innerHTML='✅ ¡Bien! <span class="zh">'+e2(it.hz)+'</span>'}
+        else{err++;b.classList.add('bad');fb.innerHTML='❌ Dijo: <span class="zh">'+e2(it.hz)+'</span> = '+e2(it.ok);say(it.hz)}
+        fb.insertAdjacentHTML('beforeend','<div class="row"><button class="btn go qd-next">Siguiente →</button></div>');
+        stage.querySelector('.qd-next').onclick=function(){i++;draw()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('w',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.w[lv]||0)>=2;
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Sin errores!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+
+        '<div class="row"><button class="btn" data-wa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-wn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var a=stage.querySelector('[data-wa]');if(a)a.onclick=function(){start('w',lv)};
+      var nx=stage.querySelector('[data-wn]');if(nx)nx.onclick=function(){start('w',lv+1)};
+    }
+    draw();
+  }
+
+  /* ===== Mini cuento ===== */
+  function difList(){var d=S.dif[cur.id]||(S.dif[cur.id]=[]);return d}
+  function tokHtml(tks){return tks.map(function(t){
+    if(t.length===1)return e2(t[0]);
+    return '<span class="mc-w" data-w="'+e2(t[0])+'" data-py="'+e2(t[1])+'" data-es="'+e2(t[2])+'">'+e2(t[0])+'</span>'}).join('')}
+  function clean(s){return String(s).replace(/[\s　，。！？、；：“”‘’（）《》…,.!?;:'"()\-—_]/g,'')}
+  function gCuento(lv0,go){
+    var P=pickLv('x',lv0),lv=P.lv,M=NEW[cur.id].mc,N=M.n[lv];
+    var names=M.n.map(function(n){return n+' preguntas'});
+    var alive=true,pop=null;
+    cleanup=function(){alive=false;document.removeEventListener('copy',noCopy,true);document.removeEventListener('cut',noCopy,true);try{speechSynthesis.cancel()}catch(e){}if(pop)pop.remove()};
+    function noCopy(e){if(stage.contains(e.target)||e.target===document||e.target===document.body){e.preventDefault()}}
+    document.addEventListener('copy',noCopy,true);document.addEventListener('cut',noCopy,true);
+    var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
+    var head='<div class="mcx">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
+    var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
+      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+    function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
+    if(!go){
+      stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
+        '<div class="row"><button class="btn go mc-go">Ya lo leí: empezar preguntas ✍️</button></div></div>';
+      bind();stage.querySelector('.mc-go').onclick=function(){start('x',lv,true)};return;
+    }
+    function ask(){
+      if(!alive)return;
+      if(i>=qs.length)return fin();
+      var q=qs[i];tries=0;
+      stage.innerHTML=head+story+'<div class="mc-q"><div class="mc-qh"><span class="count">Pregunta '+(i+1)+' / '+qs.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<p class="zh mc-qt">'+tokHtml(q.tk)+'</p><div class="mc-boxes" aria-hidden="true">'+q.a.split('').map(function(){return '<i></i>'}).join('')+'</div>'+
+        '<p class="sub" style="margin:2px 0 6px">La respuesta lleva '+q.a.length+' carácter'+(q.a.length>1?'es':'')+'.</p>'+
+        '<form class="mc-form" autocomplete="off"><input class="mc-in zh" lang="zh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe tu respuesta en chino"><button class="btn go" type="submit">Revisar</button></form>'+
+        '<p class="qd-fb" aria-live="polite"></p></div>'+difHtml()+'</div>';
+      bind();
+      var inp=stage.querySelector('.mc-in'),fb=stage.querySelector('.qd-fb');
+      ['paste','drop','dragover'].forEach(function(ev){inp.addEventListener(ev,function(e){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'})});
+      inp.addEventListener('beforeinput',function(e){if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'||e.inputType==='insertReplacementText'&&e.data&&e.data.length>3){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'}});
+      inp.addEventListener('input',function(){var v=clean(inp.value).length,b=stage.querySelectorAll('.mc-boxes i');b.forEach(function(x,j){x.classList.toggle('on',j<v)})});
+      try{inp.focus({preventScroll:true})}catch(e){}
+      stage.querySelector('.mc-form').onsubmit=function(e){
+        e.preventDefault();var v=clean(inp.value);if(!v)return;
+        if(/[a-zA-Z]/.test(v)){fb.innerHTML='✍️ Escribe con <b>caracteres chinos</b>, no con letras. Activa el teclado chino (pinyin) de tu dispositivo.';return}
+        var okList=[q.a].concat(q.alt||[]).map(clean);
+        if(okList.indexOf(v)>=0){
+          fb.innerHTML='✅ ¡Correcto! <span class="zh">'+e2(q.a)+'</span><div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+          inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};return;
+        }
+        err++;tries++;stage.querySelector('.qd-err').textContent='Errores: '+err;
+        if(tries<2){fb.innerHTML='❌ No es correcto. Lee otra vez el cuento e inténtalo otra vez.';inp.select();return}
+        fb.innerHTML='❌ La respuesta era <span class="zh">'+e2(q.a)+'</span>.<div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+        inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('x',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.x[lv]||0)>=2;
+      stage.innerHTML='<div class="mcx">'+bar('x',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Todas bien a la primera!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+difHtml()+
+        '<div class="row"><button class="btn" data-xa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-xn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      bind();
+      var a=stage.querySelector('[data-xa]');if(a)a.onclick=function(){start('x',lv)};
+      var nx=stage.querySelector('[data-xn]');if(nx)nx.onclick=function(){start('x',lv+1)};
+    }
+    function bind(){
+      stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
+      var last={t:0,el:null};
+      stage.querySelectorAll('.mc-w').forEach(function(w){
+        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
+        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+      });
+    }
+    function show(w){
+      if(pop)pop.remove();
+      var hz=w.dataset.w,py=w.dataset.py,es=w.dataset.es,d=difList();
+      if(!d.some(function(x){return x[0]===hz})){d.push([hz,py,es]);save()}
+      pop=document.createElement('div');pop.className='mc-pop';pop.setAttribute('role','dialog');
+      pop.innerHTML='<span class="zh">'+e2(hz)+'</span><span class="py">'+e2(py)+'</span><span class="es">'+e2(es)+'</span><div class="row"><button class="btn mc-ps">🔊</button><button class="btn mc-pc">Cerrar</button></div><small>Guardada en Mis palabras difíciles</small>';
+      document.body.appendChild(pop);
+      var r=w.getBoundingClientRect(),pw=Math.min(260,innerWidth-24);pop.style.width=pw+'px';
+      pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2))+'px';
+      pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?Math.max(8,r.top-pop.offsetHeight-8):r.bottom+8)+'px';
+      pop.querySelector('.mc-ps').onclick=function(){say(hz)};
+      pop.querySelector('.mc-pc').onclick=function(){pop.remove();pop=null};
+      say(hz);
+      var sm=stage.querySelector('.mc-dif summary');if(sm)sm.textContent='📒 Mis palabras difíciles ('+d.length+')';
+    }
+    ask();
+  }
+})();
+
+</script>
+
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../aula.js"></script>
+<script>
+/* Conexión con el Aula: el avance se guarda en la cuenta del alumno */
+(function(){
+  var APP="hsk1-alonso-laoshi", KEY="alonsoLaoshiHSK1AL", yo=null, t0=Date.now(), timer=null;
+  function subir(){ if(!yo) return; clearTimeout(timer); timer=setTimeout(function(){
+    var o={}; o[KEY]=localStorage.getItem(KEY); Aula.guardarAvance(APP,o).catch(function(){}); },1200); }
+  var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
+  var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
+  var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
+      var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
+      Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
+    return r; };
+  Aula.protegerApp(APP).then(async function(u){
+    if(!u) return; yo=u;
+    var marca='aula-dueno-'+APP, local=localStorage.getItem(KEY), d=null;
+    try{ d=await Aula.leerAvance(APP); }catch(e){ return; }
+    var srv=d&&d[KEY]!=null?d[KEY]:null;
+    if(localStorage.getItem(marca)!==String(u.id)){
+      localStorage.setItem(marca,String(u.id));
+      if(srv!==null) localStorage.setItem(KEY,srv); else localStorage.removeItem(KEY);
+      if((srv||null)!==(local||null)){ location.reload(); return; }
+    } else if(srv!==null && srv!==local){
+      localStorage.setItem(KEY,srv); location.reload(); return;
+    } else if(srv===null && local){ subir(); }
+    Aula.mandarPendientes();
+  });
+})();
+</script>
+</body></html>
