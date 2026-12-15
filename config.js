@@ -12,7 +12,8 @@ window.AULA_CONFIG = {
   //   url    = cuando la app ya vive dentro del Aula (apps/xxx.html); ahí guarda estrellas y tiempos
   APPS: {
     "HSK1 3.0": [
-      { id: "hsk1-3.0", titulo: "HSK1 (3.0)", icono: "1", enlace: "https://claude.ai/artifact/Eo4FP3UHkdTTzVfWV1UYgP", url: "apps/hsk1-3.0.html" },
+      { id: "hsk1-3.0", titulo: "HSK1 (3.0)", icono: "1", enlace: "https://claude.ai/artifact/Eo4FP3UHkdTTzVfWV1UYgP", url: "apps/hsk1-3.0.html", sinEscuelas: ["CUI"] },
+      { id: "hsk1-alonso-laoshi", titulo: "HSK1 Alonso Laoshi", icono: "1", enlace: "https://claude.ai/artifact/DuTGvKfE1LM755GX9xSMVB", url: "apps/hsk1-alonso-laoshi.html", escuelas: ["CUI"] },
       { id: "hsk1-2.0", titulo: "HSK1 (2.0) · práctica extra", icono: "1", enlace: "https://claude.ai/artifact/XZSiCYm4KAm34aBTGpE87p", url: "apps/hsk1-2.0.html", escuelas: ["Instituto Alonso Laoshi"] }
     ],
     "HSK2 3.0": [

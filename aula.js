@@ -31,6 +31,8 @@
 
   function mensajeError(e) {
     const m = (e && (e.message || e.error_description || e.msg)) || String(e || "");
+    const propio = m.match(/^(CODIGO|CUENTA|NOMBRE|YA): (.*)$/s);
+    if (propio) return propio[2];
     if (/Invalid login credentials/i.test(m)) return "Contraseña incorrecta. Si la olvidaste, pídele a tu maestro que la borre para crear una nueva.";
     if (/Password should be at least/i.test(m)) return "La contraseña debe tener al menos 6 letras o números.";
     if (/already registered|already been registered/i.test(m)) return "Ese alumno ya tiene contraseña. Escríbela para entrar.";
@@ -55,6 +57,9 @@
       const r = await rpc("buscar_cuenta", { p_cuenta: cuenta });
       return r && r[0] ? r[0] : null;
     },
+
+    // Universitarios: se registran con el código de su clase (regresa su id)
+    registrarme: (codigo, nombre, cuenta) => rpc("registrarme", { p_codigo: codigo, p_nombre: nombre, p_cuenta: cuenta }),
 
     // Entrar (ya tiene contraseña)
     async entrar(alumnoId, contrasena) {
@@ -90,7 +95,13 @@
     },
 
     // Una app puede ser solo para ciertas escuelas: escuelas: ["Instituto Alonso Laoshi"]
-    paraMi(a, yo) { return !a.escuelas || (yo && a.escuelas.includes(yo.escuela)); },
+    // o esconderse para algunas: sinEscuelas: ["CUI"]. Basta con una parte del nombre (sin importar mayúsculas).
+    paraMi(a, yo) {
+      const mia = String((yo && yo.escuela) || "").toLowerCase();
+      const esta = (lista) => lista.some(x => mia.includes(String(x).toLowerCase()));
+      if (a.sinEscuelas && esta(a.sinEscuelas)) return false;
+      return !a.escuelas || (!!yo && esta(a.escuelas));
+    },
 
     appsDeMiNivel() {
       return ((alumno && (C.APPS || {})[alumno.nivel]) || []).filter(a => Aula.paraMi(a, alumno));
