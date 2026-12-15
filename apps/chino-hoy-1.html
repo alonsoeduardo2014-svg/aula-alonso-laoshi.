@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende Chino con Alonso Laoshi · El Chino de Hoy 1</title>
+<meta name="claude:search" content="App de práctica de chino mandarín del libro El Chino de Hoy 1 con una pestaña por lección. El alumno escucha diálogos con voces, repasa palabras con tarjetas, juega memorama y arma frases, elige qué escuchó y lee un mini cuento para contestar preguntas en chino. Parecida a Duolingo o Quizlet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,7 +254,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
     <div class="seal" aria-hidden="true">学</div>
     <div class="brand">
       <h1>Aprende Chino con Alonso Laoshi</h1>
-      <p>El Chino de Hoy 1 · Lección 12</p>
+      <p>El Chino de Hoy 1 · Lecciones 12 y 17</p>
     </div>
     <div class="pill" title="Estrellas ganadas"><span class="s">★</span><span id="total">0 / 60</span></div>
     <button class="toggle" id="pyToggle" aria-pressed="true">Pinyin: sí</button><button class="toggle" id="sndBtn" title="Ayuda si no se oye">🔊 ¿No se oye?</button><button class="toggle" id="saveBtn">Mi avance</button>
@@ -278,8 +279,8 @@ const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><p
 const F=(b,p,es,o={})=>Object.assign({b,p,es},o);
 
 const REVIEW=[["有", "yǒu", "haber, tener", 1], ["里", "lǐ", "dentro", 1], ["很", "hěn", "muy", 1], ["好", "hǎo", "bueno", 1], ["衣服", "yīfu", "ropa", 1], ["医院", "yīyuàn", "hospital", 1], ["妈妈", "māma", "mamá", 1], ["朋友", "péngyou", "amigo", 1], ["咖啡", "kāfēi", "café", 1], ["茶", "chá", "té", 1], ["工作", "gōngzuò", "trabajar", 1], ["洗衣机", "xǐyījī", "lavadora", 1], ["这儿", "zhèr", "aquí", 1], ["哪儿", "nǎr", "dónde", 1], ["喝", "hē", "beber", 1]];
-const LESSONS=[{"id": 12, "zh": "哪儿有商店？", "es": "¿Dónde hay una tienda?", "note": "Repaso: palabras de las lecciones 6 a 11", "words": [["商店", "shāngdiàn", "tienda"], ["学校", "xuéxiào", "escuela"], ["一", "yī", "uno"], ["个", "gè", "(medida general)"], ["小", "xiǎo", "pequeño"], ["附近", "fùjìn", "cerca, alrededores"], ["大", "dà", "grande"], ["后边", "hòubian", "detrás de"], ["那儿", "nàr", "allí"], ["水果", "shuǐguǒ", "fruta"], ["贵", "guì", "caro"], ["比较", "bǐjiào", "bastante, más o menos"], ["但是", "dànshì", "pero"], ["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["买", "mǎi", "comprar"], ["吧", "ba", "(para sugerir: “vamos”)"]], "sent": [[{"b": ["哪儿", "有", "商店"], "p": "？", "es": "¿Dónde hay una tienda?"}, {"b": ["我", "去", "商店"], "p": "。", "es": "Voy a la tienda."}, {"b": ["水果", "很", "贵"], "p": "。", "es": "La fruta está muy cara."}, {"b": ["那儿", "有", "一个", "大", "商店"], "p": "。", "es": "Allí hay una tienda grande."}, {"b": ["我们", "去", "买", "吧"], "p": "。", "es": "Vamos a comprar."}], [{"b": ["附近", "有没有", "商店"], "p": "？", "es": "¿Hay alguna tienda cerca?"}, {"b": ["学校", "后边", "有", "一个", "医院"], "p": "。", "es": "Detrás de la escuela hay un hospital."}, {"b": ["那儿的", "水果", "贵", "吗"], "p": "？", "es": "¿La fruta de allí es cara?"}, {"b": ["我", "去", "买", "水果"], "p": "。", "es": "Voy a comprar fruta."}, {"b": ["这个", "商店", "比较", "大"], "p": "。", "es": "Esta tienda es bastante grande."}], [{"b": ["这儿的", "咖啡", "比较", "贵", "但是", "很", "好"], "p": "。", "es": "El café de aquí es algo caro, pero muy bueno.", "show": "这儿的咖啡比较贵，但是很好。"}, {"b": ["学校", "里", "有", "一个", "小", "商店", "我们", "去", "吧"], "p": "。", "es": "En la escuela hay una tiendita, vamos.", "show": "学校里有一个小商店，我们去吧。"}, {"b": ["附近", "没有", "大", "商店", "但是", "有", "一个", "小", "商店"], "p": "。", "es": "Cerca no hay tiendas grandes, pero hay una pequeña.", "show": "附近没有大商店，但是有一个小商店。"}, {"b": ["我妈妈", "在", "学校", "后边的", "医院", "工作"], "p": "。", "es": "Mi mamá trabaja en el hospital detrás de la escuela."}, {"b": ["我们", "去", "那儿", "买", "衣服", "吧"], "p": "。", "es": "Vamos allá a comprar ropa."}]], "tip": [{"t": "Lugar + <b>有</b> + cosa = <b>hay</b> algo en un lugar. Primero va el lugar, luego 有 y al final lo que hay.", "ex": ["学校里有一个小商店。", "xuéxiào li yǒu yí ge xiǎo shāngdiàn.", "En la escuela hay una tienda pequeña."], "exs": [["学校后边有一个商店。", "xuéxiào hòubian yǒu yí ge shāngdiàn.", "Detrás de la escuela hay una tienda."], ["洗衣机里有衣服。", "xǐyījī li yǒu yīfu.", "En la lavadora hay ropa."]], "ojo": "Para decir que no hay: <b>没有</b>, nunca 不有. 附近没有商店."}, {"t": "<b>里(边)</b> = adentro y <b>后边</b> = atrás. Van <b>después</b> del lugar: 学校里 (en la escuela), 学校后边 (detrás de la escuela).", "ex": ["学校后边有一个大商店。", "xuéxiào hòubian yǒu yí ge dà shāngdiàn.", "Detrás de la escuela hay una tienda grande."], "exs": [["医院里有医生。", "yīyuàn li yǒu yīshēng.", "En el hospital hay doctores."], ["衣服在洗衣机里。", "yīfu zài xǐyījī li.", "La ropa está en la lavadora."]], "ojo": "Al revés del español: 学校后边 ✓, 后边学校 ✗"}, {"t": "Número + <b>个</b> + cosa. En chino casi siempre va una palabra de medida entre el número y la cosa. <b>个</b> es la más común.", "ex": ["我有一个朋友。", "wǒ yǒu yí ge péngyou.", "Tengo un amigo."], "exs": [["一个商店", "yí ge shāngdiàn", "una tienda"], ["三个学校", "sān ge xuéxiào", "tres escuelas"]], "ojo": "Con 2 se dice <b>两个</b>, no 二个. Y 一 se lee <b>yí</b> antes de 个."}], "q": [{"s": "学校后边__一个大商店。", "a": "有", "o": ["有", "是"], "es": "Detrás de la escuela hay una tienda grande.", "why": "Para decir “hay”: 有."}, {"s": "附近__有大商店。", "a": "没", "o": ["没", "不"], "es": "Cerca no hay tiendas grandes.", "why": "Con 有 se niega con 没: 没有."}, {"s": "我有__个朋友。", "a": "两", "o": ["两", "二"], "es": "Tengo dos amigos.", "why": "Antes de 个 se dice 两, no 二."}, {"s": "__有商店？", "a": "哪儿", "o": ["哪儿", "那儿"], "es": "¿Dónde hay una tienda?", "why": "哪儿 (nǎr) pregunta “¿dónde?”; 那儿 (nàr) es “allí”."}, {"s": "__的水果贵吗？", "a": "那儿", "o": ["那儿", "哪儿"], "es": "¿La fruta de allí es cara?", "why": "那儿 = allí."}], "dlg": {"title": "哪儿有商店？", "sp": {"A": 1.3, "B": 0.85}, "lines": [["A", "哪儿有商店？", "Nǎr yǒu shāngdiàn?", "¿Dónde hay una tienda?"], ["B", "学校里有一个小商店。", "Xuéxiào li yǒu yí ge xiǎo shāngdiàn.", "En la escuela hay una tienda pequeña."], ["A", "附近有没有大商店？", "Fùjìn yǒu méiyǒu dà shāngdiàn?", "¿Hay alguna tienda grande cerca?"], ["B", "学校后边有一个大商店。", "Xuéxiào hòubian yǒu yí ge dà shāngdiàn.", "Detrás de la escuela hay una tienda grande."], ["A", "那儿的水果贵吗？", "Nàr de shuǐguǒ guì ma?", "¿La fruta de allí es cara?"], ["B", "比较贵，但是很好。", "Bǐjiào guì, dànshì hěn hǎo.", "Es algo cara, pero es muy buena."], ["A", "好，我们去买吧。", "Hǎo, wǒmen qù mǎi ba.", "Bueno, vamos a comprar."]]}}];
-const EXTRA={"哪儿": "nǎr", "有": "yǒu", "商店": "shāngdiàn", "我": "wǒ", "去": "qù", "水果": "shuǐguǒ", "很": "hěn", "贵": "guì", "那儿": "nàr", "一个": "yí ge", "大": "dà", "我们": "wǒmen", "买": "mǎi", "吧": "ba", "附近": "fùjìn", "有没有": "yǒu méiyǒu", "学校": "xuéxiào", "后边": "hòubian", "医院": "yīyuàn", "那儿的": "nàr de", "吗": "ma", "这个": "zhège", "比较": "bǐjiào", "这儿的": "zhèr de", "咖啡": "kāfēi", "但是": "dànshì", "好": "hǎo", "里": "li", "小": "xiǎo", "没有": "méiyǒu", "我妈妈": "wǒ māma", "在": "zài", "后边的": "hòubian de", "工作": "gōngzuò", "衣服": "yīfu", "是": "shì", "没": "méi", "不": "bù", "两": "liǎng", "二": "èr"};
+const LESSONS=[{"id": 12, "zh": "哪儿有商店？", "es": "¿Dónde hay una tienda?", "note": "Repaso: palabras de las lecciones 6 a 11", "words": [["商店", "shāngdiàn", "tienda"], ["学校", "xuéxiào", "escuela"], ["一", "yī", "uno"], ["个", "gè", "(medida general)"], ["小", "xiǎo", "pequeño"], ["附近", "fùjìn", "cerca, alrededores"], ["大", "dà", "grande"], ["后边", "hòubian", "detrás de"], ["那儿", "nàr", "allí"], ["水果", "shuǐguǒ", "fruta"], ["贵", "guì", "caro"], ["比较", "bǐjiào", "bastante, más o menos"], ["但是", "dànshì", "pero"], ["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["买", "mǎi", "comprar"], ["吧", "ba", "(para sugerir: “vamos”)"]], "sent": [[{"b": ["哪儿", "有", "商店"], "p": "？", "es": "¿Dónde hay una tienda?"}, {"b": ["我", "去", "商店"], "p": "。", "es": "Voy a la tienda."}, {"b": ["水果", "很", "贵"], "p": "。", "es": "La fruta está muy cara."}, {"b": ["那儿", "有", "一个", "大", "商店"], "p": "。", "es": "Allí hay una tienda grande."}, {"b": ["我们", "去", "买", "吧"], "p": "。", "es": "Vamos a comprar."}], [{"b": ["附近", "有没有", "商店"], "p": "？", "es": "¿Hay alguna tienda cerca?"}, {"b": ["学校", "后边", "有", "一个", "医院"], "p": "。", "es": "Detrás de la escuela hay un hospital."}, {"b": ["那儿的", "水果", "贵", "吗"], "p": "？", "es": "¿La fruta de allí es cara?"}, {"b": ["我", "去", "买", "水果"], "p": "。", "es": "Voy a comprar fruta."}, {"b": ["这个", "商店", "比较", "大"], "p": "。", "es": "Esta tienda es bastante grande."}], [{"b": ["这儿的", "咖啡", "比较", "贵", "但是", "很", "好"], "p": "。", "es": "El café de aquí es algo caro, pero muy bueno.", "show": "这儿的咖啡比较贵，但是很好。"}, {"b": ["学校", "里", "有", "一个", "小", "商店", "我们", "去", "吧"], "p": "。", "es": "En la escuela hay una tiendita, vamos.", "show": "学校里有一个小商店，我们去吧。"}, {"b": ["附近", "没有", "大", "商店", "但是", "有", "一个", "小", "商店"], "p": "。", "es": "Cerca no hay tiendas grandes, pero hay una pequeña.", "show": "附近没有大商店，但是有一个小商店。"}, {"b": ["我妈妈", "在", "学校", "后边的", "医院", "工作"], "p": "。", "es": "Mi mamá trabaja en el hospital detrás de la escuela."}, {"b": ["我们", "去", "那儿", "买", "衣服", "吧"], "p": "。", "es": "Vamos allá a comprar ropa."}]], "tip": [{"t": "Lugar + <b>有</b> + cosa = <b>hay</b> algo en un lugar. Primero va el lugar, luego 有 y al final lo que hay.", "ex": ["学校里有一个小商店。", "xuéxiào li yǒu yí ge xiǎo shāngdiàn.", "En la escuela hay una tienda pequeña."], "exs": [["学校后边有一个商店。", "xuéxiào hòubian yǒu yí ge shāngdiàn.", "Detrás de la escuela hay una tienda."], ["洗衣机里有衣服。", "xǐyījī li yǒu yīfu.", "En la lavadora hay ropa."]], "ojo": "Para decir que no hay: <b>没有</b>, nunca 不有. 附近没有商店."}, {"t": "<b>里(边)</b> = adentro y <b>后边</b> = atrás. Van <b>después</b> del lugar: 学校里 (en la escuela), 学校后边 (detrás de la escuela).", "ex": ["学校后边有一个大商店。", "xuéxiào hòubian yǒu yí ge dà shāngdiàn.", "Detrás de la escuela hay una tienda grande."], "exs": [["医院里有医生。", "yīyuàn li yǒu yīshēng.", "En el hospital hay doctores."], ["衣服在洗衣机里。", "yīfu zài xǐyījī li.", "La ropa está en la lavadora."]], "ojo": "Al revés del español: 学校后边 ✓, 后边学校 ✗"}, {"t": "Número + <b>个</b> + cosa. En chino casi siempre va una palabra de medida entre el número y la cosa. <b>个</b> es la más común.", "ex": ["我有一个朋友。", "wǒ yǒu yí ge péngyou.", "Tengo un amigo."], "exs": [["一个商店", "yí ge shāngdiàn", "una tienda"], ["三个学校", "sān ge xuéxiào", "tres escuelas"]], "ojo": "Con 2 se dice <b>两个</b>, no 二个. Y 一 se lee <b>yí</b> antes de 个."}], "q": [{"s": "学校后边__一个大商店。", "a": "有", "o": ["有", "是"], "es": "Detrás de la escuela hay una tienda grande.", "why": "Para decir “hay”: 有."}, {"s": "附近__有大商店。", "a": "没", "o": ["没", "不"], "es": "Cerca no hay tiendas grandes.", "why": "Con 有 se niega con 没: 没有."}, {"s": "我有__个朋友。", "a": "两", "o": ["两", "二"], "es": "Tengo dos amigos.", "why": "Antes de 个 se dice 两, no 二."}, {"s": "__有商店？", "a": "哪儿", "o": ["哪儿", "那儿"], "es": "¿Dónde hay una tienda?", "why": "哪儿 (nǎr) pregunta “¿dónde?”; 那儿 (nàr) es “allí”."}, {"s": "__的水果贵吗？", "a": "那儿", "o": ["那儿", "哪儿"], "es": "¿La fruta de allí es cara?", "why": "那儿 = allí."}], "dlg": {"title": "哪儿有商店？", "sp": {"A": 1.3, "B": 0.85}, "lines": [["A", "哪儿有商店？", "Nǎr yǒu shāngdiàn?", "¿Dónde hay una tienda?"], ["B", "学校里有一个小商店。", "Xuéxiào li yǒu yí ge xiǎo shāngdiàn.", "En la escuela hay una tienda pequeña."], ["A", "附近有没有大商店？", "Fùjìn yǒu méiyǒu dà shāngdiàn?", "¿Hay alguna tienda grande cerca?"], ["B", "学校后边有一个大商店。", "Xuéxiào hòubian yǒu yí ge dà shāngdiàn.", "Detrás de la escuela hay una tienda grande."], ["A", "那儿的水果贵吗？", "Nàr de shuǐguǒ guì ma?", "¿La fruta de allí es cara?"], ["B", "比较贵，但是很好。", "Bǐjiào guì, dànshì hěn hǎo.", "Es algo cara, pero es muy buena."], ["A", "好，我们去买吧。", "Hǎo, wǒmen qù mǎi ba.", "Bueno, vamos a comprar."]]}}, {"id": 17, "zh": "我们能不能也九点上课？", "es": "¿Podemos tener clase también a las nueve?", "note": "Lección 17 del libro", "words": [["现在", "xiànzài", "ahora"], ["了", "le", "(partícula auxiliar)"], ["零", "líng", "cero"], ["分", "fēn", "minuto"], ["早", "zǎo", "temprano"], ["得", "děi", "tener que"], ["走", "zǒu", "irse, marcharse"], ["着急", "zháojí", "tener prisa, estar inquieto"], ["还", "hái", "todavía, aún"], ["上课", "shàngkè", "tener clase, dar clase"], ["没关系", "méiguānxi", "no importa"], ["每天", "měitiān", "cada día"], ["才", "cái", "no… hasta (algo pasa tarde)"], ["睡觉", "shuìjiào", "dormir, acostarse"], ["这么", "zhème", "tan, así de"], ["晚", "wǎn", "tarde"], ["早上", "zǎoshang", "la mañana"], ["起床", "qǐchuáng", "levantarse de la cama"], ["觉得", "juéde", "parecer, sentir que"], ["要", "yào", "querer, haber de"], ["问", "wèn", "preguntar"]], "sent": [[{"b": ["现在", "几点", "了"], "p": "？", "es": "¿Qué hora es?"}, {"b": ["我", "得", "走", "了"], "p": "。", "es": "Me tengo que ir."}, {"b": ["还", "早", "呢"], "p": "。", "es": "Todavía es temprano."}, {"b": ["你", "几点", "起床"], "p": "？", "es": "¿A qué hora te levantas?"}, {"b": ["我们", "八点", "上课"], "p": "。", "es": "Tenemos clase a las ocho."}], [{"b": ["时间", "不", "早", "了"], "p": "。", "es": "Ya es tarde."}, {"b": ["明天", "还", "得", "上课", "呢"], "p": "。", "es": "Mañana todavía hay que ir a clase."}, {"b": ["我", "觉得", "太", "早", "了"], "p": "。", "es": "Me parece demasiado temprano."}, {"b": ["你", "早上", "几点", "起床"], "p": "？", "es": "¿A qué hora te levantas en la mañana?"}, {"b": ["在西班牙", "你们", "几点", "上课"], "p": "？", "es": "En España, ¿a qué hora tienen clase?", "show": "在西班牙，你们几点上课？"}], [{"b": ["我", "每天", "晚上", "十二点", "才", "睡觉"], "p": "。", "es": "Todos los días me duermo hasta las doce de la noche."}, {"b": ["我们", "每天", "早上", "八点", "就", "上课", "了"], "p": "。", "es": "Todos los días tenemos clase desde las ocho de la mañana."}, {"b": ["明天", "我", "要", "问", "老师"], "p": "。", "es": "Mañana le voy a preguntar al maestro."}, {"b": ["我们", "能不能", "也", "九点", "上课"], "p": "？", "es": "¿Podemos tener clase también a las nueve?"}, {"b": ["他", "八十岁", "才", "开始", "学习", "汉语"], "p": "。", "es": "Empezó a estudiar chino hasta los ochenta años."}]], "tip": [{"t": "<b>还……呢</b> = “todavía…”. Entre 还 y 呢 va un verbo o un adjetivo. Señala algo con un poco de énfasis.", "ex": ["还早呢。", "hái zǎo ne.", "Todavía es temprano."], "exs": [["他才三岁，还小呢，一定得早睡觉。", "tā cái sān suì, hái xiǎo ne, yídìng děi zǎo shuìjiào.", "Solo tiene tres años, todavía es pequeño; tiene que dormirse temprano."], ["现在太晚了，明天八点我们还要工作呢。", "xiànzài tài wǎn le, míngtiān bā diǎn wǒmen hái yào gōngzuò ne.", "Ya es muy tarde; mañana a las ocho todavía tenemos que trabajar."]]}, {"t": "<b>得 (děi)</b> = tener que. Es muy de la plática diaria. Para decir “no tener que” se usa <b>不用</b>.", "ex": ["早上八点我得上课。", "zǎoshang bā diǎn wǒ děi shàngkè.", "A las ocho de la mañana tengo que ir a clase."], "exs": [["姐姐得跟我一起去，弟弟不用去。", "jiějie děi gēn wǒ yìqǐ qù, dìdi búyòng qù.", "Mi hermana mayor tiene que ir conmigo; mi hermano menor no tiene que ir."]], "ojo": "“No tengo que ir” es 不用去, no 不得去."}, {"t": "<b>才</b> = la acción pasa <b>tarde</b> (“hasta”). Va después de la persona y antes del verbo: persona + (tiempo) + 才 + verbo.", "ex": ["我每天晚上十二点才睡觉。", "wǒ měitiān wǎnshang shí'èr diǎn cái shuìjiào.", "Todos los días me duermo hasta las doce de la noche."], "exs": [["他八十岁才开始学习汉语。", "tā bāshí suì cái kāishǐ xuéxí Hànyǔ.", "Empezó a estudiar chino hasta los ochenta años."], ["八点开始工作，七点半他才起床。", "bā diǎn kāishǐ gōngzuò, qī diǎn bàn tā cái qǐchuáng.", "Empieza a trabajar a las ocho y se levanta hasta las siete y media."]]}, {"t": "<b>¿Dónde va la hora?</b> Las palabras de tiempo (día, hora) van <b>antes</b> del verbo, nunca al final.", "ex": ["他星期二和星期四去医院工作。", "tā xīngqī'èr hé xīngqīsì qù yīyuàn gōngzuò.", "Los martes y jueves va a trabajar al hospital."], "exs": [["八月五号晚上八点王大伟参加生日晚会。", "bā yuè wǔ hào wǎnshang bā diǎn Wáng Dàwěi cānjiā shēngrì wǎnhuì.", "El 5 de agosto a las ocho de la noche Wang Dawei va a una fiesta de cumpleaños."]], "ojo": "我八点上课 ✓ · 我上课八点 ✗"}, {"t": "<b>就</b> = la acción pasa <b>temprano</b> (“desde, ya”). Es lo contrario de 才.", "ex": ["我们每天早上八点就上课了。", "wǒmen měitiān zǎoshang bā diǎn jiù shàngkè le.", "Todos los días tenemos clase desde las ocho de la mañana."], "exs": [["他五岁就开始学习西班牙语。", "tā wǔ suì jiù kāishǐ xuéxí Xībānyáyǔ.", "Empezó a estudiar español desde los cinco años."], ["晚会八点开始，七点他就去了。", "wǎnhuì bā diǎn kāishǐ, qī diǎn tā jiù qù le.", "La fiesta empezaba a las ocho y él fue desde las siete."]]}, {"t": "<b>要</b> = querer hacer algo, tener la intención. Para decir que no quieres: <b>不想</b>.", "ex": ["明天我要问老师。", "míngtiān wǒ yào wèn lǎoshī.", "Mañana le voy a preguntar al maestro."], "exs": [["我一定要参加他的生日晚会。", "wǒ yídìng yào cānjiā tā de shēngrì wǎnhuì.", "Sin falta voy a ir a su fiesta de cumpleaños."], ["她朋友要去中国学习汉语，她不想去。", "tā péngyou yào qù Zhōngguó xuéxí Hànyǔ, tā bù xiǎng qù.", "Su amiga quiere ir a China a estudiar chino; ella no quiere ir."]], "ojo": "“No quiero ir” se dice 我不想去."}], "q": [{"s": "我每天晚上十二点__睡觉。", "a": "才", "o": ["才", "就"], "es": "Todos los días me duermo hasta las doce de la noche.", "why": "才 = la acción pasa tarde (“hasta”)."}, {"s": "我们每天早上八点__上课了。", "a": "就", "o": ["就", "才"], "es": "Todos los días tenemos clase desde las ocho.", "why": "就 = la acción pasa temprano (“desde”)."}, {"s": "明天还__上课呢。", "a": "得", "o": ["得", "在"], "es": "Mañana todavía hay que ir a clase.", "why": "得 (děi) = tener que."}, {"s": "姐姐得去，弟弟__去。", "a": "不用", "o": ["不用", "不得"], "es": "Mi hermana mayor tiene que ir; mi hermano menor no.", "why": "“No tener que” es 不用."}, {"s": "她朋友要去中国，她__去。", "a": "不想", "o": ["不想", "不要"], "es": "Su amiga quiere ir a China; ella no quiere ir.", "why": "El negativo de 要 (querer) es 不想."}, {"s": "时间不早了，我得__了。", "a": "走", "o": ["走", "来"], "es": "Ya es tarde, me tengo que ir.", "why": "走 = irse."}], "dlg": {"title": "我们能不能也九点上课？", "sp": {"王大伟": 0.85, "马丁": 1.15}, "lines": [["王大伟", "现在几点了？", "Xiànzài jǐ diǎn le?", "¿Qué hora es?"], ["马丁", "九点零五分。", "Jiǔ diǎn líng wǔ fēn.", "Son las nueve y cinco."], ["王大伟", "时间不早了，我得走了。", "Shíjiān bù zǎo le, wǒ děi zǒu le.", "Ya es tarde, me tengo que ir."], ["马丁", "不着急，还早呢。", "Bù zháojí, hái zǎo ne.", "No hay prisa, todavía es temprano."], ["王大伟", "明天还得上课呢。", "Míngtiān hái děi shàngkè ne.", "Mañana todavía hay que ir a clase."], ["马丁", "没关系。我每天晚上十二点才睡觉。", "Méiguānxi. Wǒ měitiān wǎnshang shí'èr diǎn cái shuìjiào.", "No importa. Todos los días me duermo hasta las doce de la noche."], ["王大伟", "这么晚？你早上几点起床？", "Zhème wǎn? Nǐ zǎoshang jǐ diǎn qǐchuáng?", "¿Tan tarde? ¿A qué hora te levantas en la mañana?"], ["马丁", "七点半。", "Qī diǎn bàn.", "A las siete y media."], ["王大伟", "我们每天早上八点就上课了，你七点半才起床？", "Wǒmen měitiān zǎoshang bā diǎn jiù shàngkè le, nǐ qī diǎn bàn cái qǐchuáng?", "Todos los días tenemos clase desde las ocho de la mañana, ¿y tú te levantas hasta las siete y media?"], ["马丁", "我们八点上课。我觉得太早了。", "Wǒmen bā diǎn shàngkè. Wǒ juéde tài zǎo le.", "Tenemos clase a las ocho. Me parece demasiado temprano."], ["王大伟", "在西班牙，你们几点上课？", "Zài Xībānyá, nǐmen jǐ diǎn shàngkè?", "En España, ¿a qué hora tienen clase?"], ["马丁", "九点。明天我要问老师，我们能不能也九点上课。", "Jiǔ diǎn. Míngtiān wǒ yào wèn lǎoshī, wǒmen néng bu néng yě jiǔ diǎn shàngkè.", "A las nueve. Mañana le voy a preguntar al maestro si podemos tener clase también a las nueve."]]}}];
+const EXTRA={"哪儿": "nǎr", "有": "yǒu", "商店": "shāngdiàn", "我": "wǒ", "去": "qù", "水果": "shuǐguǒ", "很": "hěn", "贵": "guì", "那儿": "nàr", "一个": "yí ge", "大": "dà", "我们": "wǒmen", "买": "mǎi", "吧": "ba", "附近": "fùjìn", "有没有": "yǒu méiyǒu", "学校": "xuéxiào", "后边": "hòubian", "医院": "yīyuàn", "那儿的": "nàr de", "吗": "ma", "这个": "zhège", "比较": "bǐjiào", "这儿的": "zhèr de", "咖啡": "kāfēi", "但是": "dànshì", "好": "hǎo", "里": "li", "小": "xiǎo", "没有": "méiyǒu", "我妈妈": "wǒ māma", "在": "zài", "后边的": "hòubian de", "工作": "gōngzuò", "衣服": "yīfu", "是": "shì", "没": "méi", "不": "bù", "两": "liǎng", "二": "èr", "现在": "xiànzài", "几点": "jǐ diǎn", "了": "le", "得": "děi", "走": "zǒu", "还": "hái", "早": "zǎo", "呢": "ne", "你": "nǐ", "起床": "qǐchuáng", "八点": "bā diǎn", "上课": "shàngkè", "时间": "shíjiān", "明天": "míngtiān", "觉得": "juéde", "太": "tài", "早上": "zǎoshang", "在西班牙": "zài Xībānyá", "你们": "nǐmen", "每天": "měitiān", "晚上": "wǎnshang", "十二点": "shí'èr diǎn", "才": "cái", "睡觉": "shuìjiào", "就": "jiù", "要": "yào", "问": "wèn", "老师": "lǎoshī", "能不能": "néng bu néng", "也": "yě", "九点": "jiǔ diǎn", "他": "tā", "八十岁": "bāshí suì", "开始": "kāishǐ", "学习": "xuéxí", "汉语": "Hànyǔ", "不用": "búyòng", "不得": "bù děi", "不想": "bù xiǎng", "不要": "bú yào", "来": "lái"};
 const EXTRA2={};
 const DICT={};[...REVIEW,...LESSONS.flatMap(l=>l.words)].forEach(w=>{DICT[w[0]]=w[1]});Object.assign(DICT,EXTRA2,EXTRA);
 const pyOf=t=>DICT[t]||[...t].map(c=>DICT[c]||'').join(' ');
@@ -776,7 +777,200 @@ document.addEventListener('click',e=>{
 renderAll();start(cur.dlg?'d':'t');
 </script>
 
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
+<script>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+(function(){
+  var NEW={"17": {"qd": [[{"hz": "现在几点了？", "ok": "¿Qué hora es?", "bad": ["¿Qué día es hoy?", "¿A qué hora te levantas?"]}, {"hz": "七点半。", "ok": "A las siete y media.", "bad": ["A las ocho y media.", "A las siete y cuarto."]}, {"hz": "还早呢。", "ok": "Todavía es temprano.", "bad": ["Ya es muy tarde.", "Todavía no es hora de comer."]}], [{"hz": "九点零五分。", "ok": "Son las nueve y cinco.", "bad": ["Son las nueve y cincuenta.", "Son las diez y cinco."]}, {"hz": "时间不早了，我得走了。", "ok": "Ya es tarde, me tengo que ir.", "bad": ["Todavía es temprano, me tengo que ir.", "Ya es tarde, no me tengo que ir."]}, {"hz": "不着急，还早呢。", "ok": "No hay prisa, todavía es temprano.", "bad": ["Hay prisa, ya es tarde.", "No hay prisa, ya es tarde."]}, {"hz": "明天还得上课呢。", "ok": "Mañana todavía hay que ir a clase.", "bad": ["Mañana no hay que ir a clase.", "Hoy todavía hay que ir a clase."]}, {"hz": "这么晚？你早上几点起床？", "ok": "¿Tan tarde? ¿A qué hora te levantas en la mañana?", "bad": ["¿Tan temprano? ¿A qué hora te levantas en la mañana?", "¿Tan tarde? ¿A qué hora te duermes en la noche?"]}], [{"hz": "没关系。我每天晚上十二点才睡觉。", "ok": "No importa. Todos los días me duermo hasta las doce de la noche.", "bad": ["No importa. Todos los días me duermo a las diez de la noche.", "No importa. Todos los días me levanto a las doce."]}, {"hz": "我们每天早上八点就上课了，你七点半才起床？", "ok": "Todos los días tenemos clase desde las ocho de la mañana, ¿y tú te levantas hasta las siete y media?", "bad": ["Todos los días tenemos clase desde las nueve de la mañana, ¿y tú te levantas hasta las siete y media?", "Todos los días tenemos clase desde las ocho de la mañana, ¿y tú te duermes hasta las siete y media?"]}, {"hz": "我们八点上课。我觉得太早了。", "ok": "Tenemos clase a las ocho. Me parece demasiado temprano.", "bad": ["Tenemos clase a las ocho. Me parece demasiado tarde.", "Tenemos clase a las nueve. Me parece demasiado temprano."]}, {"hz": "在西班牙，你们几点上课？", "ok": "En España, ¿a qué hora tienen clase?", "bad": ["En China, ¿a qué hora tienen clase?", "En España, ¿a qué hora se levantan?"]}, {"hz": "九点。明天我要问老师，我们能不能也九点上课。", "ok": "A las nueve. Mañana le voy a preguntar al maestro si podemos tener clase también a las nueve.", "bad": ["A las nueve. Mañana le voy a preguntar a mi papá si podemos tener clase también a las nueve.", "A las ocho. Mañana le voy a preguntar al maestro si podemos tener clase también a las ocho."]}, {"hz": "他八十岁才开始学习汉语。", "ok": "Empezó a estudiar chino hasta los ochenta años.", "bad": ["Empezó a estudiar chino desde los ocho años.", "Empezó a estudiar español hasta los ochenta años."]}, {"hz": "晚会八点开始，七点他就去了。", "ok": "La fiesta empezaba a las ocho y él fue desde las siete.", "bad": ["La fiesta empezaba a las siete y él fue desde las ocho.", "La fiesta empezaba a las ocho y él fue hasta las nueve."]}]], "mc": {"t": [["马丁", "Mǎdīng", "Martín (nombre)"], ["的", "de", "(partícula)"], ["一天", "yì tiān", "un día"]], "lines": [[["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["西班牙人", "Xībānyá rén", "español (persona)"], ["，"], ["他", "tā", "él"], ["在", "zài", "en, estar en"], ["中国", "Zhōngguó", "China"], ["学习", "xuéxí", "estudiar"], ["汉语", "Hànyǔ", "idioma chino"], ["。"]], [["他", "tā", "él"], ["每天", "měitiān", "cada día"], ["晚上", "wǎnshang", "noche"], ["十二", "shí'èr", "doce"], ["点", "diǎn", "hora (en punto)"], ["才", "cái", "no… hasta (algo pasa tarde)"], ["睡觉", "shuìjiào", "dormir, acostarse"], ["，"], ["早上", "zǎoshang", "la mañana"], ["七", "qī", "siete"], ["点", "diǎn", "hora (en punto)"], ["半", "bàn", "media (hora)"], ["才", "cái", "no… hasta (algo pasa tarde)"], ["起床", "qǐchuáng", "levantarse de la cama"], ["。"]], [["他们", "tāmen", "ellos"], ["每天", "měitiān", "cada día"], ["早上", "zǎoshang", "la mañana"], ["八", "bā", "ocho"], ["点", "diǎn", "hora (en punto)"], ["就", "jiù", "justamente; precisamente"], ["上课", "shàngkè", "tener clase, dar clase"], ["了", "le", "(partícula auxiliar)"], ["。"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["觉得", "juéde", "parecer, sentir que"], ["太", "tài", "demasiado"], ["早", "zǎo", "temprano"], ["了", "le", "(partícula auxiliar)"], ["。"], ["在", "zài", "en, estar en"], ["西班牙", "Xībānyá", "España"], ["，"], ["他们", "tāmen", "ellos"], ["九", "jiǔ", "nueve"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["。"]], [["昨天", "zuótiān", "ayer"], ["晚上", "wǎnshang", "noche"], ["，"], ["王大伟", "Wáng Dàwěi", "Wang Dawei (nombre)"], ["问", "wèn", "preguntar"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["：“"], ["现在", "xiànzài", "ahora"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["了", "le", "(partícula auxiliar)"], ["？”"]], [["马丁", "Mǎdīng", "Martín (nombre)"], ["说", "shuō", "decir"], ["：“"], ["九", "jiǔ", "nueve"], ["点", "diǎn", "hora (en punto)"], ["零", "líng", "cero"], ["五", "wǔ", "cinco"], ["分", "fēn", "minuto"], ["。”"]], [["王大伟", "Wáng Dàwěi", "Wang Dawei (nombre)"], ["说", "shuō", "decir"], ["：“"], ["时间", "shíjiān", "tiempo"], ["不", "bù", "no"], ["早", "zǎo", "temprano"], ["了", "le", "(partícula auxiliar)"], ["，"], ["我", "wǒ", "yo"], ["得", "děi", "tener que"], ["走", "zǒu", "irse, marcharse"], ["了", "le", "(partícula auxiliar)"], ["。"], ["明天", "míngtiān", "mañana"], ["还", "hái", "todavía, aún"], ["得", "děi", "tener que"], ["上课", "shàngkè", "tener clase, dar clase"], ["呢", "ne", "(partícula)"], ["。”"]], [["马丁", "Mǎdīng", "Martín (nombre)"], ["说", "shuō", "decir"], ["：“"], ["不", "bù", "no"], ["着急", "zháojí", "tener prisa, estar inquieto"], ["，"], ["还", "hái", "todavía, aún"], ["早", "zǎo", "temprano"], ["呢", "ne", "(partícula)"], ["。”"]], [["明天", "míngtiān", "mañana"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["要", "yào", "querer, haber de"], ["问", "wèn", "preguntar"], ["老师", "lǎoshī", "maestro"], ["，"], ["他们", "tāmen", "ellos"], ["能", "néng", "poder"], ["不", "bù", "no"], ["能", "néng", "poder"], ["也", "yě", "también"], ["九", "jiǔ", "nueve"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["。"]]], "q": [{"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["是", "shì", "ser"], ["哪", "nǎ", "cuál, qué"], ["国", "guó", "país"], ["人", "rén", "persona"], ["？"]], "a": "西班牙人", "alt": ["西班牙"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["每天", "měitiān", "cada día"], ["晚上", "wǎnshang", "noche"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["睡觉", "shuìjiào", "dormir, acostarse"], ["？"]], "a": "十二点", "alt": ["十二点睡觉"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["早上", "zǎoshang", "la mañana"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["起床", "qǐchuáng", "levantarse de la cama"], ["？"]], "a": "七点半", "alt": ["七点半起床"]}, {"tk": [["他们", "tāmen", "ellos"], ["每天", "měitiān", "cada día"], ["早上", "zǎoshang", "la mañana"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["？"]], "a": "八点", "alt": ["八点上课"]}, {"tk": [["在", "zài", "en, estar en"], ["西班牙", "Xībānyá", "España"], ["，"], ["他们", "tāmen", "ellos"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["？"]], "a": "九点", "alt": ["九点上课"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["觉得", "juéde", "parecer, sentir que"], ["八", "bā", "ocho"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["太", "tài", "demasiado"], ["______"], ["了", "le", "(partícula auxiliar)"], ["。"]], "a": "早", "alt": []}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["说", "shuō", "decir"], ["现在", "xiànzài", "ahora"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["？"]], "a": "九点零五分", "alt": ["九点五分"]}, {"tk": [["王大伟", "Wáng Dàwěi", "Wang Dawei (nombre)"], ["说", "shuō", "decir"], ["：“"], ["时间", "shíjiān", "tiempo"], ["不", "bù", "no"], ["早", "zǎo", "temprano"], ["了", "le", "(partícula auxiliar)"], ["，"], ["我", "wǒ", "yo"], ["得", "děi", "tener que"], ["______"], ["了", "le", "(partícula auxiliar)"], ["。”"]], "a": "走", "alt": []}, {"tk": [["王大伟", "Wáng Dàwěi", "Wang Dawei (nombre)"], ["明天", "míngtiān", "mañana"], ["还", "hái", "todavía, aún"], ["得", "děi", "tener que"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["？"]], "a": "上课", "alt": ["还得上课"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["说", "shuō", "decir"], ["：“"], ["不", "bù", "no"], ["着急", "zháojí", "tener prisa, estar inquieto"], ["，"], ["还", "hái", "todavía, aún"], ["______"], ["呢", "ne", "(partícula)"], ["。”"]], "a": "早", "alt": []}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["在", "zài", "en, estar en"], ["哪儿", "nǎr", "dónde"], ["学习", "xuéxí", "estudiar"], ["汉语", "Hànyǔ", "idioma chino"], ["？"]], "a": "中国", "alt": ["在中国"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["学习", "xuéxí", "estudiar"], ["什么", "shénme", "qué"], ["？"]], "a": "汉语", "alt": ["学习汉语"]}, {"tk": [["明天", "míngtiān", "mañana"], ["马丁", "Mǎdīng", "Martín (nombre)"], ["要", "yào", "querer, haber de"], ["问", "wèn", "preguntar"], ["谁", "shéi", "quién"], ["？"]], "a": "老师", "alt": ["问老师"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["着急", "zháojí", "tener prisa, estar inquieto"], ["吗", "ma", "(partícula de pregunta)"], ["？"]], "a": "不着急", "alt": ["不"]}, {"tk": [["马丁", "Mǎdīng", "Martín (nombre)"], ["觉得", "juéde", "parecer, sentir que"], ["几", "jǐ", "cuántos, qué (hora)"], ["点", "diǎn", "hora (en punto)"], ["上课", "shàngkè", "tener clase, dar clase"], ["好", "hǎo", "bien, bueno"], ["？"]], "a": "九点", "alt": ["九点上课"]}], "n": [5, 10, 15]}}};
+  var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
+  var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
+  var has=function(k){return !!cur&&!!NEW[cur.id]};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var e2=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.w))s.w=[];if(!Array.isArray(s.x))s.x=[];return s};
+  if(!S.dif)S.dif={};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='w'&&k!=='x')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s[k][lv]||0))s[k][lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var btn=function(g,s){return '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'"><span class="ic">'+g.ic+'</span><span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="tot"><span class="s">★</span> '+psum(s[g.k])+' / 9 · 3 niveles</span></span></button>'};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    var d=box.querySelector('[data-g="d"]');
+    if(d)d.insertAdjacentHTML('afterend',btn(GW,s));else box.insertAdjacentHTML('beforeend',btn(GW,s));
+    box.insertAdjacentHTML('beforeend',btn(GX,s));   // el Mini cuento siempre al final
+  };
+  var _start=start; start=function(k,lv,go){
+    if(k!=='w'&&k!=='x')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game=k;level=0;renderGames();
+    if(k==='w')gQueDijo(lv);else gCuento(lv,go)};
+  function pickLv(k,lv){var s=st(cur.id),open=function(i){return i===0||(s[k][i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s[k][i]||0)<3)break}}
+    if(!open(lv))lv=0;return {lv:lv,open:open,s:s}}
+  function bar(k,lv,open,s,names){return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-'+k+'lv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+names[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s[k][i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+  function starsFor(err){return err===0?3:err<=2?2:1}
 
+  /* ===== ¿Qué dijo? ===== */
+  function gQueDijo(lv0){
+    var P=pickLv('w',lv0),lv=P.lv,items=NEW[cur.id].qd[lv];
+    var names=items.map?['3 frases','5 frases','7 frases']:[];
+    names=NEW[cur.id].qd.map(function(x){return x.length+' frases'});
+    var deck=shuffle(items),i=0,err=0,busy=false,alive=true;
+    cleanup=function(){alive=false;try{speechSynthesis.cancel()}catch(e){}};
+    function draw(){
+      if(!alive)return;
+      if(i>=deck.length)return fin();
+      var it=deck[i],ops=shuffle([{t:it.ok,ok:true}].concat(it.bad.map(function(b){return {t:b,ok:false}})));
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,P.s,names)+
+        '<h3>¿Qué dijo?</h3><p class="sub">Escucha la frase y elige lo que significa. Las otras dos opciones tienen un error muy pequeño: escucha con atención.</p>'+voiceNote()+
+        '<div class="qd-ear"><button class="btn primary qd-say">🔊 Escuchar</button><span class="count">'+(i+1)+' / '+deck.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<div class="qd-ops">'+ops.map(function(o,j){return '<button class="qd-op" data-j="'+j+'">'+e2(o.t)+'</button>'}).join('')+'</div><p class="qd-fb" aria-live="polite"></p></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var sayIt=function(){say(it.hz)};
+      stage.querySelector('.qd-say').onclick=sayIt;setTimeout(function(){if(alive)sayIt()},300);
+      busy=false;
+      stage.querySelector('.qd-ops').onclick=function(e){
+        var b=e.target.closest('.qd-op');if(!b||busy)return;busy=true;
+        var o=ops[+b.dataset.j],fb=stage.querySelector('.qd-fb');
+        stage.querySelectorAll('.qd-op').forEach(function(x,j){if(ops[j].ok)x.classList.add('good')});
+        if(o.ok){fb.innerHTML='✅ ¡Bien! <span class="zh">'+e2(it.hz)+'</span>'}
+        else{err++;b.classList.add('bad');fb.innerHTML='❌ Dijo: <span class="zh">'+e2(it.hz)+'</span> = '+e2(it.ok);say(it.hz)}
+        fb.insertAdjacentHTML('beforeend','<div class="row"><button class="btn go qd-next">Siguiente →</button></div>');
+        stage.querySelector('.qd-next').onclick=function(){i++;draw()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('w',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.w[lv]||0)>=2;
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Sin errores!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+
+        '<div class="row"><button class="btn" data-wa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-wn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var a=stage.querySelector('[data-wa]');if(a)a.onclick=function(){start('w',lv)};
+      var nx=stage.querySelector('[data-wn]');if(nx)nx.onclick=function(){start('w',lv+1)};
+    }
+    draw();
+  }
+
+  /* ===== Mini cuento ===== */
+  function difList(){var d=S.dif[cur.id]||(S.dif[cur.id]=[]);return d}
+  function tokHtml(tks){return tks.map(function(t){
+    if(t.length===1)return e2(t[0]);
+    return '<span class="mc-w" data-w="'+e2(t[0])+'" data-py="'+e2(t[1])+'" data-es="'+e2(t[2])+'">'+e2(t[0])+'</span>'}).join('')}
+  function clean(s){return String(s).replace(/[\s　，。！？、；：“”‘’（）《》…,.!?;:'"()\-—_]/g,'')}
+  function gCuento(lv0,go){
+    var P=pickLv('x',lv0),lv=P.lv,M=NEW[cur.id].mc,N=M.n[lv];
+    var names=M.n.map(function(n){return n+' preguntas'});
+    var alive=true,pop=null;
+    cleanup=function(){alive=false;document.removeEventListener('copy',noCopy,true);document.removeEventListener('cut',noCopy,true);try{speechSynthesis.cancel()}catch(e){}if(pop)pop.remove()};
+    function noCopy(e){if(stage.contains(e.target)||e.target===document||e.target===document.body){e.preventDefault()}}
+    document.addEventListener('copy',noCopy,true);document.addEventListener('cut',noCopy,true);
+    var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
+    var head='<div class="mcx">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
+    var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
+      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+    function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
+    if(!go){
+      stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
+        '<div class="row"><button class="btn go mc-go">Ya lo leí: empezar preguntas ✍️</button></div></div>';
+      bind();stage.querySelector('.mc-go').onclick=function(){start('x',lv,true)};return;
+    }
+    function ask(){
+      if(!alive)return;
+      if(i>=qs.length)return fin();
+      var q=qs[i];tries=0;
+      stage.innerHTML=head+story+'<div class="mc-q"><div class="mc-qh"><span class="count">Pregunta '+(i+1)+' / '+qs.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<p class="zh mc-qt">'+tokHtml(q.tk)+'</p><div class="mc-boxes" aria-hidden="true">'+q.a.split('').map(function(){return '<i></i>'}).join('')+'</div>'+
+        '<p class="sub" style="margin:2px 0 6px">La respuesta lleva '+q.a.length+' carácter'+(q.a.length>1?'es':'')+'.</p>'+
+        '<form class="mc-form" autocomplete="off"><input class="mc-in zh" lang="zh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe tu respuesta en chino"><button class="btn go" type="submit">Revisar</button></form>'+
+        '<p class="qd-fb" aria-live="polite"></p></div>'+difHtml()+'</div>';
+      bind();
+      var inp=stage.querySelector('.mc-in'),fb=stage.querySelector('.qd-fb');
+      ['paste','drop','dragover'].forEach(function(ev){inp.addEventListener(ev,function(e){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'})});
+      inp.addEventListener('beforeinput',function(e){if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'||e.inputType==='insertReplacementText'&&e.data&&e.data.length>3){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'}});
+      inp.addEventListener('input',function(){var v=clean(inp.value).length,b=stage.querySelectorAll('.mc-boxes i');b.forEach(function(x,j){x.classList.toggle('on',j<v)})});
+      try{inp.focus({preventScroll:true})}catch(e){}
+      stage.querySelector('.mc-form').onsubmit=function(e){
+        e.preventDefault();var v=clean(inp.value);if(!v)return;
+        if(/[a-zA-Z]/.test(v)){fb.innerHTML='✍️ Escribe con <b>caracteres chinos</b>, no con letras. Activa el teclado chino (pinyin) de tu dispositivo.';return}
+        var okList=[q.a].concat(q.alt||[]).map(clean);
+        if(okList.indexOf(v)>=0){
+          fb.innerHTML='✅ ¡Correcto! <span class="zh">'+e2(q.a)+'</span><div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+          inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};return;
+        }
+        err++;tries++;stage.querySelector('.qd-err').textContent='Errores: '+err;
+        if(tries<2){fb.innerHTML='❌ No es correcto. Lee otra vez el cuento e inténtalo otra vez.';inp.select();return}
+        fb.innerHTML='❌ La respuesta era <span class="zh">'+e2(q.a)+'</span>.<div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+        inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('x',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.x[lv]||0)>=2;
+      stage.innerHTML='<div class="mcx">'+bar('x',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Todas bien a la primera!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+difHtml()+
+        '<div class="row"><button class="btn" data-xa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-xn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      bind();
+      var a=stage.querySelector('[data-xa]');if(a)a.onclick=function(){start('x',lv)};
+      var nx=stage.querySelector('[data-xn]');if(nx)nx.onclick=function(){start('x',lv+1)};
+    }
+    function bind(){
+      stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
+      var last={t:0,el:null};
+      stage.querySelectorAll('.mc-w').forEach(function(w){
+        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
+        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+      });
+    }
+    function show(w){
+      if(pop)pop.remove();
+      var hz=w.dataset.w,py=w.dataset.py,es=w.dataset.es,d=difList();
+      if(!d.some(function(x){return x[0]===hz})){d.push([hz,py,es]);save()}
+      pop=document.createElement('div');pop.className='mc-pop';pop.setAttribute('role','dialog');
+      pop.innerHTML='<span class="zh">'+e2(hz)+'</span><span class="py">'+e2(py)+'</span><span class="es">'+e2(es)+'</span><div class="row"><button class="btn mc-ps">🔊</button><button class="btn mc-pc">Cerrar</button></div><small>Guardada en Mis palabras difíciles</small>';
+      document.body.appendChild(pop);
+      var r=w.getBoundingClientRect(),pw=Math.min(260,innerWidth-24);pop.style.width=pw+'px';
+      pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2))+'px';
+      pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?Math.max(8,r.top-pop.offsetHeight-8):r.bottom+8)+'px';
+      pop.querySelector('.mc-ps').onclick=function(){say(hz)};
+      pop.querySelector('.mc-pc').onclick=function(){pop.remove();pop=null};
+      say(hz);
+      var sm=stage.querySelector('.mc-dif summary');if(sm)sm.textContent='📒 Mis palabras difíciles ('+d.length+')';
+    }
+    ask();
+  }
+})();
+
+</script>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../aula.js"></script>
@@ -789,7 +983,7 @@ renderAll();start(cur.dlg?'d':'t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
