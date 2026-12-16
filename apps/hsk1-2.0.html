@@ -992,7 +992,7 @@ renderAll();start('t');
 <script>
 /* ---------- Puente del panda: escucha y cruza el río ---------- */
 (function(){
-  var PANDA_LESSONS=[12];
+  var PANDA_LESSONS=[11,12];
   var PG={k:'p',ic:'桥',name:'Puente del panda',d:'Escucha y cruza el río'};
   var STEPS=8, LVN=['Palabras','Oraciones','Oración completa'];
   var has=function(){return !!cur&&PANDA_LESSONS.indexOf(cur.id)>=0};
@@ -1124,6 +1124,200 @@ renderAll();start('t');
 </script>
 
 
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
+<script>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+(function(){
+  var NEW={"11": {"qd": [[{"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué día es hoy?", "¿A qué hora comemos?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco de la mañana.", "A las cuatro de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Me quedo cuatro días.", "Me quedo tres semanas."]}], [{"hz": "现在十点十分。", "ok": "Son las diez y diez.", "bad": ["Son las diez en punto.", "Son las doce y diez."]}, {"hz": "十二点吃饭。", "ok": "Comemos a las doce.", "bad": ["Comemos a las dos.", "Regresamos a las doce."]}, {"hz": "爸爸什么时候回家？", "ok": "¿Cuándo regresa papá a casa?", "bad": ["¿Cuándo regresa mamá a casa?", "¿Cuándo sale papá de casa?"]}, {"hz": "六点三十分。", "ok": "A las seis y media.", "bad": ["A las siete y media.", "A las seis y cuarto."]}, {"hz": "我星期一去北京。", "ok": "El lunes voy a Pekín.", "bad": ["El martes voy a Pekín.", "El lunes regreso de Pekín."]}], [{"hz": "中午几点吃饭？", "ok": "¿A qué hora comemos al mediodía?", "bad": ["¿A qué hora cenamos en la noche?", "¿A qué hora regresamos al mediodía?"]}, {"hz": "我们什么时候去看电影？", "ok": "¿Cuándo vamos a ver la película?", "bad": ["¿Cuándo vamos a comer?", "¿Dónde vamos a ver la película?"]}, {"hz": "你想在北京住几天？", "ok": "¿Cuántos días quieres quedarte en Pekín?", "bad": ["¿Cuántos días quieres quedarte en Shanghái?", "¿Cuántos años quieres vivir en Pekín?"]}, {"hz": "星期五前能回家吗？", "ok": "¿Puedes regresar a casa antes del viernes?", "bad": ["¿Puedes regresar a casa después del viernes?", "¿Puedes regresar a casa antes del jueves?"]}, {"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué hora era?", "¿Cuántos días son?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco y cinco.", "A las dos de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Vivo aquí desde hace tres días.", "Me quedo trece días."]}]], "mc": {"t": [["我家", "wǒ jiā", "mi casa"], ["的", "de", "(partícula)"], ["星期一", "xīngqīyī", "lunes"]], "lines": [[["今天", "jīntiān", "hoy"], ["是", "shì", "ser"], ["星期一", "xīngqīyī", "lunes"], ["。"], ["现在", "xiànzài", "ahora"], ["九点", "jiǔ diǎn", "las nueve"], ["十分", "shí fēn", "diez minutos"], ["。"]], [["中午", "zhōngwǔ", "mediodía"], ["十", "shí", "diez"], ["二", "èr", "dos"], ["点", "diǎn", "(hora) en punto"], ["，"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["妈妈", "māma", "mamá"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["。"]], [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["：“"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["五", "wǔ", "cinco"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。”"]], [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["。"]], [["爸爸", "bàba", "papá"], ["星期四", "xīngqīsì", "jueves"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["。"], ["他", "tā", "él"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["三", "sān", "tres"], ["天", "tiān", "día"], ["。"]], [["星期天", "xīngqītiān", "domingo"], ["前", "qián", "antes de"], ["，"], ["爸爸", "bàba", "papá"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]]], "q": [{"tk": [["今天", "jīntiān", "hoy"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["？"]], "a": "星期一", "alt": []}, {"tk": [["现在", "xiànzài", "ahora"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["？"]], "a": "九点十分", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "十二点", "alt": ["十二点吃饭"]}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["谁", "shéi", "quién"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "妈妈", "alt": ["和妈妈"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "下午五点", "alt": ["五点"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["？"]], "a": "六点三十分", "alt": ["六点三十"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["什么", "shénme", "qué"], ["？"]], "a": "电影", "alt": ["看电影"]}, {"tk": [["爸爸", "bàba", "papá"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["？"]], "a": "星期四", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["几", "jǐ", "cuántos"], ["天", "tiān", "día"], ["？"]], "a": "三天", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "北京", "alt": ["去北京"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "星期天前", "alt": ["星期天"]}, {"tk": [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["______"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]], "a": "五", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我们", "wǒmen", "nosotros"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "家", "alt": ["在家"]}, {"tk": [["爸爸", "bàba", "papá"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["______"], ["天", "tiān", "día"], ["。"]], "a": "三", "alt": []}, {"tk": [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["______"], ["电影", "diànyǐng", "película"], ["。"]], "a": "看", "alt": []}], "n": [5, 10, 15]}}};
+  var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
+  var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
+  var has=function(k){return !!cur&&!!NEW[cur.id]};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var e2=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.w))s.w=[];if(!Array.isArray(s.x))s.x=[];return s};
+  if(!S.dif)S.dif={};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='w'&&k!=='x')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s[k][lv]||0))s[k][lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var btn=function(g,s){return '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'"><span class="ic">'+g.ic+'</span><span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="tot"><span class="s">★</span> '+psum(s[g.k])+' / 9 · 3 niveles</span></span></button>'};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    var d=box.querySelector('[data-g="d"]');
+    if(d)d.insertAdjacentHTML('afterend',btn(GW,s));else box.insertAdjacentHTML('beforeend',btn(GW,s));
+    box.insertAdjacentHTML('beforeend',btn(GX,s));   // el Mini cuento siempre al final
+  };
+  var _start=start; start=function(k,lv,go){
+    if(k!=='w'&&k!=='x')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game=k;level=0;renderGames();
+    if(k==='w')gQueDijo(lv);else gCuento(lv,go)};
+  function pickLv(k,lv){var s=st(cur.id),open=function(i){return i===0||(s[k][i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s[k][i]||0)<3)break}}
+    if(!open(lv))lv=0;return {lv:lv,open:open,s:s}}
+  function bar(k,lv,open,s,names){return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-'+k+'lv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+names[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s[k][i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+  function starsFor(err){return err===0?3:err<=2?2:1}
+
+  /* ===== ¿Qué dijo? ===== */
+  function gQueDijo(lv0){
+    var P=pickLv('w',lv0),lv=P.lv,items=NEW[cur.id].qd[lv];
+    var names=items.map?['3 frases','5 frases','7 frases']:[];
+    names=NEW[cur.id].qd.map(function(x){return x.length+' frases'});
+    var deck=shuffle(items),i=0,err=0,busy=false,alive=true;
+    cleanup=function(){alive=false;try{speechSynthesis.cancel()}catch(e){}};
+    function draw(){
+      if(!alive)return;
+      if(i>=deck.length)return fin();
+      var it=deck[i],ops=shuffle([{t:it.ok,ok:true}].concat(it.bad.map(function(b){return {t:b,ok:false}})));
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,P.s,names)+
+        '<h3>¿Qué dijo?</h3><p class="sub">Escucha la frase y elige lo que significa. Las otras dos opciones tienen un error muy pequeño: escucha con atención.</p>'+voiceNote()+
+        '<div class="qd-ear"><button class="btn primary qd-say">🔊 Escuchar</button><span class="count">'+(i+1)+' / '+deck.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<div class="qd-ops">'+ops.map(function(o,j){return '<button class="qd-op" data-j="'+j+'">'+e2(o.t)+'</button>'}).join('')+'</div><p class="qd-fb" aria-live="polite"></p></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var sayIt=function(){say(it.hz)};
+      stage.querySelector('.qd-say').onclick=sayIt;setTimeout(function(){if(alive)sayIt()},300);
+      busy=false;
+      stage.querySelector('.qd-ops').onclick=function(e){
+        var b=e.target.closest('.qd-op');if(!b||busy)return;busy=true;
+        var o=ops[+b.dataset.j],fb=stage.querySelector('.qd-fb');
+        stage.querySelectorAll('.qd-op').forEach(function(x,j){if(ops[j].ok)x.classList.add('good')});
+        if(o.ok){fb.innerHTML='✅ ¡Bien! <span class="zh">'+e2(it.hz)+'</span>'}
+        else{err++;b.classList.add('bad');fb.innerHTML='❌ Dijo: <span class="zh">'+e2(it.hz)+'</span> = '+e2(it.ok);say(it.hz)}
+        fb.insertAdjacentHTML('beforeend','<div class="row"><button class="btn go qd-next">Siguiente →</button></div>');
+        stage.querySelector('.qd-next').onclick=function(){i++;draw()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('w',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.w[lv]||0)>=2;
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Sin errores!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+
+        '<div class="row"><button class="btn" data-wa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-wn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var a=stage.querySelector('[data-wa]');if(a)a.onclick=function(){start('w',lv)};
+      var nx=stage.querySelector('[data-wn]');if(nx)nx.onclick=function(){start('w',lv+1)};
+    }
+    draw();
+  }
+
+  /* ===== Mini cuento ===== */
+  function difList(){var d=S.dif[cur.id]||(S.dif[cur.id]=[]);return d}
+  function tokHtml(tks){return tks.map(function(t){
+    if(t.length===1)return e2(t[0]);
+    return '<span class="mc-w" data-w="'+e2(t[0])+'" data-py="'+e2(t[1])+'" data-es="'+e2(t[2])+'">'+e2(t[0])+'</span>'}).join('')}
+  function clean(s){return String(s).replace(/[\s　，。！？、；：“”‘’（）《》…,.!?;:'"()\-—_]/g,'')}
+  function gCuento(lv0,go){
+    var P=pickLv('x',lv0),lv=P.lv,M=NEW[cur.id].mc,N=M.n[lv];
+    var names=M.n.map(function(n){return n+' preguntas'});
+    var alive=true,pop=null;
+    cleanup=function(){alive=false;document.removeEventListener('copy',noCopy,true);document.removeEventListener('cut',noCopy,true);try{speechSynthesis.cancel()}catch(e){}if(pop)pop.remove()};
+    function noCopy(e){if(stage.contains(e.target)||e.target===document||e.target===document.body){e.preventDefault()}}
+    document.addEventListener('copy',noCopy,true);document.addEventListener('cut',noCopy,true);
+    var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
+    var head='<div class="mc">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
+    var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
+      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+    function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
+    if(!go){
+      stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
+        '<div class="row"><button class="btn go mc-go">Ya lo leí: empezar preguntas ✍️</button></div></div>';
+      bind();stage.querySelector('.mc-go').onclick=function(){start('x',lv,true)};return;
+    }
+    function ask(){
+      if(!alive)return;
+      if(i>=qs.length)return fin();
+      var q=qs[i];tries=0;
+      stage.innerHTML=head+story+'<div class="mc-q"><div class="mc-qh"><span class="count">Pregunta '+(i+1)+' / '+qs.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<p class="zh mc-qt">'+tokHtml(q.tk)+'</p><div class="mc-boxes" aria-hidden="true">'+q.a.split('').map(function(){return '<i></i>'}).join('')+'</div>'+
+        '<p class="sub" style="margin:2px 0 6px">La respuesta lleva '+q.a.length+' carácter'+(q.a.length>1?'es':'')+'.</p>'+
+        '<form class="mc-form" autocomplete="off"><input class="mc-in zh" lang="zh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe tu respuesta en chino"><button class="btn go" type="submit">Revisar</button></form>'+
+        '<p class="qd-fb" aria-live="polite"></p></div>'+difHtml()+'</div>';
+      bind();
+      var inp=stage.querySelector('.mc-in'),fb=stage.querySelector('.qd-fb');
+      ['paste','drop','dragover'].forEach(function(ev){inp.addEventListener(ev,function(e){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'})});
+      inp.addEventListener('beforeinput',function(e){if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'||e.inputType==='insertReplacementText'&&e.data&&e.data.length>3){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'}});
+      inp.addEventListener('input',function(){var v=clean(inp.value).length,b=stage.querySelectorAll('.mc-boxes i');b.forEach(function(x,j){x.classList.toggle('on',j<v)})});
+      try{inp.focus({preventScroll:true})}catch(e){}
+      stage.querySelector('.mc-form').onsubmit=function(e){
+        e.preventDefault();var v=clean(inp.value);if(!v)return;
+        if(/[a-zA-Z]/.test(v)){fb.innerHTML='✍️ Escribe con <b>caracteres chinos</b>, no con letras. Activa el teclado chino (pinyin) de tu dispositivo.';return}
+        var okList=[q.a].concat(q.alt||[]).map(clean);
+        if(okList.indexOf(v)>=0){
+          fb.innerHTML='✅ ¡Correcto! <span class="zh">'+e2(q.a)+'</span><div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+          inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};return;
+        }
+        err++;tries++;stage.querySelector('.qd-err').textContent='Errores: '+err;
+        if(tries<2){fb.innerHTML='❌ No es correcto. Lee otra vez el cuento e inténtalo otra vez.';inp.select();return}
+        fb.innerHTML='❌ La respuesta era <span class="zh">'+e2(q.a)+'</span>.<div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+        inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('x',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.x[lv]||0)>=2;
+      stage.innerHTML='<div class="mc">'+bar('x',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Todas bien a la primera!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+difHtml()+
+        '<div class="row"><button class="btn" data-xa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-xn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      bind();
+      var a=stage.querySelector('[data-xa]');if(a)a.onclick=function(){start('x',lv)};
+      var nx=stage.querySelector('[data-xn]');if(nx)nx.onclick=function(){start('x',lv+1)};
+    }
+    function bind(){
+      stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
+      var last={t:0,el:null};
+      stage.querySelectorAll('.mc-w').forEach(function(w){
+        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
+        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+      });
+    }
+    function show(w){
+      if(pop)pop.remove();
+      var hz=w.dataset.w,py=w.dataset.py,es=w.dataset.es,d=difList();
+      if(!d.some(function(x){return x[0]===hz})){d.push([hz,py,es]);save()}
+      pop=document.createElement('div');pop.className='mc-pop';pop.setAttribute('role','dialog');
+      pop.innerHTML='<span class="zh">'+e2(hz)+'</span><span class="py">'+e2(py)+'</span><span class="es">'+e2(es)+'</span><div class="row"><button class="btn mc-ps">🔊</button><button class="btn mc-pc">Cerrar</button></div><small>Guardada en Mis palabras difíciles</small>';
+      document.body.appendChild(pop);
+      var r=w.getBoundingClientRect(),pw=Math.min(260,innerWidth-24);pop.style.width=pw+'px';
+      pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2))+'px';
+      pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?Math.max(8,r.top-pop.offsetHeight-8):r.bottom+8)+'px';
+      pop.querySelector('.mc-ps').onclick=function(){say(hz)};
+      pop.querySelector('.mc-pc').onclick=function(){pop.remove();pop=null};
+      say(hz);
+      var sm=stage.querySelector('.mc-dif summary');if(sm)sm.textContent='📒 Mis palabras difíciles ('+d.length+')';
+    }
+    ask();
+  }
+})();
+
+</script>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../aula.js"></script>
@@ -1136,7 +1330,7 @@ renderAll();start('t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
