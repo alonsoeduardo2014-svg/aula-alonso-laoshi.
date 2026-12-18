@@ -1157,7 +1157,7 @@ renderAll();start('t');
 <script>
 /* ---------- ¿Qué dijo? y Mini cuento ---------- */
 (function(){
-  var NEW={"11": {"qd": [[{"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué día es hoy?", "¿A qué hora comemos?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco de la mañana.", "A las cuatro de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Me quedo cuatro días.", "Me quedo tres semanas."]}], [{"hz": "现在十点十分。", "ok": "Son las diez y diez.", "bad": ["Son las diez en punto.", "Son las doce y diez."]}, {"hz": "十二点吃饭。", "ok": "Comemos a las doce.", "bad": ["Comemos a las dos.", "Regresamos a las doce."]}, {"hz": "爸爸什么时候回家？", "ok": "¿Cuándo regresa papá a casa?", "bad": ["¿Cuándo regresa mamá a casa?", "¿Cuándo sale papá de casa?"]}, {"hz": "六点三十分。", "ok": "A las seis y media.", "bad": ["A las siete y media.", "A las seis y cuarto."]}, {"hz": "我星期一去北京。", "ok": "El lunes voy a Pekín.", "bad": ["El martes voy a Pekín.", "El lunes regreso de Pekín."]}], [{"hz": "中午几点吃饭？", "ok": "¿A qué hora comemos al mediodía?", "bad": ["¿A qué hora cenamos en la noche?", "¿A qué hora regresamos al mediodía?"]}, {"hz": "我们什么时候去看电影？", "ok": "¿Cuándo vamos a ver la película?", "bad": ["¿Cuándo vamos a comer?", "¿Dónde vamos a ver la película?"]}, {"hz": "你想在北京住几天？", "ok": "¿Cuántos días quieres quedarte en Pekín?", "bad": ["¿Cuántos días quieres quedarte en Shanghái?", "¿Cuántos años quieres vivir en Pekín?"]}, {"hz": "星期五前能回家吗？", "ok": "¿Puedes regresar a casa antes del viernes?", "bad": ["¿Puedes regresar a casa después del viernes?", "¿Puedes regresar a casa antes del jueves?"]}, {"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué hora era?", "¿Cuántos días son?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco y cinco.", "A las dos de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Vivo aquí desde hace tres días.", "Me quedo trece días."]}]], "mc": {"t": [["我家", "wǒ jiā", "mi casa"], ["的", "de", "(partícula)"], ["星期一", "xīngqīyī", "lunes"]], "lines": [[["今天", "jīntiān", "hoy"], ["是", "shì", "ser"], ["星期一", "xīngqīyī", "lunes"], ["。"], ["现在", "xiànzài", "ahora"], ["九点", "jiǔ diǎn", "las nueve"], ["十分", "shí fēn", "diez minutos"], ["。"]], [["中午", "zhōngwǔ", "mediodía"], ["十", "shí", "diez"], ["二", "èr", "dos"], ["点", "diǎn", "(hora) en punto"], ["，"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["妈妈", "māma", "mamá"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["。"]], [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["：“"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["五", "wǔ", "cinco"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。”"]], [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["。"]], [["爸爸", "bàba", "papá"], ["星期四", "xīngqīsì", "jueves"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["。"], ["他", "tā", "él"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["三", "sān", "tres"], ["天", "tiān", "día"], ["。"]], [["星期天", "xīngqītiān", "domingo"], ["前", "qián", "antes de"], ["，"], ["爸爸", "bàba", "papá"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]]], "q": [{"tk": [["今天", "jīntiān", "hoy"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["？"]], "a": "星期一", "alt": []}, {"tk": [["现在", "xiànzài", "ahora"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["？"]], "a": "九点十分", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "十二点", "alt": ["十二点吃饭"]}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["谁", "shéi", "quién"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "妈妈", "alt": ["和妈妈"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "下午五点", "alt": ["五点"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["？"]], "a": "六点三十分", "alt": ["六点三十"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["什么", "shénme", "qué"], ["？"]], "a": "电影", "alt": ["看电影"]}, {"tk": [["爸爸", "bàba", "papá"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["？"]], "a": "星期四", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["几", "jǐ", "cuántos"], ["天", "tiān", "día"], ["？"]], "a": "三天", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "北京", "alt": ["去北京"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "星期天前", "alt": ["星期天"]}, {"tk": [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["______"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]], "a": "五", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我们", "wǒmen", "nosotros"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "家", "alt": ["在家"]}, {"tk": [["爸爸", "bàba", "papá"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["______"], ["天", "tiān", "día"], ["。"]], "a": "三", "alt": []}, {"tk": [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["______"], ["电影", "diànyǐng", "película"], ["。"]], "a": "看", "alt": []}], "n": [5, 10, 15]}}, "9": {"mc": {"t": [["我的家", "wǒ de jiā", "mi casa"]], "lines": [[["我", "wǒ", "yo"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro"], ["，"], ["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["是", "shì", "ser"], ["医生", "yīshēng", "doctor"], ["，"], ["他", "tā", "él"], ["在", "zài", "estar en"], ["医院", "yīyuàn", "hospital"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["学生", "xuéshēng", "estudiante"], ["。"], ["她", "tā", "ella"], ["今天", "jīntiān", "hoy"], ["不", "bù", "no"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["，"], ["她", "tā", "ella"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["。"]], [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["。"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["椅子", "yǐzi", "silla"], ["下面", "xiàmiàn", "abajo"], ["。"]], [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["，"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["在", "zài", "estar en"], ["那儿", "nàr", "allá"], ["。"]]], "q": [{"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["工作", "gōngzuò", "trabajo, trabajar"], ["？"]], "a": "学校", "alt": ["在学校"]}, {"tk": [["我", "wǒ", "yo"], ["是", "shì", "ser"], ["______。"]], "a": "老师", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["是", "shì", "ser"], ["______。"]], "a": "医生", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["工作", "gōngzuò", "trabajo, trabajar"], ["？"]], "a": "医院", "alt": ["在医院"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不是", "alt": ["不", "她是学生", "学生"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "家", "alt": ["在家"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不在", "alt": ["不"]}, {"tk": [["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "椅子下面", "alt": ["在椅子下面"]}, {"tk": [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["个", "gè", "(medida general)"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["？"]], "a": "一个", "alt": ["一"]}, {"tk": [["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "那儿", "alt": ["在那儿"]}, {"tk": [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "有", "alt": ["有一个"]}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["在", "zài", "estar en"], ["______"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], "a": "医院", "alt": []}, {"tk": [["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["椅子", "yǐzi", "silla"], ["______。"]], "a": "下面", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["______。"]], "a": "学生", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["______。"]], "a": "工作", "alt": []}], "n": [5, 10, 15]}}, "10": {"mc": {"t": [["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"]], "lines": [[["今天", "jīntiān", "hoy"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["看", "kàn", "ver, leer"], ["书", "shū", "libro"], ["。"]], [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["电脑", "diànnǎo", "computadora"], ["和", "hé", "y"], ["三本", "sān běn", "tres (libros)"], ["书", "shū", "libro"], ["。"]], [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["桌子", "zhuōzi", "mesa"], ["里", "lǐ", "dentro"], ["。"]], [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["前面", "qiánmiàn", "adelante"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["人", "rén", "persona"], ["，"], ["他", "tā", "él"], ["叫", "jiào", "llamarse"], ["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["，"], ["是", "shì", "ser"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["同学", "tóngxué", "compañero de clase"], ["。"], ["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["后面", "hòumiàn", "atrás"], ["没有", "méiyǒu", "no hay, no tener"], ["人", "rén", "persona"], ["。"]], [["一个", "yí ge", "un, una"], ["学生", "xuéshēng", "estudiante"], ["问", "wèn", "preguntar"], ["：“"], ["我", "wǒ", "yo"], ["能", "néng", "poder"], ["坐", "zuò", "sentarse"], ["这儿", "zhèr", "aquí"], ["吗", "ma", "¿…? (pregunta)"], ["？”"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["：“"], ["请", "qǐng", "por favor"], ["坐", "zuò", "sentarse"], ["。”"]]], "q": [{"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["看", "kàn", "ver, leer"], ["书", "shū", "libro"], ["？"]], "a": "学校", "alt": ["在学校"]}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["什么", "shénme", "qué"], ["？"]], "a": "一个电脑和三本书", "alt": ["电脑和书", "电脑和三本书"]}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["本", "běn", "(para libros)"], ["书", "shū", "libro"], ["？"]], "a": "三本", "alt": ["三"]}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "桌子里", "alt": ["在桌子里"]}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["前面", "qiánmiàn", "adelante"], ["的", "de", "de (de quién es)"], ["人", "rén", "persona"], ["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["？"]], "a": "谢朋", "alt": ["他叫谢朋"]}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["是", "shì", "ser"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["什么", "shénme", "qué"], ["人", "rén", "persona"], ["？"]], "a": "同学", "alt": ["王方的同学"]}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["后面", "hòumiàn", "atrás"], ["有", "yǒu", "tener, hay"], ["人", "rén", "persona"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "没有", "alt": ["没有人"]}, {"tk": [["一个", "yí ge", "un, una"], ["学生", "xuéshēng", "estudiante"], ["问", "wèn", "preguntar"], ["：“"], ["我", "wǒ", "yo"], ["能", "néng", "poder"], ["______"], ["这儿", "zhèr", "aquí"], ["吗", "ma", "¿…? (pregunta)"], ["？”"]], "a": "坐", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["什么", "shénme", "qué"], ["？"]], "a": "请坐", "alt": []}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["个", "gè", "(medida general)"], ["电脑", "diànnǎo", "computadora"], ["？"]], "a": "一个", "alt": ["一"]}, {"tk": [["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["桌子", "zhuōzi", "mesa"], ["______。"]], "a": "里", "alt": []}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["在", "zài", "estar en"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["______。"]], "a": "前面", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["做", "zuò", "hacer, cocinar"], ["什么", "shénme", "qué"], ["？"]], "a": "看书", "alt": []}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["电脑", "diànnǎo", "computadora"], ["______"], ["三本", "sān běn", "tres (libros)"], ["书", "shū", "libro"], ["。"]], "a": "和", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["：“"], ["请", "qǐng", "por favor"], ["______。”"]], "a": "坐", "alt": []}], "n": [5, 10, 15]}}, "12": {"qd": [[{"hz": "明天天气怎么样？", "ok": "¿Cómo estará el clima mañana?", "bad": ["¿Cómo estuvo el clima ayer?", "¿Cómo está el clima hoy?"]}, {"hz": "今天太热了。", "ok": "Hoy hace demasiado calor.", "bad": ["Hoy hace demasiado frío.", "Mañana hará demasiado calor."]}, {"hz": "明天会下雨。", "ok": "Mañana va a llover.", "bad": ["Hoy está lloviendo.", "Ayer llovió."]}], [{"hz": "今天天气很冷。", "ok": "Hoy hace mucho frío.", "bad": ["Hoy hace mucho calor.", "Ayer hizo mucho frío."]}, {"hz": "你明天能来吗？", "ok": "¿Puedes venir mañana?", "bad": ["¿Puedes ir mañana?", "¿Puedes venir hoy?"]}, {"hz": "我想买些水果。", "ok": "Quiero comprar algo de fruta.", "bad": ["Quiero comer algo de fruta.", "Quiero comprar algo de agua."]}, {"hz": "我妈妈身体很好。", "ok": "Mi mamá está muy bien de salud.", "bad": ["Mi papá está muy bien de salud.", "Mi mamá está muy contenta."]}, {"hz": "我爱喝水。", "ok": "Me encanta tomar agua.", "bad": ["Me encanta tomar té.", "Me encanta comer fruta."]}], [{"hz": "昨天下雨了，今天太冷了。", "ok": "Ayer llovió, hoy hace demasiado frío.", "bad": ["Ayer llovió, hoy hace demasiado calor.", "Mañana lloverá, hoy hace demasiado frío."]}, {"hz": "天气太热了，我想喝水。", "ok": "Hace demasiado calor, quiero tomar agua.", "bad": ["Hace demasiado frío, quiero tomar agua.", "Hace demasiado calor, quiero tomar té."]}, {"hz": "明天天气怎么样？会下雨吗？", "ok": "¿Cómo estará mañana? ¿Va a llover?", "bad": ["¿Cómo está hoy? ¿Está lloviendo?", "¿Cómo estuvo ayer? ¿Llovió?"]}, {"hz": "王小姐，你明天能来学校吗？", "ok": "Señorita Wang, ¿puede venir mañana a la escuela?", "bad": ["Señor Wang, ¿puede venir mañana a la escuela?", "Señorita Wang, ¿puede venir hoy a la escuela?"]}, {"hz": "我想去商店买些水果和水。", "ok": "Quiero ir a la tienda a comprar fruta y agua.", "bad": ["Quiero ir a la tienda a comprar fruta y té.", "Quiero ir a la escuela a comprar fruta y agua."]}, {"hz": "你身体怎么样？", "ok": "¿Cómo estás de salud?", "bad": ["¿Cómo está tu mamá?", "¿Cómo está el clima?"]}, {"hz": "我爱吃水果。", "ok": "Me encanta comer fruta.", "bad": ["Me encanta comprar fruta.", "Me encanta beber agua."]}]], "mc": {"t": [["明天", "míngtiān", "mañana"], ["天气", "tiānqì", "clima"], ["怎么样", "zěnmeyàng", "¿qué tal?"]], "lines": [[["今天", "jīntiān", "hoy"], ["天气", "tiānqì", "clima"], ["太", "tài", "demasiado"], ["冷", "lěng", "frío"], ["了", "le", "ya (cambio)"], ["，"], ["明天", "míngtiān", "mañana"], ["会", "huì", "ir a, poder"], ["下", "xià", "caer"], ["雨", "yǔ", "lluvia"], ["。"]], [["王", "Wáng", "Wang (apellido)"], ["小姐", "xiǎojiě", "señorita"], ["说", "shuō", "decir"], ["：“"], ["你", "nǐ", "tú"], ["身体", "shēntǐ", "salud, cuerpo"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？”"]], [["我", "wǒ", "yo"], ["说", "shuō", "decir"], ["：“"], ["我", "wǒ", "yo"], ["身体", "shēntǐ", "salud, cuerpo"], ["很", "hěn", "muy"], ["好", "hǎo", "bien"], ["，"], ["谢谢", "xièxie", "gracias"], ["！”"]], [["下午", "xiàwǔ", "tarde"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["妈妈", "māma", "mamá"], ["去", "qù", "ir"], ["商店", "shāngdiàn", "tienda"], ["买", "mǎi", "comprar"], ["些", "xiē", "algunos"], ["水果", "shuǐguǒ", "fruta"], ["和", "hé", "y"], ["水", "shuǐ", "agua"], ["。"]], [["我", "wǒ", "yo"], ["爱", "ài", "amar, encantar"], ["吃", "chī", "comer"], ["水果", "shuǐguǒ", "fruta"], ["，"], ["也", "yě", "también"], ["爱", "ài", "amar, encantar"], ["喝", "hē", "beber"], ["水", "shuǐ", "agua"], ["。"]]], "q": [{"tk": [["今天", "jīntiān", "hoy"], ["天气", "tiānqì", "clima"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "太冷了", "alt": ["冷", "很冷"]}, {"tk": [["明天", "míngtiān", "mañana"], ["会", "huì", "ir a"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "下雨", "alt": ["会下雨"]}, {"tk": [["王", "Wáng", "Wang"], ["小姐", "xiǎojiě", "señorita"], ["问", "wèn", "preguntar"], ["我", "wǒ", "yo"], ["什么", "shénme", "qué"], ["？"]], "a": "身体怎么样", "alt": ["你身体怎么样"]}, {"tk": [["我", "wǒ", "yo"], ["身体", "shēntǐ", "salud"], ["好", "hǎo", "bien"], ["吗", "ma", "¿…?"], ["？"]], "a": "很好", "alt": ["好"]}, {"tk": [["下午", "xiàwǔ", "tarde"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["谁", "shéi", "quién"], ["去", "qù", "ir"], ["商店", "shāngdiàn", "tienda"], ["？"]], "a": "妈妈", "alt": ["和妈妈"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["买", "mǎi", "comprar"], ["水果", "shuǐguǒ", "fruta"], ["？"]], "a": "商店", "alt": ["去商店"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["买", "mǎi", "comprar"], ["些", "xiē", "algunos"], ["什么", "shénme", "qué"], ["？"]], "a": "水果和水", "alt": ["水和水果"]}, {"tk": [["我", "wǒ", "yo"], ["爱", "ài", "encantar"], ["吃", "chī", "comer"], ["什么", "shénme", "qué"], ["？"]], "a": "水果", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["爱", "ài", "encantar"], ["喝", "hē", "beber"], ["什么", "shénme", "qué"], ["？"]], "a": "水", "alt": []}, {"tk": [["今天", "jīntiān", "hoy"], ["天气", "tiānqì", "clima"], ["太", "tài", "demasiado"], ["______"], ["了", "le", "ya"], ["。"]], "a": "冷", "alt": []}, {"tk": [["明天", "míngtiān", "mañana"], ["会", "huì", "ir a"], ["下", "xià", "caer"], ["______。"]], "a": "雨", "alt": []}, {"tk": [["王", "Wáng", "Wang"], ["______"], ["问", "wèn", "preguntar"], ["我", "wǒ", "yo"], ["身体", "shēntǐ", "salud"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["。"]], "a": "小姐", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["______"], ["吃", "chī", "comer"], ["水果", "shuǐguǒ", "fruta"], ["。"]], "a": "爱", "alt": []}, {"tk": [["下午", "xiàwǔ", "tarde"], ["我", "wǒ", "yo"], ["去", "qù", "ir"], ["商店", "shāngdiàn", "tienda"], ["买", "mǎi", "comprar"], ["______"], ["水果", "shuǐguǒ", "fruta"], ["。"]], "a": "些", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["身体", "shēntǐ", "salud"], ["很", "hěn", "muy"], ["______。"]], "a": "好", "alt": []}], "n": [5, 10, 15]}}, "13": {"qd": [[{"hz": "喂，你好！", "ok": "¿Bueno? ¡Hola!", "bad": ["Por favor, ¡hola!", "Adiós, ¡hola!"]}, {"hz": "我在睡觉。", "ok": "Estoy durmiendo.", "bad": ["Estoy comiendo.", "Estoy estudiando."]}, {"hz": "我们去吃饭吧。", "ok": "Vamos a comer.", "bad": ["Vamos a dormir.", "¿Vamos a comer?"]}], [{"hz": "他在学做中国菜呢。", "ok": "Él está aprendiendo a cocinar comida china.", "bad": ["Ella está aprendiendo a cocinar comida china.", "Él está comiendo comida china."]}, {"hz": "你在做什么呢？", "ok": "¿Qué estás haciendo?", "bad": ["¿Qué quieres hacer?", "¿Dónde estás?"]}, {"hz": "我给你打电话。", "ok": "Yo te llamo por teléfono.", "bad": ["Tú me llamas por teléfono.", "Yo le llamo a él."]}, {"hz": "上午我在学校学习。", "ok": "En la mañana estudio en la escuela.", "bad": ["En la tarde estudio en la escuela.", "En la mañana trabajo en la escuela."]}, {"hz": "我也喜欢看电影。", "ok": "A mí también me gusta ver películas.", "bad": ["A mí tampoco me gusta ver películas.", "A mí también me gusta ver la tele."]}], [{"hz": "喂，你在做什么呢？我在看电视呢。", "ok": "¿Bueno? ¿Qué haces? Estoy viendo la tele.", "bad": ["¿Bueno? ¿Qué haces? Estoy viendo una película.", "¿Bueno? ¿Dónde estás? Estoy viendo la tele."]}, {"hz": "明天上午我给你打电话吧。", "ok": "Mañana en la mañana te llamo.", "bad": ["Mañana en la tarde te llamo.", "Hoy en la mañana te llamo."]}, {"hz": "我女儿在睡觉呢，你下午来吧。", "ok": "Mi hija está durmiendo, ven en la tarde.", "bad": ["Mi hijo está durmiendo, ven en la tarde.", "Mi hija está estudiando, ven en la tarde."]}, {"hz": "你喜欢学习汉语吗？", "ok": "¿Te gusta estudiar chino?", "bad": ["¿Sabes hablar chino?", "¿Te gusta escribir caracteres chinos?"]}, {"hz": "我喜欢喝茶，我妈妈也喜欢喝茶。", "ok": "Me gusta tomar té, a mi mamá también.", "bad": ["Me gusta tomar agua, a mi mamá también.", "Me gusta tomar té, a mi papá también."]}, {"hz": "我也喜欢看电视。", "ok": "A mí también me gusta ver la tele.", "bad": ["A mí me gusta ver películas.", "No me gusta ver la tele."]}, {"hz": "我是学生，他也是学生。", "ok": "Yo soy estudiante, él también es estudiante.", "bad": ["Yo soy maestro, él también es maestro.", "Yo soy estudiante, ella también es estudiante."]}]], "mc": {"t": [["打电话", "dǎ diànhuà", "llamar por teléfono"]], "lines": [[["喂", "wèi", "¿bueno?"], ["，"], ["你", "nǐ", "tú"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"], ["？"]], [["我", "wǒ", "yo"], ["在", "zài", "estar"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["呢", "ne", "(en progreso)"], ["。"], ["我", "wǒ", "yo"], ["爸爸", "bàba", "papá"], ["在", "zài", "estar"], ["学", "xué", "aprender"], ["做", "zuò", "hacer"], ["中国", "Zhōngguó", "China"], ["菜", "cài", "comida"], ["呢", "ne", "(en progreso)"], ["。"]], [["你", "nǐ", "tú"], ["女儿", "nǚ’ér", "hija"], ["在", "zài", "estar"], ["家", "jiā", "casa"], ["吗", "ma", "¿…?"], ["？"], ["她", "tā", "ella"], ["上午", "shàngwǔ", "mañana"], ["学习", "xuéxí", "estudiar"], ["，"], ["现在", "xiànzài", "ahora"], ["在", "zài", "estar"], ["睡觉", "shuìjiào", "dormir"], ["呢", "ne", "(en progreso)"], ["。"]], [["我", "wǒ", "yo"], ["喜欢", "xǐhuan", "gustar"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["，"], ["我", "wǒ", "yo"], ["弟弟", "dìdi", "hermano menor"], ["也", "yě", "también"], ["喜欢", "xǐhuan", "gustar"], ["。"]], [["明天", "míngtiān", "mañana"], ["上午", "shàngwǔ", "mañana (antes de mediodía)"], ["我", "wǒ", "yo"], ["给", "gěi", "a, para"], ["你", "nǐ", "tú"], ["打电话", "dǎ diànhuà", "llamar por teléfono"], ["吧", "ba", "(sugerencia)"], ["。"]]], "q": [{"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"], ["？"]], "a": "看电视", "alt": ["在看电视"]}, {"tk": [["爸爸", "bàba", "papá"], ["在", "zài", "estar"], ["学", "xué", "aprender"], ["什么", "shénme", "qué"], ["？"]], "a": "做中国菜", "alt": ["中国菜"]}, {"tk": [["女儿", "nǚ’ér", "hija"], ["上午", "shàngwǔ", "mañana"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["？"]], "a": "学习", "alt": []}, {"tk": [["女儿", "nǚ’ér", "hija"], ["现在", "xiànzài", "ahora"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["？"]], "a": "睡觉", "alt": ["在睡觉"]}, {"tk": [["谁", "shéi", "quién"], ["也", "yě", "también"], ["喜欢", "xǐhuan", "gustar"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["？"]], "a": "弟弟", "alt": ["我弟弟"]}, {"tk": [["我", "wǒ", "yo"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento"], ["给", "gěi", "a"], ["你", "nǐ", "tú"], ["打电话", "dǎ diànhuà", "llamar por teléfono"], ["？"]], "a": "明天上午", "alt": ["上午"]}, {"tk": [["______"], ["，"], ["你", "nǐ", "tú"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"], ["？"]], "a": "喂", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar"], ["看", "kàn", "ver"], ["______"], ["呢", "ne", "(en progreso)"], ["。"]], "a": "电视", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["弟弟", "dìdi", "hermano menor"], ["______"], ["喜欢", "xǐhuan", "gustar"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["。"]], "a": "也", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["______"], ["你", "nǐ", "tú"], ["打电话", "dǎ diànhuà", "llamar por teléfono"], ["。"]], "a": "给", "alt": []}, {"tk": [["明天", "míngtiān", "mañana"], ["上午", "shàngwǔ", "mañana"], ["我", "wǒ", "yo"], ["给", "gěi", "a"], ["你", "nǐ", "tú"], ["______"], ["吧", "ba", "(sugerencia)"], ["。"]], "a": "打电话", "alt": []}, {"tk": [["他", "tā", "él"], ["在", "zài", "estar"], ["学", "xué", "aprender"], ["做", "zuò", "hacer"], ["中国", "Zhōngguó", "China"], ["菜", "cài", "comida"], ["______。"]], "a": "呢", "alt": []}, {"tk": [["她", "tā", "ella"], ["上午", "shàngwǔ", "mañana"], ["在", "zài", "estar"], ["家", "jiā", "casa"], ["______。"]], "a": "学习", "alt": []}, {"tk": [["她", "tā", "ella"], ["现在", "xiànzài", "ahora"], ["在", "zài", "estar"], ["______"], ["呢", "ne", "(en progreso)"], ["。"]], "a": "睡觉", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["______"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["。"]], "a": "喜欢", "alt": []}], "n": [5, 10, 15]}}};
+  var NEW={"11": {"qd": [[{"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué día es hoy?", "¿A qué hora comemos?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco de la mañana.", "A las cuatro de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Me quedo cuatro días.", "Me quedo tres semanas."]}], [{"hz": "现在十点十分。", "ok": "Son las diez y diez.", "bad": ["Son las diez en punto.", "Son las doce y diez."]}, {"hz": "十二点吃饭。", "ok": "Comemos a las doce.", "bad": ["Comemos a las dos.", "Regresamos a las doce."]}, {"hz": "爸爸什么时候回家？", "ok": "¿Cuándo regresa papá a casa?", "bad": ["¿Cuándo regresa mamá a casa?", "¿Cuándo sale papá de casa?"]}, {"hz": "六点三十分。", "ok": "A las seis y media.", "bad": ["A las siete y media.", "A las seis y cuarto."]}, {"hz": "我星期一去北京。", "ok": "El lunes voy a Pekín.", "bad": ["El martes voy a Pekín.", "El lunes regreso de Pekín."]}], [{"hz": "中午几点吃饭？", "ok": "¿A qué hora comemos al mediodía?", "bad": ["¿A qué hora cenamos en la noche?", "¿A qué hora regresamos al mediodía?"]}, {"hz": "我们什么时候去看电影？", "ok": "¿Cuándo vamos a ver la película?", "bad": ["¿Cuándo vamos a comer?", "¿Dónde vamos a ver la película?"]}, {"hz": "你想在北京住几天？", "ok": "¿Cuántos días quieres quedarte en Pekín?", "bad": ["¿Cuántos días quieres quedarte en Shanghái?", "¿Cuántos años quieres vivir en Pekín?"]}, {"hz": "星期五前能回家吗？", "ok": "¿Puedes regresar a casa antes del viernes?", "bad": ["¿Puedes regresar a casa después del viernes?", "¿Puedes regresar a casa antes del jueves?"]}, {"hz": "现在几点？", "ok": "¿Qué hora es?", "bad": ["¿Qué hora era?", "¿Cuántos días son?"]}, {"hz": "下午五点。", "ok": "A las cinco de la tarde.", "bad": ["A las cinco y cinco.", "A las dos de la tarde."]}, {"hz": "住三天。", "ok": "Me quedo tres días.", "bad": ["Vivo aquí desde hace tres días.", "Me quedo trece días."]}]], "mc": {"t": [["我家", "wǒ jiā", "mi casa"], ["的", "de", "(partícula)"], ["星期一", "xīngqīyī", "lunes"]], "lines": [[["今天", "jīntiān", "hoy"], ["是", "shì", "ser"], ["星期一", "xīngqīyī", "lunes"], ["。"], ["现在", "xiànzài", "ahora"], ["九点", "jiǔ diǎn", "las nueve"], ["十分", "shí fēn", "diez minutos"], ["。"]], [["中午", "zhōngwǔ", "mediodía"], ["十", "shí", "diez"], ["二", "èr", "dos"], ["点", "diǎn", "(hora) en punto"], ["，"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["妈妈", "māma", "mamá"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["。"]], [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["：“"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["五", "wǔ", "cinco"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。”"]], [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["。"]], [["爸爸", "bàba", "papá"], ["星期四", "xīngqīsì", "jueves"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["。"], ["他", "tā", "él"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["三", "sān", "tres"], ["天", "tiān", "día"], ["。"]], [["星期天", "xīngqītiān", "domingo"], ["前", "qián", "antes de"], ["，"], ["爸爸", "bàba", "papá"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]]], "q": [{"tk": [["今天", "jīntiān", "hoy"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["？"]], "a": "星期一", "alt": []}, {"tk": [["现在", "xiànzài", "ahora"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["？"]], "a": "九点十分", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "十二点", "alt": ["十二点吃饭"]}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我", "wǒ", "yo"], ["和", "hé", "y"], ["谁", "shéi", "quién"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "妈妈", "alt": ["和妈妈"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "下午五点", "alt": ["五点"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "(hora) en punto"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["电影", "diànyǐng", "película"], ["？"]], "a": "六点三十分", "alt": ["六点三十"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["去", "qù", "ir"], ["看", "kàn", "ver, leer"], ["什么", "shénme", "qué"], ["？"]], "a": "电影", "alt": ["看电影"]}, {"tk": [["爸爸", "bàba", "papá"], ["星期", "xīngqī", "semana"], ["几", "jǐ", "cuántos"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["？"]], "a": "星期四", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["想", "xiǎng", "querer"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["几", "jǐ", "cuántos"], ["天", "tiān", "día"], ["？"]], "a": "三天", "alt": []}, {"tk": [["爸爸", "bàba", "papá"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "北京", "alt": ["去北京"]}, {"tk": [["爸爸", "bàba", "papá"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["能", "néng", "poder"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["？"]], "a": "星期天前", "alt": ["星期天"]}, {"tk": [["妈妈", "māma", "mamá"], ["说", "shuō", "hablar, decir"], ["爸爸", "bàba", "papá"], ["下午", "xiàwǔ", "tarde"], ["______"], ["点", "diǎn", "(hora) en punto"], ["回", "huí", "regresar"], ["家", "jiā", "casa, familia"], ["。"]], "a": "五", "alt": []}, {"tk": [["中午", "zhōngwǔ", "mediodía"], ["我们", "wǒmen", "nosotros"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "家", "alt": ["在家"]}, {"tk": [["爸爸", "bàba", "papá"], ["在", "zài", "estar en"], ["北京", "Běijīng", "Pekín"], ["住", "zhù", "vivir (en un lugar)"], ["______"], ["天", "tiān", "día"], ["。"]], "a": "三", "alt": []}, {"tk": [["我们", "wǒmen", "nosotros"], ["六", "liù", "seis"], ["点", "diǎn", "(hora) en punto"], ["三", "sān", "tres"], ["十分", "shí fēn", "diez minutos"], ["去", "qù", "ir"], ["______"], ["电影", "diànyǐng", "película"], ["。"]], "a": "看", "alt": []}], "n": [5, 10, 15]}}, "9": {"mc": {"t": [["我的家", "wǒ de jiā", "mi casa"]], "lines": [[["我", "wǒ", "yo"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro"], ["，"], ["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["是", "shì", "ser"], ["医生", "yīshēng", "doctor"], ["，"], ["他", "tā", "él"], ["在", "zài", "estar en"], ["医院", "yīyuàn", "hospital"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["学生", "xuéshēng", "estudiante"], ["。"], ["她", "tā", "ella"], ["今天", "jīntiān", "hoy"], ["不", "bù", "no"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["，"], ["她", "tā", "ella"], ["在", "zài", "estar en"], ["家", "jiā", "casa, familia"], ["。"]], [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["。"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["椅子", "yǐzi", "silla"], ["下面", "xiàmiàn", "abajo"], ["。"]], [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["，"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["在", "zài", "estar en"], ["那儿", "nàr", "allá"], ["。"]]], "q": [{"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["工作", "gōngzuò", "trabajo, trabajar"], ["？"]], "a": "学校", "alt": ["在学校"]}, {"tk": [["我", "wǒ", "yo"], ["是", "shì", "ser"], ["______。"]], "a": "老师", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["是", "shì", "ser"], ["______。"]], "a": "医生", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["工作", "gōngzuò", "trabajo, trabajar"], ["？"]], "a": "医院", "alt": ["在医院"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["老师", "lǎoshī", "maestro"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不是", "alt": ["不", "她是学生", "学生"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "家", "alt": ["在家"]}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不在", "alt": ["不"]}, {"tk": [["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "椅子下面", "alt": ["在椅子下面"]}, {"tk": [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["个", "gè", "(medida general)"], ["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["？"]], "a": "一个", "alt": ["一"]}, {"tk": [["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "那儿", "alt": ["在那儿"]}, {"tk": [["我", "wǒ", "yo"], ["家", "jiā", "casa, familia"], ["有", "yǒu", "tener, hay"], ["小", "xiǎo", "pequeño"], ["狗", "gǒu", "perro"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "有", "alt": ["有一个"]}, {"tk": [["我", "wǒ", "yo"], ["儿子", "érzi", "hijo"], ["在", "zài", "estar en"], ["______"], ["工作", "gōngzuò", "trabajo, trabajar"], ["。"]], "a": "医院", "alt": []}, {"tk": [["小", "xiǎo", "pequeño"], ["猫", "māo", "gato"], ["在", "zài", "estar en"], ["椅子", "yǐzi", "silla"], ["______。"]], "a": "下面", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["女儿", "nǚ’ér", "hija"], ["是", "shì", "ser"], ["______。"]], "a": "学生", "alt": []}, {"tk": [["我", "wǒ", "yo"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["______。"]], "a": "工作", "alt": []}], "n": [5, 10, 15]}}, "10": {"mc": {"t": [["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"]], "lines": [[["今天", "jīntiān", "hoy"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["看", "kàn", "ver, leer"], ["书", "shū", "libro"], ["。"]], [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["电脑", "diànnǎo", "computadora"], ["和", "hé", "y"], ["三本", "sān běn", "tres (libros)"], ["书", "shū", "libro"], ["。"]], [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["桌子", "zhuōzi", "mesa"], ["里", "lǐ", "dentro"], ["。"]], [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["前面", "qiánmiàn", "adelante"], ["有", "yǒu", "tener, hay"], ["一个", "yí ge", "un, una"], ["人", "rén", "persona"], ["，"], ["他", "tā", "él"], ["叫", "jiào", "llamarse"], ["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["，"], ["是", "shì", "ser"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["同学", "tóngxué", "compañero de clase"], ["。"], ["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["后面", "hòumiàn", "atrás"], ["没有", "méiyǒu", "no hay, no tener"], ["人", "rén", "persona"], ["。"]], [["一个", "yí ge", "un, una"], ["学生", "xuéshēng", "estudiante"], ["问", "wèn", "preguntar"], ["：“"], ["我", "wǒ", "yo"], ["能", "néng", "poder"], ["坐", "zuò", "sentarse"], ["这儿", "zhèr", "aquí"], ["吗", "ma", "¿…? (pregunta)"], ["？”"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["：“"], ["请", "qǐng", "por favor"], ["坐", "zuò", "sentarse"], ["。”"]]], "q": [{"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["看", "kàn", "ver, leer"], ["书", "shū", "libro"], ["？"]], "a": "学校", "alt": ["在学校"]}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["什么", "shénme", "qué"], ["？"]], "a": "一个电脑和三本书", "alt": ["电脑和书", "电脑和三本书"]}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["本", "běn", "(para libros)"], ["书", "shū", "libro"], ["？"]], "a": "三本", "alt": ["三"]}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "桌子里", "alt": ["在桌子里"]}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["前面", "qiánmiàn", "adelante"], ["的", "de", "de (de quién es)"], ["人", "rén", "persona"], ["叫", "jiào", "llamarse"], ["什么", "shénme", "qué"], ["名字", "míngzi", "nombre"], ["？"]], "a": "谢朋", "alt": ["他叫谢朋"]}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["是", "shì", "ser"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["的", "de", "de (de quién es)"], ["什么", "shénme", "qué"], ["人", "rén", "persona"], ["？"]], "a": "同学", "alt": ["王方的同学"]}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["后面", "hòumiàn", "atrás"], ["有", "yǒu", "tener, hay"], ["人", "rén", "persona"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "没有", "alt": ["没有人"]}, {"tk": [["一个", "yí ge", "un, una"], ["学生", "xuéshēng", "estudiante"], ["问", "wèn", "preguntar"], ["：“"], ["我", "wǒ", "yo"], ["能", "néng", "poder"], ["______"], ["这儿", "zhèr", "aquí"], ["吗", "ma", "¿…? (pregunta)"], ["？”"]], "a": "坐", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["什么", "shénme", "qué"], ["？"]], "a": "请坐", "alt": []}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["几", "jǐ", "cuántos"], ["个", "gè", "(medida general)"], ["电脑", "diànnǎo", "computadora"], ["？"]], "a": "一个", "alt": ["一"]}, {"tk": [["杯子", "bēizi", "vaso"], ["在", "zài", "estar en"], ["桌子", "zhuōzi", "mesa"], ["______。"]], "a": "里", "alt": []}, {"tk": [["谢朋", "Xiè Péng", "Xie Peng (nombre)"], ["在", "zài", "estar en"], ["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["______。"]], "a": "前面", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["今天", "jīntiān", "hoy"], ["在", "zài", "estar en"], ["学校", "xuéxiào", "escuela"], ["做", "zuò", "hacer, cocinar"], ["什么", "shénme", "qué"], ["？"]], "a": "看书", "alt": []}, {"tk": [["桌子", "zhuōzi", "mesa"], ["上", "shàng", "arriba, sobre"], ["有", "yǒu", "tener, hay"], ["电脑", "diànnǎo", "computadora"], ["______"], ["三本", "sān běn", "tres (libros)"], ["书", "shū", "libro"], ["。"]], "a": "和", "alt": []}, {"tk": [["王方", "Wáng Fāng", "Wang Fang (nombre)"], ["说", "shuō", "hablar, decir"], ["：“"], ["请", "qǐng", "por favor"], ["______。”"]], "a": "坐", "alt": []}], "n": [5, 10, 15]}}, "12": {"qd": [[{"hz": "明天天气怎么样？", "ok": "¿Cómo estará el clima mañana?", "bad": ["¿Cómo estuvo el clima ayer?", "¿Cómo está el clima hoy?"]}, {"hz": "今天太热了。", "ok": "Hoy hace demasiado calor.", "bad": ["Hoy hace demasiado frío.", "Mañana hará demasiado calor."]}, {"hz": "我爱喝水。", "ok": "Me encanta tomar agua.", "bad": ["Me encanta tomar té.", "Me encanta comer fruta."]}], [{"hz": "今天天气很冷。", "ok": "Hoy hace mucho frío.", "bad": ["Hoy hace mucho calor.", "Ayer hizo mucho frío."]}, {"hz": "你明天能来吗？", "ok": "¿Puedes venir mañana?", "bad": ["¿Puedes venir hoy?", "¿Puedes ir mañana?"]}, {"hz": "我想买些水果。", "ok": "Quiero comprar algo de fruta.", "bad": ["Quiero comprar algo de agua.", "Quiero comer algo de fruta."]}, {"hz": "我妈妈身体很好。", "ok": "Mi mamá está muy bien de salud.", "bad": ["Mi papá está muy bien de salud.", "Mi mamá está un poco mal de salud."]}, {"hz": "明天会下雨。", "ok": "Mañana va a llover.", "bad": ["Hoy va a llover.", "Ayer llovió."]}], [{"hz": "昨天下雨了，今天太冷了。", "ok": "Ayer llovió, hoy hace demasiado frío.", "bad": ["Ayer llovió, hoy hace demasiado calor.", "Hoy llovió, mañana hará demasiado frío."]}, {"hz": "天气太热了，我想喝水。", "ok": "Hace mucho calor, quiero tomar agua.", "bad": ["Hace mucho frío, quiero tomar agua.", "Hace mucho calor, quiero comer fruta."]}, {"hz": "明天天气怎么样？会下雨吗？", "ok": "¿Cómo estará mañana? ¿Va a llover?", "bad": ["¿Cómo estuvo ayer? ¿Llovió?", "¿Cómo está hoy? ¿Está lloviendo?"]}, {"hz": "王小姐，你明天能来学校吗？", "ok": "Señorita Wang, ¿puede venir mañana a la escuela?", "bad": ["Señor Wang, ¿puede venir mañana a la escuela?", "Señorita Wang, ¿puede ir mañana al hospital?"]}, {"hz": "我想去商店买些水果和水。", "ok": "Quiero ir a la tienda a comprar fruta y agua.", "bad": ["Quiero ir a la tienda a comprar té y agua.", "Quiero ir al restaurante a comprar fruta y agua."]}, {"hz": "你身体怎么样？", "ok": "¿Cómo estás de salud?", "bad": ["¿Cómo está tu mamá?", "¿Cómo está el clima?"]}, {"hz": "我爱吃水果。", "ok": "Me encanta comer fruta.", "bad": ["Me encanta comprar fruta.", "Me encanta tomar agua."]}]], "mc": {"t": [["明天", "míngtiān", "mañana"], ["天气", "tiānqì", "clima"], ["怎么样", "zěnmeyàng", "¿qué tal?"]], "lines": [[["今天", "jīntiān", "hoy"], ["天气", "tiānqì", "clima"], ["太", "tài", "demasiado"], ["热", "rè", "caluroso"], ["了", "le", "(cambio)"], ["。"], ["我", "wǒ", "yo"], ["爱", "ài", "amar, encantar"], ["喝", "hē", "beber"], ["水", "shuǐ", "agua"], ["。"]], [["王", "Wáng", "Wang"], ["小姐", "xiǎojiě", "señorita"], ["说", "shuō", "decir"], ["：“"], ["明天", "míngtiān", "mañana"], ["会", "huì", "va a"], ["下雨", "xià yǔ", "llover"], ["，"], ["也", "yě", "también"], ["会", "huì", "va a"], ["很", "hěn", "muy"], ["冷", "lěng", "frío"], ["。”"]], [["我", "wǒ", "yo"], ["想", "xiǎng", "querer"], ["去", "qù", "ir"], ["商店", "shāngdiàn", "tienda"], ["买", "mǎi", "comprar"], ["些", "xiē", "algunos"], ["水果", "shuǐguǒ", "fruta"], ["。"]]], "q": [{"tk": [["今天", "jīntiān", "hoy"], ["天气", "tiānqì", "clima"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "太热了", "alt": ["很热", "热"]}, {"tk": [["明天", "míngtiān", "mañana"], ["会", "huì", "va a"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "下雨", "alt": ["会下雨"]}, {"tk": [["我", "wǒ", "yo"], ["爱", "ài", "encantar"], ["喝", "hē", "beber"], ["什么", "shénme", "qué"], ["？"]], "a": "水", "alt": ["喝水"]}, {"tk": [["我", "wǒ", "yo"], ["想", "xiǎng", "querer"], ["买", "mǎi", "comprar"], ["些", "xiē", "algunos"], ["什么", "shénme", "qué"], ["？"]], "a": "水果", "alt": ["些水果"]}, {"tk": [["明天", "míngtiān", "mañana"], ["冷", "lěng", "frío"], ["吗", "ma", "¿…?"], ["？"]], "a": "很冷", "alt": ["冷", "会很冷"]}], "n": [3, 4, 5]}}, "13": {"qd": [[{"hz": "喂，你好！", "ok": "¿Bueno? ¡Hola!", "bad": ["Por favor, ¡hola!", "Adiós, ¡bueno!"]}, {"hz": "我在睡觉。", "ok": "Estoy durmiendo.", "bad": ["Estoy estudiando.", "Estoy viendo la tele."]}, {"hz": "我们去吃饭吧。", "ok": "Vamos a comer.", "bad": ["¿Vamos a comer?", "Fuimos a comer."]}], [{"hz": "他在学做中国菜呢。", "ok": "Él está aprendiendo a cocinar comida china.", "bad": ["Él está comiendo comida china.", "Ella está aprendiendo a hablar chino."]}, {"hz": "你在做什么呢？", "ok": "¿Qué estás haciendo?", "bad": ["¿Qué hiciste?", "¿Qué quieres hacer?"]}, {"hz": "我给你打电话。", "ok": "Yo te llamo.", "bad": ["Tú me llamas.", "Yo le llamo a mamá."]}, {"hz": "上午我在学校学习。", "ok": "En la mañana estudio en la escuela.", "bad": ["En la tarde estudio en la escuela.", "En la mañana trabajo en la escuela."]}, {"hz": "我也喜欢看电影。", "ok": "A mí también me gusta ver películas.", "bad": ["A mí tampoco me gusta ver películas.", "A mí también me gusta ver la tele."]}], [{"hz": "喂，你在做什么呢？我在看电视呢。", "ok": "¿Bueno? ¿Qué haces? Estoy viendo la tele.", "bad": ["¿Bueno? ¿Qué haces? Estoy viendo una película.", "¿Bueno? ¿Dónde estás? Estoy viendo la tele."]}, {"hz": "明天上午我给你打电话吧。", "ok": "Mañana en la mañana te llamo.", "bad": ["Mañana en la tarde te llamo.", "Hoy en la mañana te llamo."]}, {"hz": "我女儿在睡觉呢，你下午来吧。", "ok": "Mi hija está durmiendo, ven en la tarde.", "bad": ["Mi hijo está durmiendo, ven en la tarde.", "Mi hija está estudiando, ven en la tarde."]}, {"hz": "你喜欢学习汉语吗？", "ok": "¿Te gusta estudiar chino?", "bad": ["¿Sabes hablar chino?", "¿Te gusta cocinar comida china?"]}, {"hz": "我喜欢喝茶，我妈妈也喜欢喝茶。", "ok": "Me gusta tomar té, a mi mamá también.", "bad": ["Me gusta tomar agua, a mi mamá también.", "Me gusta tomar té, a mi papá también."]}, {"hz": "我也是学生。", "ok": "Yo también soy estudiante.", "bad": ["Yo no soy estudiante.", "Él también es estudiante."]}, {"hz": "我喜欢看电视。", "ok": "Me gusta ver la tele.", "bad": ["Me gusta ver películas.", "Estoy viendo la tele."]}]], "mc": {"t": [["他", "tā", "él"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"]], "lines": [[["上午", "shàngwǔ", "mañana"], ["，"], ["我", "wǒ", "yo"], ["在", "zài", "estar"], ["学校", "xuéxiào", "escuela"], ["学习", "xuéxí", "estudiar"], ["汉语", "Hànyǔ", "chino"], ["。"]], [["下午", "xiàwǔ", "tarde"], ["，"], ["我", "wǒ", "yo"], ["给", "gěi", "a"], ["妈妈", "māma", "mamá"], ["打电话", "dǎ diànhuà", "llamar por teléfono"], ["。"]], [["妈妈", "māma", "mamá"], ["说", "shuō", "decir"], ["：“"], ["我", "wǒ", "yo"], ["在", "zài", "estar"], ["看", "kàn", "ver"], ["电视", "diànshì", "televisión"], ["呢", "ne", "(en progreso)"], ["，"], ["你", "nǐ", "tú"], ["爸爸", "bàba", "papá"], ["在", "zài", "estar"], ["睡觉", "shuìjiào", "dormir"], ["呢", "ne", "(en progreso)"], ["。”"]]], "q": [{"tk": [["上午", "shàngwǔ", "mañana"], ["我", "wǒ", "yo"], ["在", "zài", "estar"], ["哪儿", "nǎr", "dónde"], ["学习", "xuéxí", "estudiar"], ["？"]], "a": "学校", "alt": ["在学校"]}, {"tk": [["我", "wǒ", "yo"], ["给", "gěi", "a"], ["谁", "shéi", "quién"], ["打电话", "dǎ diànhuà", "llamar"], ["？"]], "a": "妈妈", "alt": ["给妈妈"]}, {"tk": [["妈妈", "māma", "mamá"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"], ["？"]], "a": "看电视", "alt": ["看电视呢"]}, {"tk": [["爸爸", "bàba", "papá"], ["在", "zài", "estar"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["呢", "ne", "(en progreso)"], ["？"]], "a": "睡觉", "alt": ["睡觉呢"]}, {"tk": [["我", "wǒ", "yo"], ["学习", "xuéxí", "estudiar"], ["什么", "shénme", "qué"], ["？"]], "a": "汉语", "alt": ["学习汉语"]}], "n": [3, 4, 5]}}};
   var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
   var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
   var has=function(k){var n=cur&&NEW[cur.id];return !!n&&(k!=='w'||!!n.qd)};
@@ -1317,6 +1317,434 @@ renderAll();start('t');
   }
 })();
 
+</script>
+
+<style id="extra-4-games-css">
+/* ===== Estilos modernos 2D para las 4 actividades nuevas ===== */
+.game[data-g="w"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.x-bubble{
+  width:100%;max-width:660px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid var(--line);border-radius:24px;padding:16px 20px;
+  box-shadow:0 6px 0 var(--line);text-align:left;
+}
+.x-bubble .zh{font-family:var(--f-zh);font-size:clamp(26px,4.5vw,36px);font-weight:700;line-height:1.3}
+.x-bubble .py{color:var(--sky);font-weight:800;font-size:15px}
+.x-bubble .es{color:var(--muted);font-weight:700;font-size:14px}
+
+.x-opts{display:grid;gap:12px;width:100%;max-width:660px}
+.x-opt{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(20px,3.6vw,26px);font-weight:700;
+  text-align:left;padding:16px 20px;border-radius:20px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.x-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-opt.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-opt.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-fix-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:680px}
+.x-tok{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:74px;padding:12px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-tok:hover{transform:translateY(-2px);border-color:var(--sky)}
+.x-tok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-tok .zh{font-family:var(--f-zh);font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.x-tok .py{font-size:13px;font-weight:800;color:var(--sky);margin-top:2px}
+.x-tok.err{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-tok.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:720px}
+@media (max-width:600px){.x-conn{grid-template-columns:1fr}}
+.x-col{display:flex;flex-direction:column;gap:10px}
+.x-half{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(18px,3.2vw,23px);font-weight:700;
+  text-align:left;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-half:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sky)}
+.x-half:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-half.sel{border-color:var(--sky-dark);background:var(--sky-soft);box-shadow:0 5px 0 var(--sky-dark);transform:scale(1.02)}
+.x-half.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark);opacity:.9;cursor:default}
+.x-half.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+</style>
+
+
+
+
+<script id="extra-4-games-js">
+/* ===== 4 Nuevas actividades pedagógicas HSK 1 (Lecciones 1 a 5):
+   w = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta mitades (Une oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'v',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
+  ];
+
+  /* Banco de datos creado con las oraciones y diálogos existentes de HSK 1 (Lecciones 1-5) */
+  var DATA={"12":{"reply": [{"p": "明天天气怎么样？", "py": "míngtiān tiānqì zěnmeyàng?", "es": "¿Cómo estará el clima mañana?", "opts": ["明天会下雨。", "我今天很热。", "谢谢你。"], "ok": 0, "why": "Preguntan por el clima de mañana."}, {"p": "你身体怎么样？", "py": "nǐ shēntǐ zěnmeyàng?", "es": "¿Cómo estás de salud?", "opts": ["我很好，谢谢。", "明天天气很好。", "我去商店。"], "ok": 0, "why": "Se contesta cómo se siente uno."}, {"p": "你明天能来吗？", "py": "nǐ míngtiān néng lái ma?", "es": "¿Puedes venir mañana?", "opts": ["能，我明天来。", "我很爱喝水。", "今天太冷了。"], "ok": 0, "why": "Pregunta con 能…吗."}, {"p": "你想买什么？", "py": "nǐ xiǎng mǎi shénme?", "es": "¿Qué quieres comprar?", "opts": ["我想买些水果。", "明天会下雨。", "不客气。"], "ok": 0, "why": "Pregunta por lo que quiere comprar."}], "fix": [{"bad": "今天是太热了。", "py": "jīntiān shì tài rè le.", "err": "是", "fix": "quitar 是", "full": "今天太热了。", "why": "Con adjetivos no se usa 是."}, {"bad": "明天天气什么样？", "py": "míngtiān tiānqì shénme yàng?", "err": "什么样", "fix": "怎么样", "full": "明天天气怎么样？", "why": "Para preguntar ¿qué tal? se usa 怎么样."}, {"bad": "我想买一水果。", "py": "wǒ xiǎng mǎi yì shuǐguǒ.", "err": "一", "fix": "些", "full": "我想买些水果。", "why": "些 significa 'algunos/algo de'."}, {"bad": "今天太冷。", "py": "jīntiān tài lěng.", "err": "太冷", "fix": "太冷了", "full": "今天太冷了。", "why": "La estructura es 太 + adjetivo + 了."}], "match": [["今天太热了，", "我想喝水。"], ["明天会下雨，", "天气很冷。"], ["我去商店，", "买些水果。"], ["王小姐，", "你身体怎么样？"]]},"13":{"reply": [{"p": "喂，你在做什么呢？", "py": "wèi, nǐ zài zuò shénme ne?", "es": "¿Bueno? ¿Qué estás haciendo?", "opts": ["我在看电视呢。", "我是学生。", "今天很冷。"], "ok": 0, "why": "Se contesta con 在 + acción + 呢."}, {"p": "我们去吃饭吧。", "py": "wǒmen qù chīfàn ba.", "es": "Vamos a comer.", "opts": ["好啊！", "我在睡觉。", "再见。"], "ok": 0, "why": "吧 hace una sugerencia; 好啊 acepta."}, {"p": "你喜欢学习汉语吗？", "py": "nǐ xǐhuan xuéxí Hànyǔ ma?", "es": "¿Te gusta estudiar chino?", "opts": ["我喜欢学习汉语。", "我在学校呢。", "我给你打电话。"], "ok": 0, "why": "Pregunta con 吗 sobre gustos."}, {"p": "他也在学做中国菜吗？", "py": "tā yě zài xué zuò Zhōngguó cài ma?", "es": "¿Él también está aprendiendo a cocinar comida china?", "opts": ["是的，他也在学呢。", "明天天气很好。", "我买了一些水果。"], "ok": 0, "why": "Confirma la acción en progreso."}], "fix": [{"bad": "我在睡觉吗。", "py": "wǒ zài shuìjiào ma.", "err": "吗", "fix": "呢", "full": "我在睡觉呢。", "why": "吗 es para preguntas; 呢 indica acción en progreso."}, {"bad": "我打电话你。", "py": "wǒ dǎ diànhuà nǐ.", "err": "打电话你", "fix": "给你打电话", "full": "我给你打电话。", "why": "La estructura es 给 + persona + 打电话."}, {"bad": "我也喜欢喝茶，我妈妈喜欢也。", "py": "wǒ yě xǐhuan hē chá, wǒ māma xǐhuan yě.", "err": "喜欢也", "fix": "也喜欢", "full": "我也喜欢喝茶，我妈妈也喜欢。", "why": "也 va siempre antes del verbo."}, {"bad": "我们去吃饭吗！（sugerencia）", "py": "wǒmen qù chīfàn ma!", "err": "吗", "fix": "吧", "full": "我们去吃饭吧！", "why": "Para sugerir se usa 吧."}], "match": [["喂，你好！", "你在做什么呢？"], ["他在学做中国菜呢，", "我很喜欢吃。"], ["明天上午，", "我给你打电话吧。"], ["我喜欢看电视，", "我妈妈也喜欢。"]]},
+    "1":{
+      "reply":[
+        {"p":"大家好！","py":"Dàjiā hǎo!","es":"¡Hola a todos!","opts":["老师，您好！","不客气！","再见！"],"ok":0,"why":"Cuando la maestra saluda a todos, se responde con respeto: 老师，您好！"},
+        {"p":"谢谢！","py":"Xièxie!","es":"¡Gracias!","opts":["不客气！","你好！","同学再见！"],"ok":0,"why":"A 谢谢 (gracias) siempre se contesta 不客气 (de nada)."},
+        {"p":"同学们，再见！","py":"Tóngxuémen, zàijiàn!","es":"¡Adiós, compañeros!","opts":["老师，再见！","老师，您好！","谢谢您！"],"ok":0,"why":"Para despedirse de la maestra se dice 老师，再见！"},
+        {"p":"王老师，你好！","py":"Wáng lǎoshī, nǐ hǎo!","es":"¡Hola, maestra Wang!","opts":["AI小语，你好！","不客气！","同学们，再见！"],"ok":0,"why":"Se devuelve el saludo usando el nombre de la persona."}
+      ],
+      "fix":[
+        {"bad":["你","们","您","好"],"py":["nǐ","men","nín","hǎo"],"err":2,"fix":"好","full":"你们好！","why":"Con 你们 se dice 你们好, nunca se junta con 您."},
+        {"bad":["不","客","再","气"],"py":["bú","kè","zài","qi"],"err":2,"fix":"(quitar)","full":"不客气！","why":"La expresión correcta es 不客气 (de nada)."},
+        {"bad":["好","王","老","师"],"py":["hǎo","Wáng","lǎo","shī"],"err":0,"fix":"王老师好","full":"王老师，您好！","why":"En chino primero va el nombre/título (王老师) y luego el saludo (你好/您好)."},
+        {"bad":["您","们","好"],"py":["nín","men","hǎo"],"err":1,"fix":"(quitar)","full":"您好！","why":"您 (usted) nunca lleva 们. Para un grupo se dice 你们好 o 大家好."}
+      ],
+      "match":[
+        ["老师，您好！","Wáng lǎoshī, nín hǎo!","¡Buenos días, maestra!"],
+        ["谢谢老师！","不客气！","Gracias — ¡De nada!"],
+        ["同学们，","再见！","Compañeros, ¡adiós!"],
+        ["学生们，","大家好！","Alumnos, ¡hola a todos!"]
+      ]
+    },
+    "2":{
+      "reply":[
+        {"p":"请问，你叫什么名字？","py":"Qǐngwèn, nǐ jiào shénme míngzi?","es":"Disculpa, ¿cómo te llamas?","opts":["我叫陈天中。","没关系！","认识你我也很高兴。"],"ok":0,"why":"Se responde con 我叫 + tu nombre."},
+        {"p":"对不起！","py":"Duìbuqǐ!","es":"¡Perdón!","opts":["没关系！","不客气！","再见！"],"ok":0,"why":"A 对不起 (perdón) se contesta 没关系 o 没事."},
+        {"p":"很高兴认识你。","py":"Hěn gāoxìng rènshi nǐ.","es":"Mucho gusto en conocerte.","opts":["认识你我也很高兴。","我不是安妮。","请问，你叫什么名字？"],"ok":0,"why":"Para decir «el gusto también es mío» se usa 也 (también): 认识你我也很高兴。"},
+        {"p":"你好，安妮！","py":"Nǐ hǎo, Ānnī!","es":"¡Hola, Annie!","opts":["我不是安妮，我是白家月。","谢谢你！","不客气！"],"ok":0,"why":"Si te confunden de nombre, se aclara con 我不是…, 我是…"}
+      ],
+      "fix":[
+        {"bad":["我","没","是","安妮"],"py":["wǒ","méi","shì","Ānnī"],"err":1,"fix":"不","full":"我不是安妮。","why":"El verbo 是 (ser) se niega con 不, nunca con 没."},
+        {"bad":["你","叫","哪","名字"],"py":["nǐ","jiào","nǎ","míngzi"],"err":2,"fix":"什么","full":"你叫什么名字？","why":"Para preguntar el nombre se usa 什么 (qué): 你叫什么名字？"},
+        {"bad":["我","很","也","高兴"],"py":["wǒ","hěn","yě","gāoxìng"],"err":2,"fix":"也很","full":"我也很高兴。","why":"也 (también) va antes de 很: 我也很高兴。"},
+        {"bad":["对不起","——","不客气"],"py":["duìbuqǐ","—","bú kèqi"],"err":2,"fix":"没关系","full":"对不起！没关系！","why":"A 对不起 se contesta 没关系 (no pasa nada), no 不客气 (de nada)."}
+      ],
+      "match":[
+        ["我不是安妮，","我是白家月。","No soy Annie, soy Bai Jiayue."],
+        ["很高兴认识你。","认识你我也很高兴。","Mucho gusto — El gusto es mío."],
+        ["对不起！","没关系！","¡Perdón! — ¡No pasa nada!"],
+        ["请问，","你叫什么名字？","Disculpa, ¿cómo te llamas?"]
+      ]
+    },
+    "3":{
+      "reply":[
+        {"p":"这是谁？","py":"Zhè shì shéi?","es":"¿Quién es ella?","opts":["这是我女朋友。","我不太忙。","她是法国人。"],"ok":0,"why":"A 谁 (¿quién?) se responde identificando a la persona."},
+        {"p":"你女朋友是哪国人？","py":"Nǐ nǚpéngyou shì nǎ guó rén?","es":"¿De qué país es tu novia?","opts":["她也是泰国人。","对，还很忙。","我也想你们。"],"ok":0,"why":"Se responde con país + 人."},
+        {"p":"你工作还忙吗？","py":"Nǐ gōngzuò hái máng ma?","es":"¿Sigues muy ocupada en el trabajo?","opts":["对，还很忙。","我是中国人。","这是谁？"],"ok":0,"why":"Se contesta confirmando con 对，还很忙 o negando con 我不太忙。"},
+        {"p":"我们很想你。","py":"Wǒmen hěn xiǎng nǐ.","es":"Te extrañamos mucho.","opts":["我也想你们。","我不是老师。","你忙吗？"],"ok":0,"why":"Se corresponde con 我也想你们 (yo también los extraño)."}
+      ],
+      "fix":[
+        {"bad":["这","是","谁","吗"],"py":["zhè","shì","shéi","ma"],"err":3,"fix":"(quitar)","full":"这是谁？","why":"Si ya hay una palabra de pregunta (谁, 什么, 哪), no se pone 吗 al final."},
+        {"bad":["我","中文老师","也","是中国人"],"py":["wǒ","Zhōngwén lǎoshī","yě","shì Zhōngguó rén"],"err":0,"fix":"我的","full":"我的中文老师也是中国人。","why":"Para indicar posesión con maestros o cosas se usa 的: 我的中文老师."},
+        {"bad":["你","是","什么","国人"],"py":["nǐ","shì","shénme","guó rén"],"err":2,"fix":"哪","full":"你是哪国人？","why":"Para preguntar la nacionalidad se usa 哪 (cuál): 哪国人？"},
+        {"bad":["我","太","不","忙"],"py":["wǒ","tài","bù","máng"],"err":1,"fix":"不太","full":"我不太忙。","why":"Para decir «no tan…» se pone 不 antes de 太: 不太忙。"}
+      ],
+      "match":[
+        ["我是法国人，","我的中文老师也是中国人。","Soy francesa y mi maestra es china."],
+        ["你工作还忙吗？","对，还很忙。","¿Sigues ocupado? — Sí, mucho."],
+        ["我不太忙，","我们很想你。","No estoy tan ocupada, te extrañamos."],
+        ["你女朋友是哪国人？","她也是泰国人。","¿De qué país es? — De Tailandia."]
+      ]
+    },
+    "4":{
+      "reply":[
+        {"p":"她有多少个学生？","py":"Tā yǒu duōshao ge xuésheng?","es":"¿Cuántos alumnos tiene?","opts":["她有二十个学生。","他今年五岁。","我没有哥哥。"],"ok":0,"why":"Se responde con el número + medida 个 + 学生."},
+        {"p":"我有两个哥哥，你呢？","py":"Wǒ yǒu liǎng ge gēge, nǐ ne?","es":"Tengo dos hermanos mayores, ¿y tú?","opts":["我没有哥哥。","她今年十二。","他很忙。"],"ok":0,"why":"Se contesta sobre los propios hermanos usando 有 o 没有."},
+        {"p":"您儿子几岁？","py":"Nín érzi jǐ suì?","es":"¿Cuántos años tiene su hijo?","opts":["他今年五岁。","她有二十个学生。","我家有四口人。"],"ok":0,"why":"Para responder la edad se usa 今年 + número + 岁."},
+        {"p":"你家有几口人？","py":"Nǐ jiā yǒu jǐ kǒu rén?","es":"¿Cuántos son en tu familia?","opts":["我家有四口人。","我有两个孩子。","没有哥哥。"],"ok":0,"why":"Se usa la medida 口 para los miembros de la familia."}
+      ],
+      "fix":[
+        {"bad":["我","不","有","哥哥"],"py":["wǒ","bù","yǒu","gēge"],"err":1,"fix":"没","full":"我没有哥哥。","why":"有 (tener) SIEMPRE se niega con 没, nunca con 不."},
+        {"bad":["我","有","二","个","哥哥"],"py":["wǒ","yǒu","èr","gē","gēge"],"err":2,"fix":"两","full":"我有两个哥哥。","why":"Antes de una medida (个, 口), el número 2 se dice 两."},
+        {"bad":["你家","有","几","个","人"],"py":["nǐ jiā","yǒu","jǐ","ge","rén"],"err":3,"fix":"口","full":"你家有几口人？","why":"Para contar los miembros de la familia se usa 口: 几口人."},
+        {"bad":["您","女儿","几","大"],"py":["nín","nǚ'ér","jǐ","dà"],"err":2,"fix":"多","full":"您女儿多大？","why":"Para preguntar la edad a mayores de 10 años se usa 多大."}
+      ],
+      "match":[
+        ["我有两个孩子，","一个儿子，一个女儿。","Tengo dos hijos: un niño y una niña."],
+        ["我家有四口人，","爸爸、妈妈、妹妹和我。","Somos cuatro: papá, mamá, hermana y yo."],
+        ["我有两个哥哥，","你呢？","Tengo dos hermanos mayores, ¿y tú?"],
+        ["她今年十二，","他今年五岁。","Ella tiene doce, él tiene cinco."]
+      ]
+    },
+    "5":{
+      "reply":[
+        {"p":"今天几号？","py":"Jīntiān jǐ hào?","es":"¿Qué fecha es hoy?","opts":["今天9月8号。","星期日。","我会做饺子。"],"ok":0,"why":"La fecha se dice mes (月) + día (号)."},
+        {"p":"星期几？","py":"Xīngqī jǐ?","es":"¿Qué día de la semana?","opts":["星期日。今天我休息。","今天9月8号。","真好看！"],"ok":0,"why":"Se responde con 星期 + día."},
+        {"p":"你会做饭吗？","py":"Nǐ huì zuò fàn ma?","es":"¿Sabes cocinar?","opts":["我会做。","下班。","我也很喜欢它。"],"ok":0,"why":"Las preguntas con 会 se responden con 我会 o 我不会."},
+        {"p":"真好看！","py":"Zhēn hǎokàn!","es":"¡Qué bonita!","opts":["我也很喜欢它。","今天我休息。","星期日。"],"ok":0,"why":"Para coincidir en que algo te gusta se dice 我也很喜欢它。"}
+      ],
+      "fix":[
+        {"bad":["今天","八号","九月"],"py":["jīntiān","bā hào","jiǔ yuè"],"err":1,"fix":"九月八号","full":"今天九月八号。","why":"En chino la fecha va de lo grande a lo chico: primero el mes (九月) y luego el día (八号)."},
+        {"bad":["我","也","会","做","饭","吗"],"py":["wǒ","yě","huì","zuò","fàn","ma"],"err":5,"fix":"(quitar)","full":"我也会做饭。","why":"Si estás afirmando algo, no pongas 吗 al final."},
+        {"bad":["今天","星期","什么"],"py":["jīntiān","xīngqī","shénme"],"err":2,"fix":"几","full":"今天星期几？","why":"Para preguntar el día de la semana se dice 星期几."},
+        {"bad":["我","很","不","喜欢","它"],"py":["wǒ","hěn","bù","xǐhuan","tā"],"err":1,"fix":"(quitar)","full":"我不喜欢它。","why":"Para negar un verbo de gusto se dice 不喜欢, sin 很 antes."}
+      ],
+      "match":[
+        ["今天9月8号，","星期日。","Hoy es 8 de septiembre, domingo."],
+        ["我会做面条儿、饺子，","也会做一些菜。","Sé hacer fideos, jiaozi y algunos platillos."],
+        ["这是我的新电脑，","我也很喜欢它。","Esta es mi computadora nueva, me gusta mucho."],
+        ["星期日，","今天我休息。","Es domingo, hoy descanso."]
+      ]
+    }
+  };
+
+  /* Extender st(id) para guardar estrellas de w, g, u, o */
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['v','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    return s;
+  };
+
+  /* No reasignar const lessonStars/lessonMax; actualizar totales en la barra e intro */
+  function extraStars(id){
+    var s=st(id);
+    return (s.v||0) + (s.g||0) + (s.u||0) + (s.o||0);
+  }
+  function extraMax(l){
+    return DATA[l.id]?12:0;
+  }
+  var _rh=renderHeader;
+  renderHeader=function(){
+    _rh.apply(this,arguments);
+    var tot=LESSONS.reduce(function(a,l){return a+lessonStars(l.id)+extraStars(l.id);},0);
+    var max=LESSONS.reduce(function(a,l){return a+lessonMax(l)+extraMax(l);},0);
+    var el=document.getElementById('total');
+    if(el) el.textContent=tot+' / '+max;
+  };
+  var _ri=renderIntro;
+  renderIntro=function(){
+    _ri.apply(this,arguments);
+    var n=lessonStars(cur.id)+extraStars(cur.id);
+    var m=lessonMax(cur)+extraMax(cur);
+    var lbl=document.querySelector('.big-prog .lbl span:last-child');
+    var bar=document.querySelector('.big-prog .bar i');
+    if(lbl) lbl.textContent=n+' / '+m+' ★';
+    if(bar) bar.style.width=(n/m*100)+'%';
+  };
+
+  /* Renderizar las 4 tarjetas nuevas dentro de #games */
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var box=document.getElementById('games');
+    if(!box || !DATA[cur.id]) return;
+    var s=st(cur.id);
+    EXTRA_GAMES.forEach(function(eg){
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===eg.k)+'" data-g="'+eg.k+'">'+
+        '<span class="ic">'+eg.ic+'</span>'+
+        '<span><b>'+eg.name+'</b><span class="d">'+eg.d+'</span>'+
+        '<span class="st">'+starsHtml(s[eg.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+
+  /* Interceptar start() para lanzar las 4 actividades nuevas */
+  var _start=start;
+  start=function(k,lv,go){
+    if(k==='v'||k==='g'||k==='u'||k==='o'){
+      if(!DATA[cur.id]) return _start.call(this,'t');
+      stopActive(); if(typeof RID!=='undefined') RID++;
+      game=k; level=0; renderGames();
+      if(k==='v') gReply();
+      else if(k==='g') gFix();
+      else if(k==='u') gConnect();
+      else if(k==='o') gBlindOrder();
+      return;
+    }
+    return _start.apply(this,arguments);
+  };
+
+  /* 1. ¿Qué contestarías? (Reacción en diálogo) */
+  function gReply(){
+    var items=shuffle(DATA[cur.id].reply.slice());
+    var r=0, ok=0;
+    function draw(){
+      var it=items[r];
+      var opts=shuffle(it.opts.map(function(txt,i){return {txt:txt, ok:i===it.ok};}));
+      var done=false;
+      stage.innerHTML=
+        '<h3>¿Qué contestarías?</h3>'+
+        '<p class="sub" style="margin:0">Escucha lo que te dicen y elige la mejor respuesta.</p>'+
+        '<div class="x-bubble">'+
+          '<button class="btn" id="rSay" style="padding:8px 12px;min-height:44px" aria-label="Escuchar">'+SPK+'</button>'+
+          '<div><div class="zh">'+esc(it.p)+'</div>'+(S.py?'<div class="py">'+esc(it.py)+'</div>':'')+'<div class="es">'+esc(it.es)+'</div></div>'+
+        '</div>'+
+        '<div class="x-opts">'+opts.map(function(o,i){return '<button class="x-opt" data-i="'+i+'">'+esc(o.txt)+'</button>';}).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      $('#rSay').onclick=function(){say(it.p);};
+      setTimeout(function(){say(it.p);},250);
+      stage.querySelectorAll('.x-opt').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var o=opts[+b.dataset.i];
+          if(o.ok){ ok++; b.classList.add('ok'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-opt').forEach(function(x,i){if(opts[i].ok) x.classList.add('ok');}); }
+          say(it.opts[it.ok]);
+          $('#fb').className='feedback '+(o.ok?'ok':'no');
+          $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('w', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 2. Corrige el error (Caza-errores de gramática) */
+  function gFix(){
+    var items=shuffle(DATA[cur.id].fix.slice());
+    var r=0, ok=0;
+    function draw(){
+      var it=items[r], done=false;
+      stage.innerHTML=
+        '<h3>Corrige el error</h3>'+
+        '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
+        '<div class="x-fix-row">'+it.bad.map(function(w,i){
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span></button>';
+        }).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      stage.querySelectorAll('.x-tok').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var idx=+b.dataset.i, right=(idx===it.err);
+          if(right){ ok++; b.classList.add('err'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-tok')[it.err].classList.add('err'); }
+          $('#fb').className='feedback '+(right?'ok':'no');
+          $('#fb').innerHTML=(right?'¡Bien visto! ':'El error era <span class="zh">'+esc(it.bad[it.err])+'</span>. ')+
+            'Correcta: <span class="zh">'+esc(it.full)+'</span><br><small style="color:var(--muted)">'+esc(it.why)+'</small>';
+          say(it.full);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('g', ok/items.length, 'Atrapaste '+ok+' de '+items.length+' errores.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 3. Conecta las dos mitades (Oraciones compuestas) */
+  function gConnect(){
+    var pairs=DATA[cur.id].match.slice();
+    var leftOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[0], es:p[2]};}));
+    var rightOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[1]};}));
+    var selL=null, done=new Set(), errs=0;
+    function draw(){
+      stage.innerHTML=
+        '<h3>Conecta las dos mitades</h3>'+
+        '<p class="sub" style="margin:0">Toca primero una mitad izquierda y luego su pareja de la derecha.</p>'+
+        '<div class="x-conn">'+
+          '<div class="x-col">'+leftOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':selL===x.i?' sel':'');
+            return '<button class="'+cls+'" data-l="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+(done.has(x.i)?'<small style="display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);margin-top:2px">'+esc(x.es)+'</small>':'')+'</button>';
+          }).join('')+'</div>'+
+          '<div class="x-col">'+rightOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':'');
+            return '<button class="'+cls+'" data-r="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+'</button>';
+          }).join('')+'</div>'+
+        '</div>'+
+        '<div class="row"><span class="count">Parejas: '+done.size+' / '+pairs.length+'</span><span class="count">Errores: '+errs+'</span></div>';
+      stage.querySelectorAll('[data-l]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.l; if(done.has(id)) return;
+          selL=(selL===id?null:id); say(pairs[id][0]); draw();
+        };
+      });
+      stage.querySelectorAll('[data-r]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.r; if(done.has(id)) return;
+          if(selL===null){ say(pairs[id][1]); return; }
+          if(selL===id){
+            done.add(id); selL=null; say(pairs[id][0]+pairs[id][1]); celebrate();
+            if(done.size===pairs.length){
+              setTimeout(function(){ finishOne('u', Math.max(0.5, (pairs.length-errs)/pairs.length), 'Conectaste todas con '+errs+' '+(errs===1?'error':'errores')+'.'); }, 600);
+            } else draw();
+          } else {
+            errs++; b.classList.add('no');
+            setTimeout(function(){ b.classList.remove('no'); draw(); }, 450);
+          }
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 4. Escucha y ordena (Arma la frase a ciegas, sin ver traducción) */
+  function gBlindOrder(){
+    var allS=(cur.sent||[]).reduce(function(a,b){return a.concat(b);},[]);
+    var rounds=shuffle(allS).slice(0,5);
+    var r=0, firstOk=0;
+    function draw(){
+      var s=rounds[r], target=s.b.join(''), accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i};});
+      do{ pool=shuffle(pool); } while(pool.length>1 && accept.indexOf(pool.map(function(x){return x.t;}).join(''))>=0);
+      var ans=[], tries=0, solved=false;
+      var shown=s.show||(target+(s.p||''));
+      stage.innerHTML=
+        '<h3>Escucha y ordena</h3>'+
+        '<p class="sub" style="margin:0">Escucha la frase <b>sin ver el español</b> y arma el orden correcto.</p>'+
+        '<button class="play" id="bPlay" aria-label="Escuchar frase" style="width:92px;height:92px">'+SPK+'</button>'+
+        '<div class="answer" id="ans"></div><div class="pool" id="pool"></div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span></button>';}
+      function paint(){
+        $('#ans').innerHTML=ans.map(blk).join('');
+        $('#pool').innerHTML=pool.map(blk).join('');
+        $('#chk').disabled=solved||pool.length>0;
+        $('#ans').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=ans.find(function(y){return y.i===k;}); ans=ans.filter(function(y){return y!==x;}); pool.push(x); paint(); };
+        });
+        $('#pool').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=pool.find(function(y){return y.i===k;}); pool=pool.filter(function(y){return y!==x;}); ans.push(x); say(x.t); paint(); };
+        });
+      }
+      $('#bPlay').onclick=function(){say(target);};
+      setTimeout(function(){say(target);},300);
+      $('#chk').onclick=function(){
+        var got=ans.map(function(x){return x.t;}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true; if(tries===0) firstOk++;
+          $('#ans').classList.add('ok');
+          $('#fb').className='feedback ok';
+          $('#fb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><small style="color:var(--muted)">'+esc(s.es)+'</small>';
+          say(got); celebrate(); paint();
+          $('#ctl').innerHTML='<button class="btn go" id="go">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<rounds.length) draw(); else finishOne('o', firstOk/rounds.length, firstOk+' de '+rounds.length+' frases al primer intento.'); };
+        } else {
+          tries++; $('#ans').classList.remove('no'); void $('#ans').offsetWidth; $('#ans').classList.add('no');
+          $('#fb').className='feedback no';
+          $('#fb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span>':'Escucha de nuevo y cambia el orden.';
+          say(target);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  /* Refrescar barra de juegos y totales */
+  renderAll();
+})();
 </script>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
