@@ -512,7 +512,7 @@ function gArma(){
     <p class="feedback" id="fb"></p>
     <div class="row" id="ctl"><button class="btn" id="hear">${SPK} Escuchar la frase</button><button class="btn primary" id="chk" disabled>Revisar</button></div>
     <div class="row"><span class="count">${r+1} / ${rounds.length}</span></div>`;
-    const blk=x=>`<button class="blk" data-k="${x.i}"><span class="hz">${x.t}</span>${S.py?`<span class="py">${pyOf(x.t)}</span>`:''}</button>`;
+    const blk=x=>`<button class="blk" data-k="${x.i}"><span class="hz">${x.t}</span></button>`;
     function paint(){
       $('#ans').innerHTML=ans.map(blk).join('');$('#pool').innerHTML=pool.map(blk).join('');
       $('#chk').disabled=solved||pool.length>0;
@@ -687,7 +687,7 @@ function gHueco(){
     const opts=shuffle([it.x,...same.concat(other).slice(0,3)]);
     stage.innerHTML=`<h3>Completa el hueco</h3><p class="sub" style="margin:0">Como en la parte de lectura del examen: ¿qué palabra va?</p>
     <p class="sentence zh" id="sen">${sentenceHtml(it,false)}</p><p class="trans" id="tr" hidden>${it.s.es}</p>
-    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz" style="font-size:clamp(24px,5vw,32px)">${o.k}</span>${S.py?`<span class="py">${o.w[1]}</span>`:''}</button>`).join('')}</div>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz" style="font-size:clamp(24px,5vw,32px)">${o.k}</span></button>`).join('')}</div>
     <div class="row"><span class="count">${r+1} / ${items.length}</span><span class="count">Aciertos: ${ok}</span></div><div class="row" id="nx"></div>`;
     stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.i],right=o===it.x;
       if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');stage.querySelector(`.opt[data-i="${opts.indexOf(it.x)}"]`).classList.add('ok')}
@@ -705,7 +705,7 @@ function gCual(){
     const it=items[r];let done=false;const [pre,post]=it.s.split('__');
     stage.innerHTML=`<h3>¿Cuál va?</h3><p class="sub" style="margin:0">Palabras parecidas que el examen confunde a propósito.</p>
     <p class="sentence zh" id="sen">${esc(pre)}<span class="gap">?</span>${esc(post)}</p><p class="trans">${it.es}</p>
-    <div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span>${S.py?`<span class="py">${pyOf(o)}</span>`:''}</button>`).join('')}</div>
+    <div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span></button>`).join('')}</div>
     <p class="feedback" id="fb"></p><div class="row"><span class="count">${r+1} / ${items.length}</span></div><div class="row" id="nx"></div>`;
     stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=b.dataset.o===it.a;
       if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');[...stage.querySelectorAll('.opt')].find(x=>x.dataset.o===it.a).classList.add('ok')}
@@ -1093,7 +1093,7 @@ renderAll();start('t');
       cq=q();busy=false;paint();msg.innerHTML=ask;
       opts.className='pz-opts '+cq.cls;
       opts.style.gridTemplateColumns=cq.cls==='sen'?'1fr':'repeat('+cq.opts.length+',1fr)';
-      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(S.py&&o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
+      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span></button>'}).join('');
       later(function(){speak(.82)},320);
     }
     opts.onclick=function(e){
@@ -1494,45 +1494,65 @@ body{
 </style>
 
 <style id="extra-4-games-css">
-/* ===== Estilos para las 4 actividades nuevas (¿Qué contestarías?, Corrige el error, Conecta las dos mitades, Escucha y ordena) ===== */
-.game[data-g="r"] .ic{background:#E0E7FF;color:#3730A3}
+/* ===== Estilos modernos 2D para las 4 actividades nuevas ===== */
+.game[data-g="w"] .ic{background:#E0E7FF;color:#3730A3}
 .game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
 .game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
 .game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
 
-.gx{max-width:780px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
-.gx-card{width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:20px;padding:18px 20px;text-align:center;box-shadow:0 4px 0 var(--line)}
-.gx-card .zh{font-size:clamp(24px,4.8vw,34px);font-weight:700;line-height:1.4;margin:0}
-.gx-card .py{color:var(--sky);font-weight:800;font-size:17px;margin-top:6px}
-.gx-card .es{color:var(--muted);font-weight:700;font-size:15px;margin-top:4px}
+.x-bubble{
+  width:100%;max-width:660px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid var(--line);border-radius:24px;padding:16px 20px;
+  box-shadow:0 6px 0 var(--line);text-align:left;
+}
+.x-bubble .zh{font-family:var(--f-zh);font-size:clamp(26px,4.5vw,36px);font-weight:700;line-height:1.3}
+.x-bubble .py{color:var(--sky);font-weight:800;font-size:15px}
+.x-bubble .es{color:var(--muted);font-weight:700;font-size:14px}
 
-.gx-ops{display:grid;gap:10px;width:100%}
-.gx-op{border:3px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 18px;text-align:left;cursor:pointer;
-  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,box-shadow .12s}
-.gx-op:hover{transform:translateY(-2px);border-color:var(--sky)}
-.gx-op:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
-.gx-op .zh{font-size:clamp(20px,3.8vw,26px);font-weight:700;display:block;line-height:1.3}
-.gx-op .py{font-size:14px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
-.gx-op .es{font-size:14px;color:var(--muted);font-weight:700;display:block;margin-top:2px}
-.gx-op.ok{border-color:var(--jade-dark,#047857);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark,#047857)}
-.gx-op.no{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);box-shadow:0 4px 0 var(--red-dark,#B91C1C);animation:shake .4s}
+.x-opts{display:grid;gap:12px;width:100%;max-width:660px}
+.x-opt{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(20px,3.6vw,26px);font-weight:700;
+  text-align:left;padding:16px 20px;border-radius:20px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.x-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-opt.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-opt.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
 
-.gx-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
-@media (max-width:600px){.gx-cols{grid-template-columns:1fr}}
-.gx-col{display:flex;flex-direction:column;gap:10px}
-.gx-col-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
-.gx-half{border:3px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;
-  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,background .15s}
-.gx-half .zh{font-size:clamp(18px,3.2vw,22px);font-weight:700;display:block;line-height:1.35}
-.gx-half .py{font-size:13px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
-.gx-half.sel{border-color:var(--sky);background:var(--sky-soft);box-shadow:0 4px 0 var(--sky-dark,#1D4ED8);transform:scale(1.02)}
-.gx-half.done{border-color:var(--jade-dark,#047857);background:var(--jade-soft);opacity:.85;box-shadow:0 2px 0 var(--jade-dark,#047857);cursor:default}
-.gx-half.bad{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);animation:shake .4s}
+.x-fix-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:680px}
+.x-tok{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:74px;padding:12px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-tok:hover{transform:translateY(-2px);border-color:var(--sky)}
+.x-tok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-tok .zh{font-family:var(--f-zh);font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.x-tok .py{font-size:13px;font-weight:800;color:var(--sky);margin-top:2px}
+.x-tok.err{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-tok.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
 
-.gx-why{width:100%;background:var(--surface2);border-left:5px solid var(--sky);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:left}
-.gx-why.ok{border-color:var(--jade);background:var(--jade-soft);color:#064E3B}
-.gx-why.no{border-color:var(--red);background:var(--red-soft);color:#7F1D1D}
-.gx-why .zh{font-size:19px}
+.x-conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:720px}
+@media (max-width:600px){.x-conn{grid-template-columns:1fr}}
+.x-col{display:flex;flex-direction:column;gap:10px}
+.x-half{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(18px,3.2vw,23px);font-weight:700;
+  text-align:left;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-half:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sky)}
+.x-half:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-half.sel{border-color:var(--sky-dark);background:var(--sky-soft);box-shadow:0 5px 0 var(--sky-dark);transform:scale(1.02)}
+.x-half.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark);opacity:.9;cursor:default}
+.x-half.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
 </style>
 
 
@@ -1663,15 +1683,31 @@ body{
     return s;
   };
 
-  /* Extender lessonStars y lessonMax para incluir las 4 nuevas actividades (+12 estrellas) */
-  var _ls=lessonStars;
-  lessonStars=function(id){
+  /* No reasignar const lessonStars/lessonMax; actualizar totales en la barra e intro */
+  function extraStars(id){
     var s=st(id);
-    return _ls(id) + (s.w||0) + (s.g||0) + (s.u||0) + (s.o||0);
+    return (s.w||0) + (s.g||0) + (s.u||0) + (s.o||0);
+  }
+  function extraMax(l){
+    return DATA[l.id]?12:0;
+  }
+  var _rh=renderHeader;
+  renderHeader=function(){
+    _rh.apply(this,arguments);
+    var tot=LESSONS.reduce(function(a,l){return a+lessonStars(l.id)+extraStars(l.id);},0);
+    var max=LESSONS.reduce(function(a,l){return a+lessonMax(l)+extraMax(l);},0);
+    var el=document.getElementById('total');
+    if(el) el.textContent=tot+' / '+max;
   };
-  var _lm=lessonMax;
-  lessonMax=function(l){
-    return _lm(l) + (DATA[l.id]?12:0);
+  var _ri=renderIntro;
+  renderIntro=function(){
+    _ri.apply(this,arguments);
+    var n=lessonStars(cur.id)+extraStars(cur.id);
+    var m=lessonMax(cur)+extraMax(cur);
+    var lbl=document.querySelector('.big-prog .lbl span:last-child');
+    var bar=document.querySelector('.big-prog .bar i');
+    if(lbl) lbl.textContent=n+' / '+m+' ★';
+    if(bar) bar.style.width=(n/m*100)+'%';
   };
 
   /* Renderizar las 4 tarjetas nuevas dentro de #games */
@@ -1755,7 +1791,7 @@ body{
         '<h3>Corrige el error</h3>'+
         '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
         '<div class="x-fix-row">'+it.bad.map(function(w,i){
-          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span>'+(S.py?'<span class="py">'+esc(it.py[i]||'')+'</span>':'')+'</button>';
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span></button>';
         }).join('')+'</div>'+
         '<p class="feedback" id="fb"></p>'+
         '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
@@ -1843,7 +1879,7 @@ body{
         '<p class="feedback" id="fb"></p>'+
         '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
         '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
-      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span>'+(S.py?'<span class="py">'+esc(pyOf(x.t))+'</span>':'')+'</button>';}
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span></button>';}
       function paint(){
         $('#ans').innerHTML=ans.map(blk).join('');
         $('#pool').innerHTML=pool.map(blk).join('');
