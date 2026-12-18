@@ -1,0 +1,1925 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aprende Chino con Alonso Laoshi · HSK2 (3.0) lecciones 1 a 5</title>
+<meta name="claude:search" content="App de práctica de chino mandarín nivel HSK2 (versión 3.0) con una pestaña por lección. El alumno repasa palabras con tarjetas y juega memorama, escucha y elige, arma la frase, lluvia de caracteres y completa el hueco para ganar estrellas. Parecida a Duolingo o Quizlet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Serif+SC:wght@500;700&display=swap">
+<style>
+/* Layout: pestañas de lección arriba, truco de gramática, 4 juegos como fichas, escenario de juego grande y táctil */
+:root{
+  --bg:#EDF3F7; --surface:#FFFFFF; --surface2:#F5F9FC; --ink:#15263A; --muted:#566A7F; --line:#D3DEE7;
+  --red:#D93A2B; --red-soft:#FCE4E1; --jade:#138F6C; --jade-soft:#DCF3EA; --sun:#F2B01E; --sky:#2D6BD3; --sky-soft:#E1EBFB;
+  --f-display:"Baloo 2","Nunito",system-ui,sans-serif;
+  --f-body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-zh:"SimSun","宋体","NSimSun","Songti SC","STSong","Noto Serif SC",serif;
+  --r:18px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1925; --surface:#162536; --surface2:#1B2D41; --ink:#E9F0F6; --muted:#9DB0C3; --line:#2A3E54;
+  --red:#FF6656; --red-soft:#3B1E1D; --jade:#34C89A; --jade-soft:#14362D; --sun:#FFC83A; --sky:#76A3FF; --sky-soft:#1C2E4C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1925; --surface:#162536; --surface2:#1B2D41; --ink:#E9F0F6; --muted:#9DB0C3; --line:#2A3E54;
+  --red:#FF6656; --red-soft:#3B1E1D; --jade:#34C89A; --jade-soft:#14362D; --sun:#FFC83A; --sky:#76A3FF; --sky-soft:#1C2E4C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 40px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.zh,.hz{font-family:var(--f-zh)}
+
+/* encabezado */
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.seal{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:30px;transform:rotate(-4deg);flex:none}
+.brand{flex:1;min-width:0}
+.brand h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1;margin:0}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:15px}
+.pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-variant-numeric:tabular-nums}
+.pill .s{color:var(--sun);font-size:20px;line-height:1}
+.toggle{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
+.toggle[aria-pressed="true"]{background:var(--sky-soft);border-color:var(--sky);color:var(--sky)}
+
+/* pestañas */
+.tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
+.tab{flex:none;min-width:150px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:10px 14px 12px;display:flex;flex-direction:column;gap:2px}
+.tab small{font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.tab .zh{font-size:17px;font-weight:700}
+.tab .bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:6px}
+.tab .bar i{display:block;height:100%;background:var(--jade);border-radius:6px}
+.tab[aria-selected="true"]{border-color:var(--red);box-shadow:0 4px 0 var(--red)}
+.tab[aria-selected="true"] small{color:var(--red)}
+
+/* intro de la lección */
+.intro{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.intro h2{font-size:clamp(30px,5vw,44px);margin:0;line-height:1.15;font-weight:700}
+.intro .es{margin:4px 0 0;color:var(--muted);font-weight:700}
+.intro .note{display:inline-block;margin-top:8px;background:var(--sky-soft);color:var(--sky);font-weight:800;font-size:13px;padding:3px 10px;border-radius:999px}
+.big-prog{min-width:200px;flex:0 1 260px}
+.big-prog .lbl{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.big-prog .bar{height:12px;border-radius:12px;background:var(--line);overflow:hidden;margin-top:4px}
+.big-prog .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--jade),var(--sun));border-radius:12px;transition:width .5s}
+
+/* gramática */
+.tip{background:var(--surface);border:2px dashed var(--line);border-radius:var(--r);padding:4px 18px}
+.tip summary{font-family:var(--f-display);font-weight:800;font-size:20px;cursor:pointer;padding:10px 0;list-style:none;display:flex;align-items:center;gap:10px}
+.tip summary::-webkit-details-marker{display:none}
+.tip summary::before{content:"语";font-family:var(--f-zh);background:var(--sun);color:#3A2A00;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:17px}
+.tip summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .2s}
+.tip[open] summary::after{transform:rotate(180deg)}
+.tip-list{display:grid;gap:12px;padding:0 0 16px;margin:0;list-style:none}
+.tip-list li{display:grid;gap:6px}
+.tip-list p{margin:0;max-width:65ch}
+.ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:8px 10px}
+.ex .zh{font-size:22px;font-weight:700}
+.ex .py{color:var(--sky);font-weight:700}
+.ex .t{color:var(--muted);font-size:15px}
+.today{background:var(--red-soft);border-radius:12px;padding:10px 12px;font-weight:700}
+.today .zh{font-size:22px;color:var(--red)}
+
+/* fichas de juegos */
+.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (max-width:760px){.games{grid-template-columns:repeat(2,1fr)}}
+.game{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px;display:flex;gap:12px;align-items:center;text-align:left;min-height:84px}
+.game .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:26px;flex:none;background:var(--sky-soft);color:var(--sky)}
+.game:nth-child(2) .ic{background:var(--jade-soft);color:var(--jade)}
+.game:nth-child(3) .ic{background:var(--red-soft);color:var(--red)}
+.game:nth-child(5) .ic{background:var(--sky-soft);color:var(--red)}
+.game:nth-child(6) .ic{background:var(--jade-soft);color:var(--sky)}
+.game:nth-child(4) .ic{background:color-mix(in srgb,var(--sun) 22%,transparent);color:color-mix(in srgb,var(--sun) 60%,var(--ink))}
+.game b{display:block;font-weight:800;line-height:1.2}
+.game span.d{display:block;color:var(--muted);font-size:14px;line-height:1.3}
+.game .st{font-size:15px;letter-spacing:2px;color:var(--line);margin-top:2px}
+.game .st .on{color:var(--sun)}
+.game[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+
+/* escenario */
+.stage{background:var(--surface);border:2px solid var(--line);border-radius:24px;padding:22px clamp(14px,3vw,30px) 26px;min-height:380px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:18px;align-items:center}
+.stage h3{font-family:var(--f-display);font-weight:800;font-size:24px;margin:0;text-align:center}
+.stage .sub{margin:-12px 0 0;color:var(--muted);text-align:center}
+.row{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.btn{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:10px 18px;font-weight:800;min-height:52px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.btn.go{background:var(--jade);border-color:var(--jade);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--jade) 60%,#000)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:default;transform:none}
+.count{font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;min-width:70px;text-align:center}
+
+/* tarjetas */
+.flash{width:min(360px,100%);aspect-ratio:4/3.2;max-width:100%;border:none;background:none;padding:0;perspective:1000px}
+.flash .in{position:relative;display:block;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:3px solid var(--line);background:var(--surface2)}
+.face.back{transform:rotateY(180deg);background:var(--jade-soft);border-color:var(--jade)}
+.face .hz{font-size:clamp(70px,14vw,110px);font-weight:700;line-height:1.1}
+.face.back .hz{font-size:clamp(44px,8vw,60px)}
+.face .py{font-size:28px;font-weight:800;color:var(--sky)}
+.face .es{font-size:22px;font-weight:800}
+.face .hint{color:var(--muted);font-size:14px;font-weight:700;position:absolute;bottom:12px}
+.tag{position:absolute;top:12px;left:12px;background:var(--sky-soft);color:var(--sky);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
+
+/* memorama */
+.mem{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%;max-width:860px}
+@media (max-width:640px){.mem{grid-template-columns:repeat(4,1fr);gap:8px}}
+.mc{aspect-ratio:1/0.9;max-width:100%;min-width:0;border:3px solid var(--line);border-radius:16px;background:var(--sky);color:#fff;display:grid;place-items:center;padding:6px;font-weight:800;position:relative}
+.mc .back{font-family:var(--f-zh);font-size:30px;opacity:.55}
+.mc.open{background:var(--surface2);color:var(--ink)}
+.mc.open .hz{font-size:clamp(28px,6vw,40px);font-weight:700;line-height:1.1}
+.mc.open .py{display:block;font-size:13px;color:var(--sky)}
+.mc.open .es{font-size:clamp(14px,2.4vw,17px);line-height:1.2}
+.mc.done{background:var(--jade-soft);border-color:var(--jade);color:var(--ink)}
+.mc.bad{border-color:var(--red);animation:shake .4s}
+
+/* huecos */
+.sentence{font-size:clamp(24px,4.6vw,32px);font-weight:700;text-align:center;line-height:1.45;margin:0;max-width:30ch}
+.sentence .gap{display:inline-block;min-width:2.2em;border-bottom:4px solid var(--sky);margin:0 4px;color:var(--sky)}
+.trans{color:var(--muted);font-weight:700;text-align:center;margin:-6px 0 0;max-width:52ch}
+/* niveles */
+.levels{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.lv{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 16px;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.lv b{font-weight:800}
+.lv .st{font-size:15px;letter-spacing:2px}
+.lv .st .on{color:var(--sun)} .lv .st .off{color:var(--line)}
+.lv .lock{font-size:12px;font-weight:800;color:var(--muted)}
+.lv[aria-pressed="true"]{border-color:var(--red);background:var(--red-soft)}
+.lv[disabled]{opacity:.55;cursor:default}
+.game .tot{font-size:14px;font-weight:800;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.game .tot .s{color:var(--sun)}
+
+/* escucha */
+.play{width:120px;height:120px;border-radius:50%;border:none;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 6px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.play:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--red) 60%,#000)}
+.play svg{width:56px;height:56px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%;max-width:520px}
+.opt{border:3px solid var(--line);background:var(--surface2);border-radius:18px;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px}
+.opt .hz{font-size:clamp(34px,7vw,48px);font-weight:700;line-height:1.15}
+.opt .py{font-size:15px;color:var(--sky);font-weight:800}
+.opt .es{font-size:14px;color:var(--muted);font-weight:700}
+.opt.ok{background:var(--jade-soft);border-color:var(--jade)}
+.opt.no{background:var(--red-soft);border-color:var(--red);animation:shake .4s}
+
+/* arma la frase */
+.prompt{font-size:22px;font-weight:800;text-align:center;max-width:30ch}
+.answer{width:100%;max-width:680px;min-height:96px;border:3px dashed var(--line);border-radius:18px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.answer.ok{border-style:solid;border-color:var(--jade);background:var(--jade-soft)}
+.answer.no{border-style:solid;border-color:var(--red);animation:shake .4s}
+.answer:empty::before{content:"Toca los bloques en orden";color:var(--muted);font-weight:700}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:680px;min-height:76px}
+.blk{border:3px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 14px;min-height:64px;min-width:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line)}
+.blk .hz{font-size:30px;font-weight:700;line-height:1.2}
+.blk .py{font-size:13px;color:var(--sky);font-weight:800}
+.answer .blk{background:var(--surface);border-color:var(--sky)}
+.feedback{font-weight:800;text-align:center;min-height:1.5em}
+.feedback.ok{color:var(--jade)} .feedback.no{color:var(--red)}
+.feedback .zh{font-size:24px}
+
+/* resultado */
+.result{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding-top:10px}
+.result .stars{font-size:64px;letter-spacing:6px;line-height:1}
+.result .stars .off{color:var(--line)} .result .stars .on{color:var(--sun)}
+.result p{margin:0;color:var(--muted);font-weight:700}
+.result .msg{font-family:var(--f-display);font-size:30px;font-weight:800;color:var(--ink);margin:0}
+.banner{background:var(--jade-soft);color:var(--jade);font-weight:800;border-radius:12px;padding:8px 14px;text-align:center}
+.notice{background:var(--red-soft);color:var(--red);font-weight:700;border-radius:12px;padding:8px 14px;font-size:14px;text-align:center}
+
+/* contra reloj y lluvia */
+.setup{display:flex;flex-direction:column;gap:14px;align-items:center;width:100%;max-width:520px}
+.setup label{font-weight:800}
+.name{font:inherit;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--surface2);color:var(--ink);min-height:48px;width:min(280px,100%);text-align:center}
+.name:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.seg{display:flex;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.seg button{border:none;background:var(--surface);padding:10px 16px;font-weight:800;min-height:48px;flex:1}
+.seg button[aria-pressed="true"]{background:var(--sky);color:#fff}
+.rec{width:100%;max-width:420px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rec th,.rec td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.rec th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.rec td:last-child,.rec th:last-child{text-align:right}
+.rec tr.me td{background:var(--sky-soft);font-weight:800}
+.clock{font-family:var(--f-display);font-size:42px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.match{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:640px}
+.mt{aspect-ratio:1/0.75;max-width:100%;min-width:0;border:3px solid var(--line);background:var(--surface2);border-radius:16px;display:grid;place-items:center;padding:6px;font-weight:800;transition:transform .15s,opacity .3s}
+.mt .hz{font-size:clamp(26px,5.5vw,40px);font-weight:700}
+.mt .py{font-size:clamp(15px,2.6vw,20px);color:var(--sky)}
+.mt .es{font-size:clamp(12px,2.2vw,16px);line-height:1.2}
+.mt.sel{border-color:var(--sky);background:var(--sky-soft);transform:scale(1.05)}
+.mt.bad{border-color:var(--red);background:var(--red-soft);animation:shake .4s}
+.mt.gone{opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.pen{position:absolute;color:var(--red);font-weight:800;font-size:22px;pointer-events:none;animation:up .8s ease-out forwards}
+@keyframes up{to{transform:translateY(-40px);opacity:0}}
+.medal{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:22px;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.medal.oro{background:#D99A06}.medal.plata{background:#8C99A6}.medal.bronce{background:#B0682C}
+.hud{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%;max-width:640px}
+.target{font-size:28px;font-weight:800;color:var(--sky);background:var(--sky-soft);border-radius:14px;padding:4px 18px;min-height:56px;display:flex;align-items:center;gap:8px}
+.lives{font-size:26px;color:var(--red);letter-spacing:3px}.lives .off{color:var(--line)}
+.sky{position:relative;width:100%;max-width:640px;height:min(440px,58vh);border:3px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(var(--sky-soft),var(--surface2))}
+.ground{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--jade)}
+.drop{position:absolute;top:0;width:clamp(72px,19%,110px);aspect-ratio:1;border:3px solid var(--line);background:var(--surface);border-radius:18px;display:grid;place-items:center;font-family:var(--f-zh);font-size:clamp(28px,6vw,42px);font-weight:700;box-shadow:0 4px 0 var(--line);will-change:transform}
+.drop.ok{background:var(--jade-soft);border-color:var(--jade)}.drop.no{background:var(--red-soft);border-color:var(--red)}
+.burst{position:absolute;left:50%;top:40%;pointer-events:none;color:var(--sun);font-size:26px;animation:fly 1.1s ease-out forwards}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(var(--r));opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="seal" aria-hidden="true">学</div>
+    <div class="brand">
+      <h1>Aprende Chino con Alonso Laoshi</h1>
+      <p>HSK 2 · versión 3.0 · Lecciones 1 a 5</p>
+    </div>
+    <div class="pill" title="Estrellas ganadas"><span class="s">★</span><span id="total">0 / 60</span></div>
+    <button class="toggle" id="pyToggle" aria-pressed="true">Pinyin: sí</button><button class="toggle" id="sndBtn" title="Ayuda si no se oye">🔊 ¿No se oye?</button>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Lecciones"></nav>
+
+  <section class="intro" id="intro"></section>
+
+  <details class="tip" id="tip" open>
+    <summary>Truco de gramática</summary>
+    <div id="tipBody"></div>
+  </details>
+
+  <div class="games" id="games"></div>
+
+  <section class="stage" id="stage" aria-live="polite"></section>
+</div>
+
+<script>
+const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const F=(b,p,es,o={})=>Object.assign({b,p,es},o);
+
+const REVIEW=[["飞机", "fēijī", "avión", 1], ["北京", "Běijīng", "Pekín", 1], ["打电话", "dǎ diànhuà", "llamar por teléfono", 1], ["时间", "shíjiān", "tiempo", 1], ["中文", "Zhōngwén", "chino (idioma)", 1], ["学校", "xuéxiào", "escuela", 1], ["电影", "diànyǐng", "película", 1], ["便宜", "piányi", "barato", 1], ["手机", "shǒujī", "celular", 1], ["苹果", "píngguǒ", "manzana", 1], ["学生", "xuésheng", "estudiante", 1], ["老师", "lǎoshī", "maestro", 1], ["坐", "zuò", "ir en (transporte)", 1], ["到", "dào", "llegar", 1]];
+const LESSONS=[{"id": 1, "zh": "她请我们吃了北京烤鸭", "es": "Nos invitó a comer pato laqueado", "note": "Repaso: algunas palabras del HSK1 (3.0)", "words": [["就", "jiù", "justo, precisamente; entonces"], ["给", "gěi", "a, para (a quién va la acción)"], ["让", "ràng", "dejar, pedir que"], ["接", "jiē", "recoger (a alguien)"], ["次", "cì", "vez"], ["旅游", "lǚyóu", "viajar (de paseo)"], ["帮忙", "bāngmáng", "ayudar, echar la mano"], ["不好意思", "bù hǎoyìsi", "perdón, qué pena"], ["已经", "yǐjīng", "ya"], ["那", "nà", "entonces"], ["介绍", "jièshào", "presentar, contar sobre"], ["有时", "yǒushí", "a veces"], ["懂", "dǒng", "entender"], ["意思", "yìsi", "significado, idea"], ["北京烤鸭", "Běijīng Kǎoyā", "pato laqueado de Pekín"]], "sent": [[{"b": ["你", "是", "安娜", "吧"], "p": "？", "es": "Tú eres Ana, ¿verdad?"}, {"b": ["我", "来", "接", "你"], "p": "。", "es": "Vengo por ti."}, {"b": ["我", "已经", "到", "北京", "了"], "p": "。", "es": "Ya llegué a Pekín."}, {"b": ["不好意思", "我", "不", "懂"], "p": "。", "es": "Perdón, no entiendo.", "show": "不好意思，我不懂。"}, {"b": ["这", "是", "我", "第一", "次", "来", "中国"], "p": "。", "es": "Es mi primera vez en China."}], [{"b": ["你", "是", "怎么", "来", "的"], "p": "？", "es": "¿Cómo viniste?"}, {"b": ["我", "是", "坐", "飞机", "来", "的"], "p": "。", "es": "Vine en avión."}, {"b": ["老师", "让", "我", "来", "接", "你们"], "p": "。", "es": "El maestro me pidió que viniera por ustedes."}, {"b": ["他", "请", "我们", "吃了", "北京烤鸭"], "p": "。", "es": "Nos invitó a comer pato laqueado."}, {"b": ["你", "有事", "就", "给", "我", "打电话"], "p": "。", "es": "Si necesitas algo, llámame."}], [{"b": ["我们", "不是", "来", "旅游", "的", "是", "来", "学", "中文", "的"], "p": "。", "es": "No venimos de paseo, venimos a estudiar chino.", "show": "我们不是来旅游的，是来学中文的。"}, {"b": ["妈妈", "叫", "我", "给", "她", "打", "个", "电话"], "p": "。", "es": "Mamá me pidió que le hablara por teléfono."}, {"b": ["他", "给", "我们", "介绍了", "很多", "北京的", "东西"], "p": "。", "es": "Nos contó muchas cosas de Pekín."}, {"b": ["我的", "中文", "不太好", "有时", "不懂", "他的", "意思"], "p": "。", "es": "Mi chino no es muy bueno, a veces no le entiendo.", "show": "我的中文不太好，有时不懂他的意思。"}, {"b": ["你", "明天", "有时间", "吗", "我想", "请你", "帮个忙"], "p": "？", "es": "¿Tienes tiempo mañana? Quiero pedirte un favor.", "show": "你明天有时间吗？我想请你帮个忙。"}]], "tip": [{"t": "<b>吧</b> al final de una pregunta = “¿verdad?”. Lo usas cuando casi estás seguro.", "ex": ["你是安娜吧？", "nǐ shì Ānnà ba?", "Tú eres Ana, ¿verdad?"]}, {"t": "<b>是…的</b> = para decir cuándo, dónde o cómo pasó algo. En negativo no se puede quitar el <b>是</b>.", "ex": ["我是坐飞机来的。", "wǒ shì zuò fēijī lái de.", "Vine en avión."]}, {"t": "<b>请 / 让 / 叫</b> + persona + acción = pedirle a alguien que haga algo.", "ex": ["老师让我来接你们。", "lǎoshī ràng wǒ lái jiē nǐmen.", "El maestro me pidió que viniera por ustedes."]}], "q": [{"s": "你们就是她的学生__？", "a": "吧", "o": ["吧", "吗"], "es": "Ustedes son sus alumnos, ¿verdad?", "why": "Con 就是 ya casi estás seguro: se usa 吧."}, {"s": "我是今天早上到__。", "a": "的", "o": ["的", "了"], "es": "Llegué hoy en la mañana.", "why": "Con 是 para decir cuándo pasó algo, se cierra con 的."}, {"s": "我们不__来旅游的。", "a": "是", "o": ["是", "没"], "es": "No venimos de paseo.", "why": "En 是…的 negativo se dice 不是…的."}, {"s": "王老师__我们说中文。", "a": "让", "o": ["让", "给"], "es": "La maestra Wang nos pide que hablemos chino.", "why": "Pedir que alguien haga algo: 让 + persona + acción."}]}, {"id": 2, "zh": "还是打车去北大吧", "es": "Mejor vamos en taxi a la Universidad de Pekín", "words": [["公交车", "gōngjiāochē", "camión, autobús"], ["但", "dàn", "pero"], ["车站", "chēzhàn", "parada, estación"], ["远", "yuǎn", "lejos"], ["打车", "dǎchē", "tomar un taxi"], ["还是", "háishi", "mejor (más vale)"], ["啊", "a", "¡…! (exclamación)"], ["万", "wàn", "diez mil"], ["名", "míng", "(para personas)"], ["网上", "wǎngshang", "en internet"], ["外国", "wàiguó", "extranjero"], ["间", "jiān", "(para cuartos, salones)"], ["教室", "jiàoshì", "salón de clases"], ["票", "piào", "boleto, entrada"], ["别", "bié", "no (hagas), mejor no"], ["过来", "guòlai", "venir acá"], ["北京大学", "Běijīng Dàxué", "Universidad de Pekín"]], "sent": [[{"b": ["车站", "有点儿", "远"], "p": "。", "es": "La parada está un poco lejos."}, {"b": ["我们", "打车", "去", "吧"], "p": "。", "es": "Vamos en taxi."}, {"b": ["电影票", "很", "便宜"], "p": "。", "es": "Las entradas del cine son baratas."}, {"b": ["别", "看", "手机", "了"], "p": "。", "es": "Ya no veas el celular."}, {"b": ["你", "过来", "一下"], "p": "。", "es": "Ven acá un momento."}], [{"b": ["我们", "还是", "坐", "公交车", "去", "吧"], "p": "。", "es": "Mejor vamos en camión."}, {"b": ["这儿", "有", "到学校的", "公交车", "吗"], "p": "？", "es": "¿De aquí hay camión a la escuela?"}, {"b": ["教室里", "有", "二十多个", "学生"], "p": "。", "es": "En el salón hay más de veinte alumnos."}, {"b": ["那边", "有", "一间", "大", "教室"], "p": "。", "es": "Por allá hay un salón grande."}, {"b": ["这是", "我", "在网上", "买的", "票"], "p": "。", "es": "Este es el boleto que compré en internet."}], [{"b": ["北京大学", "有", "三千多名", "外国", "学生"], "p": "。", "es": "La Universidad de Pekín tiene más de tres mil alumnos extranjeros."}, {"b": ["公交车", "很便宜", "但", "车站", "太远了"], "p": "。", "es": "El camión es barato, pero la parada está muy lejos.", "show": "公交车很便宜，但车站太远了。"}, {"b": ["今天", "下雨", "我们", "还是", "别去了"], "p": "。", "es": "Hoy llueve, mejor no vamos.", "show": "今天下雨，我们还是别去了。"}, {"b": ["这两个", "苹果", "五块多", "钱"], "p": "。", "es": "Estas dos manzanas cuestan poco más de cinco yuanes."}, {"b": ["你", "有时间", "就", "过来", "看个", "电影", "吧"], "p": "。", "es": "Si tienes tiempo, vente a ver una película."}]], "tip": [{"t": "<b>还是</b>… <b>吧</b> = mejor hagamos esto (es la opción que conviene).", "ex": ["我们还是坐公交车去吧。", "wǒmen háishi zuò gōngjiāochē qù ba.", "Mejor vamos en camión."]}, {"t": "Número + <b>多</b> = “y pico”, un poco más. Si el número es redondo (20, 3000), <b>多</b> va antes de la medida; si no, va después.", "ex": ["教室里有二十多个学生。", "jiàoshì li yǒu èrshí duō ge xuésheng.", "En el salón hay más de veinte alumnos."]}, {"t": "Una acción + <b>的</b> + cosa = describe la cosa: “el boleto que compré”.", "ex": ["这是我在网上买的票。", "zhè shì wǒ zài wǎngshang mǎi de piào.", "Este es el boleto que compré en internet."]}], "q": [{"s": "打车太贵了，我们__坐公交车吧。", "a": "还是", "o": ["还是", "或者"], "es": "El taxi es muy caro, mejor vamos en camión.", "why": "Para decir “mejor hagamos esto”: 还是…吧."}, {"s": "教室里有__学生。", "a": "二十多个", "o": ["二十多个", "二十个多"], "es": "En el salón hay más de veinte alumnos.", "why": "20 es redondo: 多 va antes de la medida 个."}, {"s": "这两个苹果__钱。", "a": "五块多", "o": ["五块多", "五多块"], "es": "Estas dos manzanas cuestan poco más de cinco yuanes.", "why": "5 no es redondo: 多 va después de la medida 块."}, {"s": "北京大学有四万多__学生。", "a": "名", "o": ["名", "间"], "es": "La Universidad de Pekín tiene más de cuarenta mil alumnos.", "why": "名 es para personas; 间 es para cuartos o salones."}]}, {"id": 3, "zh": "我想去西安旅游", "es": "Quiero ir de viaje a Xi'an", "words": [["回来", "huílái", "regresar, volver (acá)"], ["这么", "zhème", "tan, así de"], ["完", "wán", "terminar, acabar"], ["一起", "yìqǐ", "juntos"], ["出去", "chūqù", "salir"], ["洗", "xǐ", "lavar"], ["自己", "zìjǐ", "uno mismo, tú mismo"], ["拿", "ná", "tomar, agarrar"], ["手", "shǒu", "mano"], ["为什么", "wèi shénme", "¿por qué?"], ["不错", "búcuò", "nada mal, bastante bien"], ["送", "sòng", "llevar a alguien; regalar"], ["回去", "huíqù", "regresar, volver (allá)"], ["每", "měi", "cada"], ["累", "lèi", "cansado"]], "sent": [[{"b": ["今天", "回来", "这么", "晚", "啊"], "p": "！", "es": "¡Hoy regresaste muy tarde!"}, {"b": ["我", "还", "没", "想好", "呢"], "p": "。", "es": "Todavía no lo decido."}, {"b": ["你", "想", "去", "哪儿"], "p": "？", "es": "¿A dónde quieres ir?"}, {"b": ["你", "自己", "拿"], "p": "。", "es": "Agarra tú."}, {"b": ["为什么", "想", "去", "西安"], "p": "？", "es": "¿Por qué quieres ir a Xi'an?"}], [{"b": ["菜", "都", "做好", "了"], "p": "。", "es": "La comida ya está lista."}, {"b": ["我", "想", "休息", "一下"], "p": "。", "es": "Quiero descansar un momento."}, {"b": ["吃", "个", "苹果", "吧"], "p": "。", "es": "Cómete una manzana."}, {"b": ["我", "去", "洗洗", "手"], "p": "。", "es": "Voy a lavarme las manos."}, {"b": ["就", "在", "桌子", "上"], "p": "。", "es": "Están en la mesa."}], [{"b": ["我们", "找", "个", "时间", "去", "旅游", "怎么样"], "p": "？", "es": "¿Y si buscamos un tiempo para irnos de viaje?", "show": "我们找个时间去旅游，怎么样？"}, {"b": ["我", "也", "很", "想", "一起", "出去", "玩"], "p": "。", "es": "Yo también tengo muchas ganas de salir a pasear juntos."}, {"b": ["下班的时候", "没", "做完"], "p": "。", "es": "A la hora de salir no lo había terminado."}, {"b": ["我", "看了看", "网上的", "介绍"], "p": "。", "es": "Leí un poco la información en internet."}, {"b": ["他", "这个月", "每天", "都", "很", "累"], "p": "。", "es": "Este mes ha estado muy cansado todos los días."}]], "tip": [{"t": "<b>Complemento de resultado</b>: verbo + resultado (好, 完, 晚, 会, 懂…) = cómo terminó la acción. Negativo: <b>没(有)</b> + verbo + resultado, sin 了. Pregunta: …了吗？ / …了没有？ / verbo + 没 + verbo + resultado.", "ex": ["菜都做好了。", "cài dōu zuòhǎo le.", "La comida ya está lista."], "exs": [["我没吃完饭。", "wǒ méi chīwán fàn.", "No terminé de comer."], ["你吃完饭了吗？", "nǐ chīwán fàn le ma?", "¿Ya terminaste de comer?"], ["你学没学会？", "nǐ xué méi xuéhuì?", "¿Ya lo aprendiste o no?"]], "ojo": "En negativo se quita 了: 我没吃完饭 ✓, 我没吃完饭了 ✗."}, {"t": "<b>Repetir el verbo</b> (1) = hacer algo un ratito, de forma relajada o para probar. Una sílaba: <b>A(一)A</b> → 想一想. Dos sílabas: <b>ABAB</b> → 休息休息. Verbo + objeto: <b>AAB</b> → 帮帮忙.", "ex": ["那你再想一想。", "nà nǐ zài xiǎng yi xiǎng.", "Entonces piénsalo otro poco."], "exs": [["我有点儿累，现在想休息休息。", "wǒ yǒudiǎnr lèi, xiànzài xiǎng xiūxi xiūxi.", "Estoy un poco cansado, quiero descansar un rato."], ["你能过来帮帮忙吗？", "nǐ néng guòlái bāngbang máng ma?", "¿Puedes venir a echar una mano?"]]}, {"t": "<b>Repetir el verbo</b> (2), algo que ya pasó: una sílaba <b>A了A</b> → 看了看. Dos sílabas: <b>AB了一下</b> → 休息了一下. Verbo + objeto: <b>A了AB</b> → 帮了帮忙.", "ex": ["我看了看网上的介绍。", "wǒ kànle kàn wǎngshang de jièshào.", "Leí un poco la información en internet."], "exs": [["我休息了一下，现在觉得不累了。", "wǒ xiūxile yíxià, xiànzài juéde bú lèi le.", "Descansé un rato y ya no me siento cansado."], ["他昨天来帮了帮忙。", "tā zuótiān lái bāngle bāng máng.", "Ayer vino a echar una mano."]], "ojo": "Con dos sílabas no se dice 休息了休息: se dice 休息了一下."}], "q": [{"s": "小明，你穿__衣服没有？", "a": "好", "o": ["好", "完"], "es": "Xiaoming, ¿ya terminaste de vestirte?", "why": "穿好 = ya quedó puesto. Del ejercicio del libro: B contesta 我穿好了."}, {"s": "这本书你看__了吗？", "a": "懂", "o": ["懂", "好"], "es": "¿Entendiste este libro?", "why": "看懂 = leer y entender. Del ejercicio del libro: 没看懂，我有很多问题."}, {"s": "那你再想__想。", "a": "一", "o": ["一", "了"], "es": "Entonces piénsalo otro poco.", "why": "Para algo que todavía no pasa: A一A (想一想)."}, {"s": "我看__看网上的介绍。", "a": "了", "o": ["了", "一"], "es": "Leí un poco la información en internet.", "why": "Para algo que ya pasó: A了A (看了看)."}, {"s": "我有点儿事，出去__一下。", "a": "了", "o": ["了", "一"], "es": "Tenía algo que hacer y salí un momento.", "why": "Ya pasó y el verbo es de dos sílabas: AB了一下 (出去了一下)."}]}, {"id": 4, "zh": "你穿红色的很好看", "es": "Te ves muy bien de rojo", "words": [["过", "guo", "(ya lo hice alguna vez)"], ["商场", "shāngchǎng", "centro comercial, tienda departamental"], ["进去", "jìnqù", "entrar"], ["条", "tiáo", "(medida para pantalones, cosas largas)"], ["裤子", "kùzi", "pantalón"], ["白色", "báisè", "blanco"], ["因为", "yīnwèi", "porque"], ["试", "shì", "probar, probarse"], ["红色", "hóngsè", "rojo"], ["所以", "suǒyǐ", "por eso, así que"], ["书包", "shūbāo", "mochila"], ["过去", "guòqù", "ir para allá, pasar"], ["绿色", "lǜsè", "verde"], ["黑色", "hēisè", "negro"], ["更", "gèng", "más, todavía más"], ["颜色", "yánsè", "color"]], "sent": [[{"b": ["我们", "进去", "看看", "吧"], "p": "。", "es": "Entremos a ver."}, {"b": ["我", "想", "买", "条", "裤子"], "p": "。", "es": "Quiero comprar un pantalón."}, {"b": ["这", "是", "新开的"], "p": "。", "es": "Es nuevo (lo acaban de abrir)."}, {"b": ["绿色的", "吧"], "p": "。", "es": "La verde."}, {"b": ["我", "喜欢", "白色"], "p": "。", "es": "Me gusta el blanco."}], [{"b": ["我们", "来过", "这家", "商场", "吗"], "p": "？", "es": "¿Ya habíamos venido a este centro comercial?"}, {"b": ["我", "没", "穿过", "红色的"], "p": "。", "es": "Nunca me he puesto rojo."}, {"b": ["你", "试试", "那条", "红色的", "吧"], "p": "。", "es": "Pruébate ese rojo."}, {"b": ["那边", "卖", "书包"], "p": "。", "es": "Allá venden mochilas."}, {"b": ["这么", "多", "漂亮的", "书包"], "p": "！", "es": "¡Cuántas mochilas bonitas!"}], [{"b": ["我", "也", "觉得", "绿色的", "更", "好看"], "p": "。", "es": "Yo también creo que la verde se ve mejor."}, {"b": ["妈妈", "我", "想", "买", "个", "新", "书包"], "p": "。", "es": "Mamá, quiero comprar una mochila nueva.", "show": "妈妈，我想买个新书包。"}, {"b": ["因为", "是", "新开的", "所以", "东西", "很", "便宜"], "p": "。", "es": "Como es nuevo, las cosas están baratas.", "show": "因为是新开的，所以东西很便宜。"}, {"b": ["商场", "里的", "衣服", "颜色", "很", "多"], "p": "。", "es": "La ropa del centro comercial tiene muchos colores."}, {"b": ["我", "穿", "红色的", "也", "很", "好看"], "p": "。", "es": "De rojo también me veo muy bien."}]], "tip": [{"t": "<b>过</b> después del verbo = ya lo has hecho alguna vez (en el pasado). Negativo: <b>没(有)</b> + verbo + 过. Pregunta: …吗？ / …没有？ / verbo + 没 + verbo + 过.", "ex": ["她去过中国。", "tā qùguo Zhōngguó.", "Ella ya ha ido a China."], "exs": [["她没去过中国。", "tā méi qùguo Zhōngguó.", "Ella nunca ha ido a China."], ["我们来过这家商场吗？", "wǒmen láiguo zhè jiā shāngchǎng ma?", "¿Ya habíamos venido a este centro comercial?"], ["你看没看过那个电影？", "nǐ kàn méi kànguo nàge diànyǐng?", "¿Ya viste esa película o no?"]], "ojo": "Con 过 en negativo se queda el 过: 没去过 ✓."}, {"t": "<b>因为…，所以…</b> = como…, por eso… Se pueden usar los dos juntos o solo uno.", "ex": ["就是因为没穿过，所以要试试啊！", "jiù shì yīnwèi méi chuānguo, suǒyǐ yào shìshi a!", "¡Justo porque nunca te lo has puesto, tienes que probártelo!"], "exs": [["因为我生病了，今天没去上班。", "yīnwèi wǒ shēngbìng le, jīntiān méi qù shàngbān.", "Como me enfermé, hoy no fui a trabajar."], ["我没去过他家，所以让他来车站接我。", "wǒ méi qùguo tā jiā, suǒyǐ ràng tā lái chēzhàn jiē wǒ.", "Nunca he ido a su casa, así que le pedí que fuera por mí a la estación."]]}, {"t": "Palabra + <b>的</b> = “el/la de…”. Sirve para no repetir la cosa: 红色的 = la roja, 买的 = lo que compré.", "ex": ["红色的、绿色的、黑色的，你想买哪个？", "hóngsè de, lǜsè de, hēisè de, nǐ xiǎng mǎi nǎge?", "Roja, verde, negra… ¿cuál quieres?"], "exs": [["这个面包是爸爸买的，妈妈买的在那儿。", "zhège miànbāo shì bàba mǎi de, māma mǎi de zài nàr.", "Este pan lo compró papá; el que compró mamá está allá."], ["这件衣服太贵了，还是买那件便宜的吧。", "zhè jiàn yīfu tài guì le, háishi mǎi nà jiàn piányi de ba.", "Esta ropa es muy cara, mejor compra la barata."]]}], "q": [{"s": "我看见老师在教室里，你__找她吧。", "a": "进去", "o": ["进去", "过去"], "es": "Vi a la maestra en el salón, entra a buscarla.", "why": "进去 = entrar. Del ejercicio del libro."}, {"s": "你已经有一__黑色的裤子了，别买了。", "a": "条", "o": ["条", "个"], "es": "Ya tienes un pantalón negro, ya no compres.", "why": "Para pantalones la medida es 条. Del ejercicio del libro."}, {"s": "我没穿__红色的裤子。", "a": "过", "o": ["过", "了"], "es": "Nunca me he puesto un pantalón rojo.", "why": "没 + verbo + 过 = nunca lo he hecho."}, {"s": "因为是新开的，__这几天东西很便宜。", "a": "所以", "o": ["所以", "因为"], "es": "Como es nuevo, estos días las cosas están baratas.", "why": "因为… va con 所以…: causa → resultado."}, {"s": "我觉得绿色的__好看。", "a": "更", "o": ["更", "很多"], "es": "Creo que la verde se ve mejor.", "why": "更 + cómo es = más… que lo otro."}]}, {"id": 5, "zh": "第一次去中国朋友家", "es": "La primera vez en casa de amigos chinos", "words": [["快", "kuài", "rápido; apúrate"], ["下来", "xiàlái", "bajar (hacia acá)"], ["上来", "shànglái", "subir (hacia acá)"], ["上去", "shàngqù", "subir (hacia allá)"], ["下面", "xiàmiàn", "abajo"], ["等", "děng", "esperar"], ["一会儿", "yíhuìr", "un ratito, en un momento"], ["下去", "xiàqù", "bajar (hacia allá)"], ["进来", "jìnlái", "entrar (hacia acá)"], ["爷爷", "yéye", "abuelo"], ["奶奶", "nǎinai", "abuela"], ["礼物", "lǐwù", "regalo"], ["准备", "zhǔnbèi", "preparar"], ["奶茶", "nǎichá", "té con leche (bubble tea)"], ["跟", "gēn", "con"], ["走", "zǒu", "caminar, irse"], ["酒店", "jiǔdiàn", "hotel"]], "sent": [[{"b": ["你", "上来", "吧"], "p": "。", "es": "Sube tú."}, {"b": ["你", "快", "点儿", "吧"], "p": "。", "es": "Apúrate."}, {"b": ["你们", "快", "进来"], "p": "！", "es": "¡Pasen!"}, {"b": ["我们", "吃饭", "吧"], "p": "。", "es": "Vamos a comer."}, {"b": ["你们", "多", "吃", "点儿"], "p": "。", "es": "Coman mucho."}], [{"b": ["那", "我", "一会儿", "就", "下去"], "p": "。", "es": "Entonces bajo en un momento."}, {"b": ["这", "是", "送", "你们的", "礼物"], "p": "。", "es": "Esto es un regalo para ustedes."}, {"b": ["都", "12点", "了"], "p": "！", "es": "¡Ya son las 12!"}, {"b": ["奶茶", "是", "爷爷", "买的"], "p": "。", "es": "El té con leche lo compró el abuelo."}, {"b": ["都", "是", "我", "自己", "做的"], "p": "。", "es": "Todo lo hice yo."}], [{"b": ["我", "不", "上去", "了", "就", "在", "下面", "等", "你"], "p": "。", "es": "No voy a subir, te espero aquí abajo.", "show": "我不上去了，就在下面等你。"}, {"b": ["这", "是", "给", "孩子们", "准备的", "礼物"], "p": "。", "es": "Este es el regalo que preparamos para los niños."}, {"b": ["我", "还", "没", "喝过", "这么", "好喝的", "奶茶"], "p": "。", "es": "Nunca había tomado un té con leche tan rico."}, {"b": ["吃完饭", "你们", "可以", "跟", "我", "去", "看看"], "p": "。", "es": "Después de comer pueden venir conmigo a verlo.", "show": "吃完饭你们可以跟我去看看。"}, {"b": ["我们", "吃完饭", "是", "走回", "酒店的"], "p": "。", "es": "Después de comer regresamos caminando al hotel."}]], "tip": [{"t": "<b>Verbo + 来 / 去</b> = hacia dónde va la acción. <b>来</b> = hacia donde estoy yo; <b>去</b> = lejos de mí. Se usa mucho con 上, 下, 进, 出, 回, 过: 上来, 下去, 进来…", "ex": ["我不上去了，就在下面等你。", "wǒ bú shàngqù le, jiù zài xiàmiàn děng nǐ.", "No voy a subir, te espero aquí abajo."], "exs": [["我在外边呢，你出来吧。", "wǒ zài wàibian ne, nǐ chūlái ba.", "Estoy afuera, sal."], ["她拿来一本中文书。", "tā nálái yì běn Zhōngwén shū.", "Ella trajo un libro en chino."]], "ojo": "Si yo estoy abajo y tú arriba, te digo 下来 (baja hacia mí), no 下去."}, {"t": "<b>Verbo + 来/去 + lugar</b>: el lugar va <b>antes</b> de 来/去 (进教室来). Una cosa puede ir antes o después (拿礼物来 / 送来了一本书). Con 回, 出…: verbo + 回/出 + cosa (买回了很多水果).", "ex": ["上课了，你们快进教室来吧。", "shàngkè le, nǐmen kuài jìn jiàoshì lái ba.", "Ya empezó la clase, entren rápido al salón."], "exs": [["你们太客气了，还拿这么多礼物来！", "nǐmen tài kèqi le, hái ná zhème duō lǐwù lái!", "¡Qué amables, no se hubieran molestado con tantos regalos!"], ["爸爸今天买回了很多水果。", "bàba jīntiān mǎihuíle hěn duō shuǐguǒ.", "Hoy papá trajo mucha fruta."]], "ojo": "Con lugar: 进教室来 ✓, 进来教室 ✗."}, {"t": "<b>都…了</b> = “ya…” (ya es tarde, ya pasó). Suena a énfasis o a que algo ya es demasiado.", "ex": ["都12点了，我们吃饭吧。", "dōu shí'èr diǎn le, wǒmen chī fàn ba.", "Ya son las 12, vamos a comer."], "exs": [["都8点半了，你还不起床吗？", "dōu bā diǎn bàn le, nǐ hái bù qǐchuáng ma?", "¡Ya son las 8 y media! ¿Todavía no te levantas?"], ["我都去过北京了，不想再去了。", "wǒ dōu qùguo Běijīng le, bù xiǎng zài qù le.", "Ya fui a Pekín, no quiero ir otra vez."]]}], "q": [{"s": "这就是我家，__看看吧。", "a": "进来", "o": ["进来", "进去"], "es": "Esta es mi casa, pasa a verla.", "why": "Yo estoy adentro y te invito a entrar hacia mí: 进来. Del ejercicio del libro."}, {"s": "喂！你什么时候__？我们都在下面等你呢。", "a": "下来", "o": ["下来", "下去"], "es": "¡Oye! ¿Cuándo bajas? Todos te esperamos abajo.", "why": "Los que hablan están abajo: bajar hacia ellos es 下来. Del ejercicio del libro."}, {"s": "__12点了，我们吃饭吧。", "a": "都", "o": ["都", "也"], "es": "Ya son las 12, vamos a comer.", "why": "都…了 = ya (es tarde)."}, {"s": "上课了，你们快进教室__吧。", "a": "来", "o": ["来", "去"], "es": "Ya empezó la clase, entren rápido al salón.", "why": "El maestro está en el salón: hacia él es 来. El lugar va antes de 来."}, {"s": "吃完饭你们可以__我去看看。", "a": "跟", "o": ["跟", "给"], "es": "Después de comer pueden venir conmigo a verlo.", "why": "跟 + persona = con alguien."}]}];
+const EXTRA={"你": "nǐ", "是": "shì", "安娜": "Ānnà", "吧": "ba", "我": "wǒ", "来": "lái", "接": "jiē", "已经": "yǐjīng", "到": "dào", "北京": "Běijīng", "了": "le", "不好意思": "bù hǎoyìsi", "不": "bù", "懂": "dǒng", "这": "zhè", "第一": "dì-yī", "次": "cì", "中国": "Zhōngguó", "怎么": "zěnme", "的": "de", "坐": "zuò", "飞机": "fēijī", "老师": "lǎoshī", "让": "ràng", "你们": "nǐmen", "他": "tā", "请": "qǐng", "我们": "wǒmen", "吃了": "chī le", "北京烤鸭": "Běijīng Kǎoyā", "有事": "yǒu shì", "就": "jiù", "给": "gěi", "打电话": "dǎ diànhuà", "不是": "bú shì", "旅游": "lǚyóu", "学": "xué", "中文": "Zhōngwén", "妈妈": "māma", "叫": "jiào", "她": "tā", "打": "dǎ", "个": "ge", "电话": "diànhuà", "介绍了": "jièshào le", "很多": "hěn duō", "北京的": "Běijīng de", "东西": "dōngxi", "我的": "wǒ de", "不太好": "bú tài hǎo", "有时": "yǒushí", "不懂": "bù dǒng", "他的": "tā de", "意思": "yìsi", "明天": "míngtiān", "有时间": "yǒu shíjiān", "吗": "ma", "我想": "wǒ xiǎng", "请你": "qǐng nǐ", "帮个忙": "bāng ge máng", "车站": "chēzhàn", "有点儿": "yǒudiǎnr", "远": "yuǎn", "打车": "dǎchē", "去": "qù", "电影票": "diànyǐngpiào", "很": "hěn", "便宜": "piányi", "别": "bié", "看": "kàn", "手机": "shǒujī", "过来": "guòlai", "一下": "yíxià", "还是": "háishi", "公交车": "gōngjiāochē", "这儿": "zhèr", "有": "yǒu", "到学校的": "dào xuéxiào de", "教室里": "jiàoshì li", "二十多个": "èrshí duō ge", "学生": "xuésheng", "那边": "nàbiān", "一间": "yì jiān", "大": "dà", "教室": "jiàoshì", "这是": "zhè shì", "在网上": "zài wǎngshang", "买的": "mǎi de", "票": "piào", "北京大学": "Běijīng Dàxué", "三千多名": "sānqiān duō míng", "外国": "wàiguó", "很便宜": "hěn piányi", "但": "dàn", "太远了": "tài yuǎn le", "今天": "jīntiān", "下雨": "xià yǔ", "别去了": "bié qù le", "这两个": "zhè liǎng ge", "苹果": "píngguǒ", "五块多": "wǔ kuài duō", "钱": "qián", "看个": "kàn ge", "电影": "diànyǐng", "没": "méi", "或者": "huòzhě", "二十个多": "èrshí ge duō", "五多块": "wǔ duō kuài", "名": "míng", "间": "jiān", "回来": "huílái", "这么": "zhème", "晚": "wǎn", "啊": "a", "还": "hái", "想好": "xiǎnghǎo", "呢": "ne", "想": "xiǎng", "哪儿": "nǎr", "自己": "zìjǐ", "拿": "ná", "为什么": "wèi shénme", "西安": "Xī'ān", "菜": "cài", "都": "dōu", "做好": "zuòhǎo", "休息": "xiūxi", "吃": "chī", "洗洗": "xǐxi", "手": "shǒu", "在": "zài", "桌子": "zhuōzi", "上": "shàng", "找": "zhǎo", "时间": "shíjiān", "怎么样": "zěnmeyàng", "也": "yě", "一起": "yìqǐ", "出去": "chūqù", "玩": "wán", "下班的时候": "xiàbān de shíhou", "做完": "zuòwán", "看了看": "kànle kàn", "网上的": "wǎngshang de", "介绍": "jièshào", "这个月": "zhège yuè", "每天": "měitiān", "累": "lèi", "好": "hǎo", "完": "wán", "一": "yī", "进去": "jìnqù", "看看": "kànkan", "买": "mǎi", "条": "tiáo", "裤子": "kùzi", "新开的": "xīn kāi de", "绿色的": "lǜsè de", "喜欢": "xǐhuan", "白色": "báisè", "来过": "láiguo", "这家": "zhè jiā", "商场": "shāngchǎng", "穿过": "chuānguo", "红色的": "hóngsè de", "试试": "shìshi", "那条": "nà tiáo", "卖": "mài", "书包": "shūbāo", "多": "duō", "漂亮的": "piàoliang de", "觉得": "juéde", "更": "gèng", "好看": "hǎokàn", "新": "xīn", "因为": "yīnwèi", "所以": "suǒyǐ", "里的": "lǐ de", "衣服": "yīfu", "颜色": "yánsè", "穿": "chuān", "过去": "guòqù", "过": "guo", "上来": "shànglái", "快": "kuài", "点儿": "diǎnr", "进来": "jìnlái", "吃饭": "chīfàn", "那": "nà", "一会儿": "yíhuìr", "下去": "xiàqù", "送": "sòng", "你们的": "nǐmen de", "礼物": "lǐwù", "12点": "shí'èr diǎn", "奶茶": "nǎichá", "爷爷": "yéye", "做的": "zuò de", "上去": "shàngqù", "下面": "xiàmiàn", "等": "děng", "孩子们": "háizimen", "准备的": "zhǔnbèi de", "喝过": "hēguo", "好喝的": "hǎohē de", "吃完饭": "chīwán fàn", "可以": "kěyǐ", "跟": "gēn", "走回": "zǒuhuí", "酒店的": "jiǔdiàn de", "下来": "xiàlái"};
+const EXTRA2={};
+const DICT={};[...REVIEW,...LESSONS.flatMap(l=>l.words)].forEach(w=>{DICT[w[0]]=w[1]});Object.assign(DICT,EXTRA2,EXTRA);
+const pyOf=t=>DICT[t]||[...t].map(c=>DICT[c]||'').join(' ');
+
+const GAMES=[{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Palabras parecidas'}];
+
+const prevWords=l=>{const p=LESSONS.slice(0,LESSONS.indexOf(l)).flatMap(x=>x.words);return p.length?p:REVIEW};
+const eLevelCount=l=>Math.ceil(l.words.length/8);
+const levelCount=(l,k)=>k==='e'?eLevelCount(l):k==='a'?l.sent.length:1;
+const lessonMax=l=>18+3*eLevelCount(l)+3*l.sent.length;
+
+/* ---------- guardado ---------- */
+let S={stars:{},lesson:1,py:true,rec:{},lbest:{},name:'',cmode:'py',lmode:'py'};
+try{const r=localStorage.getItem('chinoDivertidoHSK2v3');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem('chinoDivertidoHSK2v3',JSON.stringify(S))}catch(e){}}
+function st(id){const s=S.stars[id]||(S.stars[id]={});['t','m','c','l','z','q'].forEach(k=>{if(typeof s[k]!=='number')s[k]=0});['e','a'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s}
+const sum=a=>a.reduce((x,y)=>x+(y||0),0);
+const lessonStars=id=>{const s=st(id);return s.t+s.m+s.c+s.l+s.z+s.q+sum(s.e)+sum(s.a)};
+const lvStars=(k,i)=>st(cur.id)[k][i]||0;
+const lvOpen=(k,i)=>i===0||lvStars(k,i-1)>=2;
+function defaultLevel(k){const n=levelCount(cur,k);let last=0;for(let i=0;i<n;i++){if(!lvOpen(k,i))break;last=i;if(lvStars(k,i)<3)return i}return last}
+
+/* ---------- voz ---------- */
+let zhVoice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- ayuda de sonido ---------- */
+const IN_APP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger/i.test(navigator.userAgent||'');
+function soundHelp(){
+  let d=document.getElementById('sndBox');if(d){d.remove();return}
+  const ok='speechSynthesis' in window;
+  const stt=!ok?'⚠️ Este navegador no tiene voz. Ábrelo en Chrome o Safari.':IN_APP?'⚠️ Abriste el link dentro de otra app (WhatsApp, Facebook…). Ahí a veces no suena: ábrelo en Chrome o Safari.':!zhVoice?'⚠️ Tu celular no tiene la voz en chino instalada.':`✅ Tu celular sí tiene voz en chino.`;
+  d=document.createElement('div');d.id='sndBox';
+  d.innerHTML=`<div class="sndIn" role="dialog" aria-label="Ayuda de sonido"><h3 style="margin:0 0 8px">🔊 ¿No se escucha la voz?</h3><p><b>${stt}</b></p>
+  <ol style="padding-left:20px;margin:8px 0">
+  <li>Sube el volumen. En <b>iPhone</b> quita el <b>modo silencio</b> (el botoncito del costado).</li>
+  <li>Si lo abriste desde <b>WhatsApp, Facebook o Instagram</b>, toca el menú (⋮ o ···) y elige <b>"Abrir en el navegador"</b> (Chrome o Safari).</li>
+  <li><b>Android:</b> Ajustes → busca <b>"Texto a voz"</b> → Motor de Google → <b>Instalar datos de voz</b> → <b>Chino (Mandarín)</b>. Luego cierra y abre otra vez el link.</li>
+  <li><b>iPhone / iPad:</b> Ajustes → Accesibilidad → Contenido leído → Voces → <b>Chino</b> → descarga una voz.</li>
+  </ol>
+  <div class="row" style="justify-content:flex-start"><button class="btn primary" id="sndTest">Probar: 你好</button><button class="btn" id="sndClose">Cerrar</button></div></div>`;
+  document.body.appendChild(d);
+  d.onclick=e=>{if(e.target===d||e.target.id==='sndClose')d.remove();if(e.target.id==='sndTest'){pickVoice();say('你好')}};
+}
+(function(){const st=document.createElement('style');st.textContent='#sndBox{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:999;padding:16px}#sndBox .sndIn{background:var(--surface,#fff);color:var(--ink,#222);max-width:460px;width:100%;border-radius:18px;padding:18px 20px;max-height:90vh;overflow:auto;line-height:1.45}#sndBox li{margin:6px 0}';document.head.appendChild(st)})();
+setTimeout(()=>{let shown=false;try{shown=sessionStorage.getItem('sndShown')==='1'}catch(e){}
+  if(shown)return;if(!('speechSynthesis' in window)||!zhVoice||IN_APP){try{sessionStorage.setItem('sndShown','1')}catch(e){}soundHelp()}},2500);
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=p=>p.toLowerCase().replace(/[\s’'-]/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const starsHtml=n=>[0,1,2].map(i=>`<span class="${i<n?'on':'off'}">★</span>`).join('');
+function pickUnique(list,n){const out=[],py=new Set(),es=new Set();
+  for(const w of shuffle(list).concat(shuffle(REVIEW))){if(out.length>=n)break;const a=norm(w[1]),b=w[2];if(py.has(a)||es.has(b)||out.some(x=>x[0]===w[0]))continue;py.add(a);es.add(b);out.push(w)}return out}
+
+let cur=LESSONS.find(l=>l.id===S.lesson)||LESSONS[0];
+let game='t',level=0,cleanup=null;
+const stage=$('#stage');
+function stopActive(){if(cleanup){try{cleanup()}catch(e){}cleanup=null}}
+
+/* ---------- interfaz ---------- */
+function renderHeader(){
+  const tot=LESSONS.reduce((a,l)=>a+lessonStars(l.id),0),max=LESSONS.reduce((a,l)=>a+lessonMax(l),0);
+  $('#total').textContent=`${tot} / ${max}`;
+  const b=$('#pyToggle');b.setAttribute('aria-pressed',S.py);b.textContent='Pinyin: '+(S.py?'sí':'no');
+}
+function renderTabs(){
+  $('#tabs').innerHTML=LESSONS.map(l=>`<button class="tab" role="tab" aria-selected="${l.id===cur.id}" data-l="${l.id}"><small>Lección ${l.id}</small><span class="zh">${l.zh}</span><span class="bar"><i style="width:${lessonStars(l.id)/lessonMax(l)*100}%"></i></span></button>`).join('');
+}
+function renderIntro(){
+  const n=lessonStars(cur.id),m=lessonMax(cur);
+  $('#intro').innerHTML=`<div><h2 class="zh">${cur.zh}</h2><p class="es">${cur.es} · ${cur.words.length} palabras</p>${cur.note?`<span class="note">${cur.note}</span>`:''}</div>
+  <div class="big-prog"><div class="lbl"><span>Avance de la lección</span><span>${n} / ${m} ★</span></div><div class="bar"><i style="width:${n/m*100}%"></i></div></div>`;
+  $('#tipBody').innerHTML='<ul class="tip-list">'+cur.tip.map(t=>`<li><p>${t.t}</p><div class="ex"><span class="zh">${t.ex[0]}</span>${S.py?`<span class="py">${t.ex[1]}</span>`:''}<span class="t">${t.ex[2]}</span><button class="btn" data-say="${esc(t.ex[0])}" aria-label="Escuchar">${SPK}</button></div></li>`).join('')+'</ul>';
+}
+function renderGames(){
+  const s=st(cur.id);
+  $('#games').innerHTML=GAMES.map(g=>{
+    const n=levelCount(cur,g.k);
+    const tail=(g.k==='e'||g.k==='a')?`<span class="tot"><span class="s">★</span> ${sum(s[g.k])} / ${n*3} · ${n} niveles</span>`:`<span class="st">${starsHtml(s[g.k])}</span>${g.k==='m'&&s.mt?`<span class="tot">${s.mt} ★ jugando</span>`:''}`;
+    return `<button class="game" aria-pressed="${g.k===game}" data-g="${g.k}"><span class="ic">${g.ic}</span><span><b>${g.name}</b><span class="d">${g.d}</span>${tail}</span></button>`}).join('');
+}
+function renderAll(){renderHeader();renderTabs();renderIntro();renderGames()}
+function award(k,n,lv){const s=st(cur.id);
+  if(k==='e'||k==='a'){if(n>(s[k][lv]||0))s[k][lv]=n}else if(n>s[k])s[k]=n;
+  save();renderHeader();renderTabs();renderIntro();renderGames()}
+
+function levelsBar(k){
+  const n=levelCount(cur,k);
+  return `<div class="levels">${Array.from({length:n},(_,i)=>{const open=lvOpen(k,i);
+    return `<button class="lv" data-lv="${i}" aria-pressed="${i===level}" ${open?'':'disabled'}><b>Nivel ${i+1}</b>${open?`<span class="st">${starsHtml(lvStars(k,i))}</span>`:'<span class="lock">Bloqueado</span>'}</button>`}).join('')}</div>`;
+}
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<14;i++){const e=document.createElement('span');e.className='burst';e.textContent='★';
+    const a=Math.random()*Math.PI*2,r=120+Math.random()*140;
+    e.style.setProperty('--x',Math.cos(a)*r+'px');e.style.setProperty('--y',Math.sin(a)*r+'px');e.style.setProperty('--r',(Math.random()*360)+'deg');
+    stage.appendChild(e);setTimeout(()=>e.remove(),1200)}
+}
+const voiceNote=()=>('speechSynthesis' in window)?'':'<div class="notice">Este navegador no tiene voz. Prueba con Chrome o Edge.</div>';
+const msgFor=n=>n===3?'¡Excelente! 太棒了！':n===2?'¡Muy bien! 很好！':'¡Buen intento! 加油！';
+
+function finish(k,ratio,detail){
+  const n=ratio>=.85?3:ratio>=.6?2:1;
+  award(k,n,level);celebrate();
+  let extra='',nextBtn=`<button class="btn" data-next>Siguiente juego →</button>`;
+  const total=levelCount(cur,k);
+  if(level+1<total){
+    if(lvOpen(k,level+1)){extra=`<p>¡Abriste el nivel ${level+2}!</p>`;nextBtn=`<button class="btn go" data-nextlv>Nivel ${level+2} →</button>`}
+    else extra=`<p>Saca 2 estrellas para abrir el nivel ${level+2}.</p>`;
+  }else if(n>=2)extra='<p>¡Terminaste todos los niveles de esta lección!</p>';
+  stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>Nivel ${level+1} · ${detail}</p>${extra}
+  <div class="row"><button class="btn primary" data-again>Jugar otra vez</button>${nextBtn}</div></div>`;
+}
+
+/* ---------- tarjetas ---------- */
+function gTarjetas(){
+  let deck=cur.words.slice(),i=0,flip=false,seen=new Set([0]),done=st(cur.id).t>=3;
+  function draw(){
+    const w=deck[i];
+    stage.innerHTML=`<h3>Tarjetas</h3><p class="sub">Toca la tarjeta para voltearla y escuchar.</p>${voiceNote()}
+    <button class="flash ${flip?'flip':''}" id="fc" aria-label="Voltear tarjeta"><span class="in">
+      <span class="face front"><span class="hz">${w[0]}</span><span class="hint">Toca para voltear</span></span>
+      <span class="face back"><span class="hz">${w[0]}</span><span class="py">${w[1]}</span><span class="es">${w[2]}</span></span></span></button>
+    <div class="row"><button class="btn" id="prev" aria-label="Anterior">←</button><span class="count">${i+1} / ${deck.length}</span><button class="btn" id="next" aria-label="Siguiente">→</button></div>
+    <div class="row"><button class="btn" id="sp">${SPK} Escuchar</button><button class="btn" id="mix">Revolver</button></div>
+    ${done?'<div class="banner">¡Ya viste todas! ★★★</div>':`<p class="sub" style="margin:0">Vistas: ${seen.size} de ${deck.length}</p>`}`;
+    $('#fc').onclick=()=>{flip=!flip;$('#fc').classList.toggle('flip',flip);if(flip)say(w[0])};
+    $('#sp').onclick=()=>say(w[0]);
+    $('#prev').onclick=()=>go(-1);$('#next').onclick=()=>go(1);
+    $('#mix').onclick=()=>{deck=shuffle(deck);i=0;flip=false;seen=new Set([0]);draw()};
+  }
+  function go(d){i=(i+d+deck.length)%deck.length;flip=false;seen.add(i);
+    if(!done&&seen.size===deck.length){done=true;award('t',3);celebrate()}draw()}
+  draw();
+}
+
+/* ---------- memorama 6×4 ---------- */
+function gMemorama(){
+  const pick=pickUnique(cur.words,12);
+  const P=pick.length;
+  let cards=shuffle(pick.flatMap((w,i)=>[{p:i,type:'hz',w},{p:i,type:'es',w}]));
+  let open=[],lock=false,errs=0,pairs=0;const seen=new Set();
+  const mate=i=>cards.findIndex((c,j)=>j!==i&&c.p===cards[i].p);
+  stage.innerHTML=`<h3>Memorama</h3><p class="sub">Encuentra cada carácter con su significado. ${P} parejas.</p>
+  <p class="sub" style="margin-top:-4px">Fallar con cartas nuevas <b>no cuenta</b>. Solo cuenta si ya habías visto la pareja. <b>★★★</b> con 8 errores o menos · <b>★★</b> hasta 10 · siempre ganas <b>★</b></p>
+  <div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}"><span class="back">学</span></button>`).join('')}</div>
+  <div class="row"><span class="count" id="tries">Errores: 0</span><span class="count" id="pairs">Parejas: 0 / ${P}</span></div>`;
+  const els=[...stage.querySelectorAll('.mc')];
+  function face(i){const c=cards[i];return c.type==='hz'?`<span><span class="hz">${c.w[0]}</span>${S.py?`<span class="py">${c.w[1]}</span>`:''}</span>`:`<span class="es">${c.w[2]}</span>`}
+  els.forEach((el,i)=>el.onclick=()=>{
+    if(lock||el.classList.contains('open')||el.classList.contains('done'))return;
+    el.classList.add('open');el.innerHTML=face(i);if(cards[i].type==='hz')say(cards[i].w[0]);
+    open.push(i);
+    if(open.length===2){
+      const [a,b]=open;open=[];
+      if(cards[a].p===cards[b].p&&cards[a].type!==cards[b].type){
+        [a,b].forEach(k=>els[k].classList.add('done','open'));
+        say(cards[a].w[0]);pairs++;$('#pairs').textContent=`Parejas: ${pairs} / ${P}`;
+        if(pairs===P)setTimeout(()=>{const s=errs<=8?3:errs<=10?2:1;const ss=st(cur.id);ss.mt=(ss.mt||0)+s;award('m',s);celebrate();
+          const hint=s===3?'¡Perfecto!':`Con ${s===2?'8':'10'} errores o menos sacas ${s===2?'★★★':'★★'}.`;
+          stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(s)}</div><p class="msg">${msgFor(s)}</p><p>Ganaste <b>${s} ★</b> en esta ronda (${errs} ${errs===1?'error':'errores'}). ${hint}</p><p>Llevas <b>${ss.mt} ★</b> jugando memorama en esta lección.</p><div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`},700);
+      }else{
+        if(seen.has(mate(a))||(seen.has(a)&&seen.has(b))){errs++;$('#tries').textContent='Errores: '+errs}
+        lock=true;[a,b].forEach(k=>els[k].classList.add('bad'));
+        setTimeout(()=>{[a,b].forEach(k=>{els[k].classList.remove('open','bad');els[k].innerHTML='<span class="back">学</span>'});lock=false},1000)}
+      seen.add(a);seen.add(b);
+    }
+  });
+}
+
+/* ---------- escucha y elige ---------- */
+function escuchaRounds(lv){
+  const fresh=cur.words.slice(lv*8,lv*8+8);
+  if(lv===0)return shuffle(fresh);
+  const need=Math.max(8,fresh.length+2)-fresh.length;
+  const have=new Set(fresh.map(w=>w[0]));
+  return shuffle(fresh.concat(shuffle(prevWords(cur).filter(w=>!have.has(w[0]))).slice(0,need)));
+}
+function gEscucha(){
+  const rounds=escuchaRounds(level);
+  const pool=cur.words.concat(rounds.filter(w=>!cur.words.includes(w)));
+  let r=0,ok=0;
+  function draw(){
+    const w=rounds[r];
+    const dis=shuffle(pool.filter(x=>x[0]!==w[0]&&norm(x[1])!==norm(w[1]))).slice(0,3);
+    const opts=shuffle([w,...dis]);let answered=false;
+    const isRev=!cur.words.includes(w);
+    stage.innerHTML=`<h3>Escucha y elige</h3>${levelsBar('e')}<p class="sub" style="margin:0">Toca el botón rojo y escoge la palabra que oíste.</p>${voiceNote()}
+    <button class="play" id="play" aria-label="Escuchar palabra">${SPK}</button>
+    ${isRev?'<span class="note" style="margin:-6px 0 0">Repaso de otra lección</span>':''}
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz">${o[0]}</span></button>`).join('')}</div>
+    <div class="row"><span class="count">${r+1} / ${rounds.length}</span><span class="count">Aciertos: ${ok}</span></div>
+    <div class="row" id="nx"></div>`;
+    $('#play').onclick=()=>say(w[0]);
+    setTimeout(()=>say(w[0]),250);
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(answered)return;answered=true;
+      const o=opts[+b.dataset.i];const right=o[0]===w[0];if(right)ok++;
+      stage.querySelectorAll('.opt').forEach((x,i)=>{const oo=opts[i];x.innerHTML=`<span class="hz">${oo[0]}</span><span class="py">${oo[1]}</span><span class="es">${oo[2]}</span>`;if(oo[0]===w[0])x.classList.add('ok')});
+      if(!right)b.classList.add('no');else celebrate();
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<rounds.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<rounds.length)draw();else finish('e',ok/rounds.length,`Acertaste ${ok} de ${rounds.length}.`)};
+    });
+  }
+  draw();
+}
+
+/* ---------- arma la frase ---------- */
+function gArma(){
+  const rounds=shuffle(cur.sent[level]);let r=0,firstOk=0;
+  function draw(){
+    const s=rounds[r],target=s.b.join(''),accept=[target,...(s.alt||[])];
+    let pool=s.b.map((t,i)=>({t,i}));
+    do{pool=shuffle(pool)}while(pool.length>1&&accept.includes(pool.map(x=>x.t).join('')));
+    let ans=[],tries=0,solved=false;
+    const shown=s.show||target+s.p;
+    stage.innerHTML=`<h3>Arma la frase</h3>${levelsBar('a')}<p class="sub" style="margin:0">Ordena los bloques para decir esto en chino:</p>
+    <p class="prompt">“${s.es}”</p>
+    <div class="answer" id="ans"></div><div class="pool" id="pool"></div>
+    <p class="feedback" id="fb"></p>
+    <div class="row" id="ctl"><button class="btn" id="hear">${SPK} Escuchar la frase</button><button class="btn primary" id="chk" disabled>Revisar</button></div>
+    <div class="row"><span class="count">${r+1} / ${rounds.length}</span></div>`;
+    const blk=x=>`<button class="blk" data-k="${x.i}"><span class="hz">${x.t}</span>${S.py?`<span class="py">${pyOf(x.t)}</span>`:''}</button>`;
+    function paint(){
+      $('#ans').innerHTML=ans.map(blk).join('');$('#pool').innerHTML=pool.map(blk).join('');
+      $('#chk').disabled=solved||pool.length>0;
+      $('#ans').querySelectorAll('.blk').forEach(b=>b.onclick=()=>{if(solved)return;const k=+b.dataset.k;const x=ans.find(y=>y.i===k);ans=ans.filter(y=>y!==x);pool.push(x);clearFb();paint()});
+      $('#pool').querySelectorAll('.blk').forEach(b=>b.onclick=()=>{if(solved)return;const k=+b.dataset.k;const x=pool.find(y=>y.i===k);pool=pool.filter(y=>y!==x);ans.push(x);say(x.t);clearFb();paint()});
+    }
+    function clearFb(){$('#ans').classList.remove('no');$('#fb').className='feedback';$('#fb').textContent=''}
+    $('#hear').onclick=()=>say(target);
+    $('#chk').onclick=()=>{
+      const got=ans.map(x=>x.t).join('');
+      if(accept.includes(got)){solved=true;if(tries===0)firstOk++;
+        $('#ans').classList.add('ok');$('#fb').className='feedback ok';$('#fb').innerHTML=`¡Correcto! <span class="zh">${shown}</span>`;
+        say(got);celebrate();paint();
+        $('#ctl').innerHTML=`<button class="btn" id="hear2">${SPK} Otra vez</button><button class="btn go" id="go">${r+1<rounds.length?'Siguiente →':'Ver resultado'}</button>`;
+        $('#hear2').onclick=()=>say(got);
+        $('#go').onclick=()=>{r++;if(r<rounds.length)draw();else finish('a',firstOk/rounds.length,`${firstOk} de ${rounds.length} frases al primer intento.`)};
+      }else{tries++;$('#ans').classList.remove('no');void $('#ans').offsetWidth;$('#ans').classList.add('no');
+        $('#fb').className='feedback no';
+        $('#fb').innerHTML=tries>=2?`Así va: <span class="zh">${shown}</span> — acomódala tú.`:'Casi… cambia el orden e intenta otra vez.';
+        if(tries>=2)say(target)}
+    };
+    paint();
+  }
+  draw();
+}
+
+/* ---------- contra reloj (4×4, 8 parejas) ---------- */
+const MEDAL=t=>t<=20?['oro','Oro',3]:t<=35?['plata','Plata',2]:['bronce','Bronce',1];
+function recTable(list,hi){
+  if(!list.length)return '<p class="sub" style="margin:0">Todavía no hay marcas. ¡Sé el primero!</p>';
+  return `<table class="rec"><thead><tr><th>#</th><th>Nombre</th><th>Medalla</th><th>Tiempo</th></tr></thead><tbody>${list.slice(0,5).map((r,i)=>`<tr class="${r===hi?'me':''}"><td>${i+1}</td><td>${esc(r.n)}</td><td>${MEDAL(r.t)[1]}</td><td>${r.t.toFixed(1)} s</td></tr>`).join('')}</tbody></table>`;
+}
+function gReloj(){
+  let mode=S.cmode==='es'?'es':'py';
+  const recs=()=>((S.rec[cur.id]||(S.rec[cur.id]={}))[mode]||(S.rec[cur.id][mode]=[]));
+  function setup(){
+    stage.innerHTML=`<h3>Contra reloj</h3><p class="sub">Une cada carácter con su ${mode==='py'?'pinyin':'significado'} lo más rápido que puedas. Cada error suma 1 segundo.</p>
+    <div class="setup">
+      <label for="pname">¿Quién juega?</label><input id="pname" class="name" maxlength="16" value="${esc(S.name||'')}" placeholder="Tu nombre" autocomplete="off">
+      <div class="seg" role="group" aria-label="Qué unir"><button data-mode="py" aria-pressed="${mode==='py'}">Carácter + pinyin</button><button data-mode="es" aria-pressed="${mode==='es'}">Carácter + español</button></div>
+      <button class="btn primary" id="go">¡Empezar!</button>
+      <p class="sub" style="margin:0">Oro: 20 s o menos · Plata: 35 s o menos</p>
+      ${recTable(recs())}
+    </div>`;
+    stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;S.cmode=mode;S.name=($('#pname').value||'').trim().slice(0,16);save();setup()});
+    $('#go').onclick=()=>{S.name=($('#pname').value||'').trim().slice(0,16);save();play()};
+  }
+  function play(){
+    const words=pickUnique(cur.words,8);
+    const tiles=shuffle(words.flatMap((w,i)=>[{p:i,type:'hz',w},{p:i,type:mode,w}]));
+    let sel=null,left=words.length,pen=0,t0=null,timer=null,busy=false;
+    stage.innerHTML=`<h3>Contra reloj</h3><div class="clock" id="clk">0.0 s</div><p class="sub" style="margin:0" id="hintc">El reloj arranca con tu primer toque.</p>
+    <div class="match">${tiles.map((c,i)=>`<button class="mt" data-i="${i}">${c.type==='hz'?`<span class="hz">${c.w[0]}</span>`:c.type==='py'?`<span class="py">${c.w[1]}</span>`:`<span class="es">${c.w[2]}</span>`}</button>`).join('')}</div>`;
+    const els=[...stage.querySelectorAll('.mt')];
+    const now=()=>(t0?(performance.now()-t0)/1000:0)+pen;
+    const tick=()=>{const c=$('#clk');if(c)c.textContent=now().toFixed(1)+' s'};
+    cleanup=()=>clearInterval(timer);
+    function pop(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();const p=document.createElement('span');p.className='pen';p.textContent='+1 s';p.style.left=(r.left-s.left+r.width/2-22)+'px';p.style.top=(r.top-s.top)+'px';stage.appendChild(p);setTimeout(()=>p.remove(),900)}
+    els.forEach((el,i)=>el.onclick=()=>{
+      if(busy||el.classList.contains('gone'))return;
+      if(!t0){t0=performance.now();timer=setInterval(tick,100);$('#hintc').textContent='¡Rápido!'}
+      if(sel===null){sel=i;el.classList.add('sel');if(tiles[i].type==='hz')say(tiles[i].w[0]);return}
+      if(sel===i){el.classList.remove('sel');sel=null;return}
+      const a=tiles[sel],b=tiles[i];
+      if(a.type===b.type){els[sel].classList.remove('sel');sel=i;el.classList.add('sel');if(b.type==='hz')say(b.w[0]);return}
+      if(a.p===b.p){say(a.w[0]);[sel,i].forEach(k=>{els[k].classList.remove('sel');els[k].classList.add('gone')});sel=null;left--;
+        if(left===0){clearInterval(timer);cleanup=null;const total=Math.round(now()*10)/10;tick();setTimeout(()=>done(total),400)}}
+      else{pen+=1;busy=true;const s=sel;sel=null;[s,i].forEach(k=>{els[k].classList.remove('sel');els[k].classList.add('bad')});pop(el);tick();
+        setTimeout(()=>{[s,i].forEach(k=>els[k].classList.remove('bad'));busy=false},400)}
+    });
+  }
+  function done(total){
+    const list=recs();const prevBest=list.length?list[0].t:Infinity;
+    const entry={n:S.name||'Jugador',t:total};list.push(entry);list.sort((x,y)=>x.t-y.t);list.splice(10);save();
+    const [cls,label,stars]=MEDAL(total);award('c',stars);celebrate();
+    stage.innerHTML=`<div class="result"><div class="medal ${cls}">${label}</div><p class="msg">${total.toFixed(1)} segundos</p>
+    <p>${total<prevBest?'¡Nueva mejor marca!':`Mejor marca: ${prevBest.toFixed(1)} s`}</p>
+    ${recTable(list,entry)}
+    <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+  }
+  setup();
+}
+
+/* ---------- lluvia de caracteres ---------- */
+function gLluvia(){
+  let mode=S.lmode==='au'?'au':'py';
+  function setup(){
+    const best=S.lbest[cur.id]||0;
+    stage.innerHTML=`<h3>Lluvia de caracteres</h3><p class="sub">Toca el carácter correcto antes de que llegue al suelo. Cada vez caen más rápido. Tienes 3 vidas.</p>${voiceNote()}
+    <div class="setup">
+      <div class="seg" role="group" aria-label="Pista"><button data-mode="py" aria-pressed="${mode==='py'}">Ver el pinyin</button><button data-mode="au" aria-pressed="${mode==='au'}">Escuchar la palabra</button></div>
+      <button class="btn primary" id="go">¡Empezar!</button>
+      <p class="count">Mejor puntaje: ${best}</p>
+      <p class="sub" style="margin:0">3 estrellas: 15 puntos · 2 estrellas: 8 puntos</p>
+    </div>`;
+    stage.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;S.lmode=mode;save();setup()});
+    $('#go').onclick=play;
+  }
+  function play(){
+    const pool=cur.words.concat(shuffle(prevWords(cur)).slice(0,6));
+    let score=0,lives=3,round=0,raf=null,drops=[],target=null,dur=7000,t0=0,over=false,locked=false;
+    stage.innerHTML=`<h3>Lluvia de caracteres</h3>
+    <div class="hud"><div class="target" id="tg"></div><span class="lives" id="lv"></span><span class="count" id="sc">Puntos: 0</span></div>
+    <div class="sky" id="sky"><div class="ground"></div></div>`;
+    const sky=$('#sky');
+    const hud=()=>{$('#lv').innerHTML=[0,1,2].map(i=>`<span class="${i<lives?'':'off'}">♥</span>`).join('');$('#sc').textContent='Puntos: '+score};
+    function next(){
+      if(over)return;
+      drops.forEach(d=>d.el.remove());drops=[];
+      if(lives<=0)return end();
+      round++;dur=Math.max(2600,7000-(round-1)*250);
+      const lanes=sky.clientWidth<480?3:4;
+      target=pool[Math.floor(Math.random()*pool.length)];
+      const others=shuffle(pool.filter(w=>w[0]!==target[0]&&norm(w[1])!==norm(target[1]))).slice(0,lanes-1);
+      shuffle([target,...others]).forEach((w,i,arr)=>{
+        const el=document.createElement('button');el.className='drop';el.textContent=w[0];el.setAttribute('aria-label',w[0]);
+        el.style.left=`calc(${(i+.5)/arr.length*100}% - clamp(36px,9.5%,55px))`;
+        const d={el,w,f:.88+Math.random()*.27};el.onclick=()=>hit(d);sky.appendChild(d.el);drops.push(d)});
+      $('#tg').innerHTML=mode==='py'?`<span>${target[1]}</span>`:`<button class="btn" id="rep">${SPK} Otra vez</button>`;
+      if(mode==='au'){say(target[0]);$('#rep').onclick=()=>say(target[0])}
+      t0=performance.now();locked=false;
+    }
+    const reveal=()=>drops.forEach(x=>{if(x.w[0]===target[0])x.el.classList.add('ok')});
+    function hit(d){
+      if(locked||over)return;
+      if(d.w[0]===target[0]){locked=true;score++;d.el.classList.add('ok');say(target[0]);hud();setTimeout(next,450)}
+      else if(!d.el.classList.contains('no')){d.el.classList.add('no');lives--;hud();if(lives<=0){locked=true;reveal();setTimeout(next,1000)}}
+    }
+    function frame(t){
+      if(over)return;
+      if(!locked&&drops.length){
+        const H=sky.clientHeight-10,p=(t-t0)/dur;
+        for(const d of drops){const sz=d.el.offsetHeight;const y=Math.min(H-sz,-sz+p*d.f*H);d.el.style.transform=`translateY(${y}px)`;
+          if(d.w[0]===target[0]&&y>=H-sz){locked=true;lives--;hud();reveal();say(target[0]);setTimeout(next,1000);break}}
+      }
+      raf=requestAnimationFrame(frame);
+    }
+    function end(){
+      over=true;cancelAnimationFrame(raf);cleanup=null;
+      const best=S.lbest[cur.id]||0;if(score>best){S.lbest[cur.id]=score;save()}
+      const n=score>=15?3:score>=8?2:1;award('l',n);if(score>0)celebrate();
+      stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>Hiciste ${score} puntos. ${score>best?'¡Nuevo récord!':`Récord: ${best}`}</p>
+      <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+    }
+    cleanup=()=>{over=true;cancelAnimationFrame(raf)};
+    hud();next();raf=requestAnimationFrame(frame);
+  }
+  setup();
+}
+
+/* ---------- completa el hueco (como la lectura del examen) ---------- */
+const fold=s=>s.replace(/[()]/g,'');
+function gHueco(){
+  const words=cur.words.map(w=>({k:fold(w[0]),w}));
+  const items=shuffle(cur.sent.flat()).map(s=>{
+    const OKR=new Set([...'了着过的地得一两这那到给上下起来出好跑走在']);
+    const cand=s.b.map((b,i)=>{const m=words.filter(o=>b.includes(o.k)&&(o.k.length>1||b===o.k||[...b.replace(o.k,'')].every(ch=>OKR.has(ch)))).sort((a,c)=>c.k.length-a.k.length)[0];return m?{b,i,x:m}:null}).filter(Boolean);
+    if(!cand.length)return null;const c=cand[Math.floor(Math.random()*cand.length)];return {s,i:c.i,x:c.x};
+  }).filter(Boolean).slice(0,8);
+  let r=0,ok=0;
+  function sentenceHtml(it,fill){
+    const s=it.s,blk=s.b[it.i],before=s.b.slice(0,it.i).join('')+blk.slice(0,blk.indexOf(it.x.k)),n=(before.split(it.x.k).length-1);
+    const base=s.show||s.b.join('')+s.p;let idx=-1;for(let k=0;k<=n;k++)idx=base.indexOf(it.x.k,idx+1);
+    const gap=`<span class="gap">${fill?it.x.k:'?'}</span>`;
+    return idx<0?s.b.map((b,k)=>k===it.i?b.replace(it.x.k,gap):b).join('')+s.p:esc(base.slice(0,idx))+gap+esc(base.slice(idx+it.x.k.length));
+  }
+  function draw(){
+    const it=items[r];let done=false;
+    const pos=it.x.w[3],inS=new Set(it.s.b);
+    const pool=words.filter(o=>o.k!==it.x.k&&!inS.has(o.k)&&norm(o.w[1])!==norm(it.x.w[1]));
+    const same=shuffle(pool.filter(o=>o.w[3]===pos)),other=shuffle(pool.filter(o=>o.w[3]!==pos));
+    const opts=shuffle([it.x,...same.concat(other).slice(0,3)]);
+    stage.innerHTML=`<h3>Completa el hueco</h3><p class="sub" style="margin:0">Como en la parte de lectura del examen: ¿qué palabra va?</p>
+    <p class="sentence zh" id="sen">${sentenceHtml(it,false)}</p><p class="trans" id="tr" hidden>${it.s.es}</p>
+    <div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="hz" style="font-size:clamp(24px,5vw,32px)">${o.k}</span>${S.py?`<span class="py">${o.w[1]}</span>`:''}</button>`).join('')}</div>
+    <div class="row"><span class="count">${r+1} / ${items.length}</span><span class="count">Aciertos: ${ok}</span></div><div class="row" id="nx"></div>`;
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const o=opts[+b.dataset.i],right=o===it.x;
+      if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');stage.querySelector(`.opt[data-i="${opts.indexOf(it.x)}"]`).classList.add('ok')}
+      stage.querySelectorAll('.opt').forEach((x,i)=>{x.insertAdjacentHTML('beforeend',`<span class="es">${opts[i].w[2]}</span>`)});
+      $('#sen').innerHTML=sentenceHtml(it,true);$('#tr').hidden=false;say(it.s.b.join(''));
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<items.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<items.length)draw();else finishOne('z',ok/items.length,`Acertaste ${ok} de ${items.length}.`)}});
+  }
+  draw();
+}
+/* ---------- ¿cuál va? palabras parecidas (词语辨析) ---------- */
+function gCual(){
+  const items=shuffle(cur.q);let r=0,ok=0;
+  function draw(){
+    const it=items[r];let done=false;const [pre,post]=it.s.split('__');
+    stage.innerHTML=`<h3>¿Cuál va?</h3><p class="sub" style="margin:0">Palabras parecidas que el examen confunde a propósito.</p>
+    <p class="sentence zh" id="sen">${esc(pre)}<span class="gap">?</span>${esc(post)}</p><p class="trans">${it.es}</p>
+    <div class="opts">${it.o.map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span>${S.py?`<span class="py">${pyOf(o)}</span>`:''}</button>`).join('')}</div>
+    <p class="feedback" id="fb"></p><div class="row"><span class="count">${r+1} / ${items.length}</span></div><div class="row" id="nx"></div>`;
+    stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=b.dataset.o===it.a;
+      if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');[...stage.querySelectorAll('.opt')].find(x=>x.dataset.o===it.a).classList.add('ok')}
+      $('#sen').innerHTML=`${esc(pre)}<span class="gap">${it.a}</span>${esc(post)}`;say(pre+it.a+post);
+      $('#fb').className='feedback '+(right?'ok':'no');$('#fb').innerHTML=`${right?'¡Bien!':'Va'} <span class="zh">${it.a}</span>. ${it.why}`;
+      $('#nx').innerHTML=`<button class="btn go" id="go">${r+1<items.length?'Siguiente →':'Ver resultado'}</button>`;
+      $('#go').onclick=()=>{r++;if(r<items.length)draw();else finishOne('q',ok/items.length,`Acertaste ${ok} de ${items.length}.`)}});
+  }
+  draw();
+}
+function finishOne(k,ratio,detail){
+  const n=ratio>=.85?3:ratio>=.6?2:1;award(k,n);celebrate();
+  stage.innerHTML=`<div class="result"><div class="stars">${starsHtml(n)}</div><p class="msg">${msgFor(n)}</p><p>${detail}</p>
+  <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
+}
+
+const RUN={t:gTarjetas,m:gMemorama,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
+function start(k,lv){stopActive();game=k;level=(k==='e'||k==='a')?(lv??defaultLevel(k)):0;renderGames();RUN[k]()}
+
+/* ---------- eventos ---------- */
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=LESSONS.find(l=>l.id===+b.dataset.l);S.lesson=cur.id;save();renderAll();start('t')});
+$('#games').addEventListener('click',e=>{const b=e.target.closest('.game');if(!b)return;start(b.dataset.g);try{stage.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(x){}});
+$('#sndBtn').onclick=soundHelp;
+$('#pyToggle').onclick=()=>{S.py=!S.py;save();renderHeader();renderIntro();start(game,level)};
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s)say(s.dataset.say);
+  const lv=e.target.closest('.lv');if(lv&&!lv.disabled){start(game,+lv.dataset.lv);return}
+  if(e.target.closest('[data-again]'))start(game,level);
+  if(e.target.closest('[data-nextlv]'))start(game,level+1);
+  if(e.target.closest('[data-next]')){const i=GAMES.findIndex(g=>g.k===game);start(GAMES[(i+1)%GAMES.length].k)}
+});
+
+renderAll();start('t');
+</script>
+
+<style>
+/* ---------- Puente del panda (Versión Mejorada 2D) ---------- */
+.pz{max-width:780px;margin:0 auto;text-align:center}
+.pz .levels{margin-bottom:10px}
+.pz-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pz-vbar{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.pz-vbar select{font:inherit;border:none;background:transparent;color:var(--ink);max-width:190px;cursor:pointer;outline:none}
+.pz-scene{position:relative;height:250px;border-radius:20px;overflow:hidden;margin:4px 0 10px;
+  border:3px solid var(--line);box-shadow:0 6px 0 var(--line);background:#b9e6ff}
+.pz-svg{width:100%;height:100%;display:block}
+.pz-wave{animation:pzwave 4s ease-in-out infinite alternate}
+.pz-wave2{animation:pzwave 5.5s ease-in-out infinite alternate-reverse}
+@keyframes pzwave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.pz-cloud{animation:pzcloud 68s linear infinite}
+.pz-cloud2{animation:pzcloud2 92s linear infinite}
+@keyframes pzcloud{from{transform:translateX(-260px)}to{transform:translateX(860px)}}
+@keyframes pzcloud2{from{transform:translateX(-620px)}to{transform:translateX(420px)}}
+.pz-sun{transition:transform 1s linear,fill 1.5s linear}
+.pz-sky-tint{transition:opacity 1.5s linear;pointer-events:none}
+.pz-plank-g{transition:transform .45s cubic-bezier(.5,.05,.7,1),opacity .45s}
+.pz-plank-g.broke{transform:translateY(90px) rotate(22deg);opacity:0}
+.pz-plank-g.ok rect{filter:brightness(1.06)}
+.pz-plank-g.next rect{stroke:#fff;stroke-width:2.5;stroke-dasharray:5 3}
+.pz-panda-wrap{position:absolute;top:0;left:0;width:62px;height:68px;pointer-events:none;
+  transform:translate(-50%,-88%);transition:left .48s cubic-bezier(.22,.8,.36,1),top .48s cubic-bezier(.22,.8,.36,1);z-index:5}
+.pz-panda-wrap.hop{animation:pzhop .46s ease-out}
+@keyframes pzhop{0%{transform:translate(-50%,-88%) scale(1,1)}45%{transform:translate(-50%,-135%) scale(.95,1.08)}100%{transform:translate(-50%,-88%) scale(1,1)}}
+.pz-panda-wrap.fall{animation:pzfall 1.05s ease-in forwards}
+@keyframes pzfall{
+  0%{transform:translate(-50%,-88%) rotate(0deg)}
+  20%{transform:translate(-50%,-110%) rotate(-12deg)}
+  100%{transform:translate(-50%,130%) rotate(190deg);opacity:0}
+}
+.pz-panda-wrap.win{animation:pzwin .5s ease-in-out 3}
+@keyframes pzwin{0%,100%{transform:translate(-50%,-88%)}50%{transform:translate(-50%,-122%)}}
+.pz-splash{position:absolute;font-size:38px;transform:translate(-50%,-50%);animation:pzsp .95s ease-out forwards;z-index:6;pointer-events:none}
+@keyframes pzsp{0%{opacity:0;transform:translate(-50%,-20%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1.5)}}
+.pz-hud{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;pointer-events:none;z-index:4}
+.pz-pill{background:rgba(255,255,255,.92);color:#15263a;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pz-msg{min-height:28px;font-size:17px;font-weight:700;margin:6px 0 8px}
+.pz-opts{display:grid;gap:10px;margin:8px 0}
+.pz-opt{font:inherit;cursor:pointer;color:#3a210c;border:3px solid #8a5a2b;border-radius:14px;padding:12px 12px;
+  background:repeating-linear-gradient(90deg,#e9c08a 0 24px,#dfaf72 24px 28px);
+  box-shadow:0 4px 0 #7b4e24;transition:transform .1s,filter .15s}
+.pz-opt:hover{filter:brightness(1.04)}
+.pz-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #7b4e24}
+.pz-opt .zh{display:block;font-size:30px;font-weight:700;line-height:1.25}
+.pz-opt .py{display:block;font-size:15px;opacity:.85;font-weight:800}
+.pz-opts.sen .pz-opt .zh{font-size:22px}
+.pz-opt.good{background:#a5e69a;border-color:#2e7d32;color:#143d18;box-shadow:0 4px 0 #2e7d32}
+.pz-opt.bad{background:#f7b1b1;border-color:#b71c1c;color:#4a0d0d;box-shadow:0 4px 0 #b71c1c;animation:pzsh .4s}
+@keyframes pzsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pz-big{font-size:20px;padding:12px 28px}
+@media (prefers-reduced-motion: reduce){.pz-wave,.pz-wave2,.pz-cloud,.pz-cloud2{animation:none}}
+</style>
+
+<script>
+/* ---------- Puente del panda (Versión Mejorada 2D + Audio FX + Selector de voz) ---------- */
+(function(){
+  var PANDA_LESSONS=[1,2,3,4,5];
+  var PG={k:'p',ic:'桥',name:'Puente del panda',d:'Escucha y cruza el río'};
+  var STEPS=6, LVN=['Palabras','Oraciones','Oración completa'];
+  var has=function(){return !!cur&&PANDA_LESSONS.indexOf(cur.id)>=0};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var pick1=function(a){return a[Math.floor(Math.random()*a.length)]};
+  var stxt=function(x){return x.show||(x.b.join('')+(x.p||''))};
+
+  /* --- Efectos de sonido (Web Audio API) --- */
+  var actx=null;
+  function getCtx(){if(!actx&&(window.AudioContext||window.webkitAudioContext))actx=new (window.AudioContext||window.webkitAudioContext)();if(actx&&actx.state==='suspended')actx.resume();return actx}
+  function sfx(type){
+    try{
+      var c=getCtx();if(!c)return;var t=c.currentTime;
+      if(type==='ok'){
+        [523.25,659.25,783.99].forEach(function(f,i){
+          var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+i*.06);
+          g.gain.setValueAtTime(.001,t+i*.06);g.gain.exponentialRampToValueAtTime(.14,t+i*.06+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.06+.22);
+          o.connect(g);g.connect(c.destination);o.start(t+i*.06);o.stop(t+i*.06+.24);
+        });
+      }else if(type==='fall'){
+        var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(95,t+.38);
+        g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.42);
+        var buf=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=buf.getChannelData(0);
+        for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(c.sampleRate*.11));
+        var n=c.createBufferSource(),gn=c.createGain();n.buffer=buf;gn.gain.setValueAtTime(.18,t+.28);gn.gain.exponentialRampToValueAtTime(.001,t+.65);
+        n.connect(gn);gn.connect(c.destination);n.start(t+.28);
+      }else if(type==='win'){
+        [523.25,659.25,783.99,1046.5].forEach(function(f,i){
+          var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+i*.09);
+          g.gain.setValueAtTime(.001,t+i*.09);g.gain.exponentialRampToValueAtTime(.16,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.38);
+          o.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.4);
+        });
+      }
+    }catch(e){}
+  }
+
+  /* --- Prioridad de voces naturales zh-CN --- */
+  function getZhVoices(){
+    if(!('speechSynthesis' in window))return [];
+    var v=speechSynthesis.getVoices().filter(function(x){return /^zh/i.test(x.lang)});
+    var score=function(x){
+      var s=0,n=(x.name||'').toLowerCase();
+      if(/zh[-_]cn/i.test(x.lang))s+=10;
+      if(/natural|neural|online/i.test(n))s+=50;
+      if(/xiaoxiao|yunxi|yunjian|xiaoyi|ting-ting|meijia/i.test(n))s+=20;
+      return s;
+    };
+    return v.sort(function(a,b){return score(b)-score(a)});
+  }
+
+  /* --- Integración con tu app --- */
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.p))s.p=[];return s};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='p')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s.p[lv]||0))s.p[lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    box.insertAdjacentHTML('beforeend','<button class="game" aria-pressed="'+(game==='p')+'" data-g="p"><span class="ic">'+PG.ic+'</span><span><b>'+PG.name+'</b><span class="d">'+PG.d+'</span><span class="tot"><span class="s">★</span> '+psum(s.p)+' / 9 · 3 niveles</span></span></button>')};
+  var _start=start; start=function(k,lv,go){
+    if(k!=='p')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game='p';level=0;renderGames();gPanda(lv,go)};
+
+  var PANDA_SVG='<svg viewBox="0 0 80 86" width="62" height="68" aria-hidden="true">'+
+    '<ellipse cx="40" cy="79" rx="18" ry="5" fill="rgba(0,0,0,.18)"/>'+
+    '<ellipse cx="26" cy="68" rx="9" ry="7" fill="#262626"/>'+
+    '<ellipse cx="54" cy="68" rx="9" ry="7" fill="#262626"/>'+
+    '<ellipse cx="40" cy="54" rx="22" ry="18" fill="#fff" stroke="#262626" stroke-width="2.5"/>'+
+    '<ellipse cx="20" cy="48" rx="7" ry="11" transform="rotate(24 20 48)" fill="#262626"/>'+
+    '<ellipse cx="60" cy="48" rx="7" ry="11" transform="rotate(-24 60 48)" fill="#262626"/>'+
+    '<circle cx="22" cy="18" r="9" fill="#262626"/><circle cx="58" cy="18" r="9" fill="#262626"/>'+
+    '<ellipse cx="40" cy="30" rx="23" ry="20" fill="#fff" stroke="#262626" stroke-width="2.5"/>'+
+    '<ellipse cx="30" cy="29" rx="7" ry="8" transform="rotate(-14 30 29)" fill="#262626"/>'+
+    '<ellipse cx="50" cy="29" rx="7" ry="8" transform="rotate(14 50 29)" fill="#262626"/>'+
+    '<circle cx="31" cy="28" r="3" fill="#fff"/><circle cx="49" cy="28" r="3" fill="#fff"/>'+
+    '<circle cx="31.8" cy="27.2" r="1.2" fill="#262626"/><circle cx="48.2" cy="27.2" r="1.2" fill="#262626"/>'+
+    '<ellipse cx="22" cy="37" rx="4.5" ry="2.5" fill="#f7a8b8" opacity=".8"/>'+
+    '<ellipse cx="58" cy="37" rx="4.5" ry="2.5" fill="#f7a8b8" opacity=".8"/>'+
+    '<ellipse cx="40" cy="35" rx="3.5" ry="2.2" fill="#262626"/>'+
+    '<path d="M36 40q4 4 8 0" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round"/>'+
+    '</svg>';
+
+  function buildSceneSvg(){
+    var bx=112,bw=576,gap=8,pw=(bw-gap*(STEPS-1))/STEPS,planks='';
+    for(var i=0;i<STEPS;i++){
+      var px=bx+i*(pw+gap);
+      planks+='<g class="pz-plank-g" data-pi="'+i+'">'+
+        '<rect x="'+px.toFixed(1)+'" y="128" width="'+pw.toFixed(1)+'" height="22" rx="5" fill="#c98e4e" stroke="#6e431c" stroke-width="2.5"/>'+
+        '<line x1="'+(px+8).toFixed(1)+'" y1="134" x2="'+(px+pw-8).toFixed(1)+'" y2="134" stroke="#e4b77d" stroke-width="2" stroke-linecap="round"/>'+
+        '<circle cx="'+(px+7).toFixed(1)+'" cy="143" r="1.8" fill="#5d3614"/><circle cx="'+(px+pw-7).toFixed(1)+'" cy="143" r="1.8" fill="#5d3614"/>'+
+        '<text x="'+(px+pw/2).toFixed(1)+'" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#4f2c0e" opacity=".75">'+(i+1)+'</text>'+
+        '</g>';
+    }
+    return '<svg class="pz-svg" viewBox="0 0 800 250" preserveAspectRatio="none">'+
+      '<defs>'+
+        '<linearGradient id="pzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#eef9ff"/></linearGradient>'+
+        '<linearGradient id="pzSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset="1" stop-color="#ffd59e"/></linearGradient>'+
+        '<linearGradient id="pzRiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48a8e3"/><stop offset="1" stop-color="#1e6ba8"/></linearGradient>'+
+        '<linearGradient id="pzGrs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#82cc64"/><stop offset="1" stop-color="#478e3b"/></linearGradient>'+
+      '</defs>'+
+      '<rect width="800" height="250" fill="url(#pzSky)"/>'+
+      '<rect class="pz-sky-tint" width="800" height="170" fill="url(#pzSunset)" opacity="0"/>'+
+      '<circle class="pz-sun" cx="670" cy="48" r="24" fill="#ffe27a" opacity=".95"/>'+
+      '<g class="pz-cloud" opacity=".88" fill="#fff"><ellipse cx="180" cy="42" rx="34" ry="13"/><ellipse cx="205" cy="36" rx="22" ry="12"/><ellipse cx="155" cy="44" rx="18" ry="10"/></g>'+
+      '<g class="pz-cloud2" opacity=".78" fill="#fff"><ellipse cx="510" cy="54" rx="38" ry="12"/><ellipse cx="536" cy="48" rx="22" ry="11"/></g>'+
+      '<path d="M0 155 Q110 72 230 142 Q370 58 510 135 Q650 66 800 138 L800 180 L0 180 Z" fill="#9fd0bf"/>'+
+      '<path d="M0 165 Q160 110 310 155 Q490 95 660 150 Q730 128 800 152 L800 185 L0 185 Z" fill="#77b698"/>'+
+      '<rect x="0" y="152" width="800" height="98" fill="url(#pzRiv)"/>'+
+      '<path class="pz-wave" d="M-20 176 Q40 168 100 176 T220 176 T340 176 T460 176 T580 176 T700 176 T820 176" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>'+
+      '<path class="pz-wave2" d="M-20 205 Q50 197 120 205 T260 205 T400 205 T540 205 T680 205 T820 205" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round"/>'+
+      '<path d="M0 124 L98 124 Q112 124 114 140 L118 250 L0 250 Z" fill="url(#pzGrs)"/>'+
+      '<path d="M800 124 L702 124 Q688 124 686 140 L682 250 L800 250 Z" fill="url(#pzGrs)"/>'+
+      '<rect x="102" y="92" width="12" height="58" rx="4" fill="#6d431d"/><rect x="686" y="92" width="12" height="58" rx="4" fill="#6d431d"/>'+
+      '<path d="M108 100 Q400 122 692 100" fill="none" stroke="#8a5a2b" stroke-width="3.5"/>'+
+      '<path d="M108 134 Q400 144 692 134" fill="none" stroke="#6d431d" stroke-width="3"/>'+
+      '<g stroke="#2d7a3c" stroke-width="5" stroke-linecap="round"><line x1="744" y1="124" x2="744" y2="42"/><line x1="762" y1="124" x2="762" y2="56"/><line x1="778" y1="124" x2="778" y2="68"/></g>'+
+      '<g fill="#58b957"><ellipse cx="734" cy="54" rx="14" ry="4" transform="rotate(-25 734 54)"/><ellipse cx="756" cy="44" rx="14" ry="4" transform="rotate(20 756 44)"/><ellipse cx="774" cy="64" rx="13" ry="3.5" transform="rotate(-20 774 64)"/><ellipse cx="752" cy="76" rx="13" ry="3.5" transform="rotate(18 752 76)"/></g>'+
+      planks+
+      '</svg>';
+  }
+
+  function gPanda(lv,go){
+    var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s.p[i]||0)<3)break}}
+    if(!open(lv))lv=0;
+    var bar='<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>';
+    var voices=getZhVoices();
+    var vbar=voices.length?'<div class="pz-vbar">🎙️ <select id="pzVoice" aria-label="Elegir voz en chino">'+voices.map(function(v,idx){return '<option value="'+idx+'">'+esc(v.name.replace(/Microsoft |Google /g,''))+'</option>'}).join('')+'</select></div>':'';
+
+    stage.innerHTML='<div class="pz"><div class="pz-top">'+bar+vbar+'</div>'+
+      '<div class="pz-scene">'+buildSceneSvg()+
+        '<div class="pz-panda-wrap">'+PANDA_SVG+'</div>'+
+        '<div class="pz-hud"><span class="pz-pill pz-count">Tabla 0 / '+STEPS+'</span><span class="pz-pill pz-falls">💦 0</span></div>'+
+      '</div>'+
+      '<p class="pz-msg"></p><div class="pz-opts"></div>'+
+      '<div class="row" style="margin-top:8px"><button class="btn pz-hear" hidden>🔊 Escuchar otra vez</button><button class="btn pz-slow" hidden>🐢 Lento</button></div></div>';
+
+    var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda-wrap'),
+        pl=root.querySelectorAll('.pz-plank-g'),msg=root.querySelector('.pz-msg'),
+        opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
+        slow=root.querySelector('.pz-slow'),cnt=root.querySelector('.pz-count'),
+        fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene'),
+        vsel=root.querySelector('#pzVoice');
+
+    if(vsel&&voices.length){
+      zhVoice=voices[0];
+      vsel.onchange=function(){zhVoice=voices[+vsel.value]||voices[0];if(cq)speak(.85)};
+    }
+    root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}});
+
+    var T=[],alive=true;
+    var sun=root.querySelector('.pz-sun'),skyTint=root.querySelector('.pz-sky-tint');
+    var sunStart=Date.now(),sunTimer=null,SUN_MAX_MS=90000;
+    function updateSun(){
+      if(!alive||!sun)return;
+      var p=Math.min(1,(Date.now()-sunStart)/SUN_MAX_MS);
+      var dy=p*86;
+      sun.style.transform='translateY('+dy.toFixed(1)+'px)';
+      var g=Math.round(226-p*88),b=Math.round(122-p*72);
+      sun.setAttribute('fill','rgb(255,'+g+','+b+')');
+      if(skyTint)skyTint.setAttribute('opacity',(p*0.58).toFixed(2));
+    }
+    if(go){sunTimer=setInterval(updateSun,1000);}
+    cleanup=function(){alive=false;clearInterval(sunTimer);T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
+    var later=function(f,ms){T.push(setTimeout(function(){if(alive)f()},ms))};
+    var xOf=function(p){
+      if(p<=0)return 6.8;
+      if(p>STEPS)return 92.8;
+      var bx=112,bw=576,gap=8,pw=(bw-gap*(STEPS-1))/STEPS;
+      return ((bx+(p-1)*(pw+gap)+pw/2)/800)*100;
+    };
+    var place=function(p){panda.style.left=xOf(p)+'%';panda.style.top=(p<=0||p>STEPS?'51%':'53%')};
+    place(0);
+
+    var help=['Escucha la palabra y toca la tabla correcta.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
+    if(!go){
+      msg.innerHTML=help+'<br>Son '+STEPS+' tablas: si te equivocas, el panda se cae al río y vuelve a empezar. Cruza sin caerte para ganar ★★★.';
+      opts.innerHTML='<div><button class="btn go pz-big">¡Empezar! 🐼</button></div>';
+      opts.querySelector('button').onclick=function(){start('p',lv,true)};
+      return;
+    }
+
+    var words=cur.words.filter(function(w){return w&&w[0]});
+    var sents=[].concat.apply([],cur.sent||[]).filter(function(x){return x&&x.b&&x.b.length});
+    var allW=[].concat.apply([],LESSONS.map(function(l){return l.words}));
+    var deck=[];
+    function draw(src){if(!deck.length)deck=shuffle(src);return deck.pop()}
+    function q(){
+      if(lv===0){
+        var w=draw(words),o=shuffle(words.filter(function(x){return x[0]!==w[0]}))[0]||pick1(allW.filter(function(x){return x[0]!==w[0]}));
+        return {say:w[0],cls:'',opts:shuffle([w,o]).map(function(x){return {zh:x[0],py:x[1],ok:x[0]===w[0]}})};
+      }
+      var x=draw(sents),t=stxt(x);
+      if(lv===1){
+        var inL=x.b.filter(function(b){return words.some(function(w){return w[0]===b})});
+        var a=pick1(inL.length?inL:(x.b.filter(function(b){return b.length>1}).length?x.b.filter(function(b){return b.length>1}):x.b));
+        var bad=function(w){return t.indexOf(w[0])<0&&w[0].indexOf(a)<0};
+        var ds=shuffle(words.filter(bad));if(ds.length<2)ds=ds.concat(shuffle(allW.filter(bad)));
+        var seen={};ds=ds.filter(function(w){if(seen[w[0]])return false;seen[w[0]]=1;return true}).slice(0,2);
+        return {say:x.b.join(''),cls:'',opts:shuffle([{zh:a,ok:true}].concat(ds.map(function(w){return {zh:w[0],ok:false}})))};
+      }
+      var others=sents.filter(function(y){return stxt(y)!==t}).map(function(y){
+        return {y:y,n:y.b.filter(function(b){return x.b.indexOf(b)>=0}).length+Math.random()}}).sort(function(p,r){return r.n-p.n}).slice(0,4);
+      var two=shuffle(others).slice(0,2).map(function(o){return {zh:stxt(o.y),ok:false}});
+      return {say:x.b.join(''),cls:'sen',opts:shuffle([{zh:t,ok:true}].concat(two))};
+    }
+
+    var pos=0,falls=0,busy=false,cq=null;
+    function speak(rate){
+      if(!cq||!('speechSynthesis' in window))return;
+      try{
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(cq.say);u.lang='zh-CN';
+        if(zhVoice)u.voice=zhVoice;u.rate=rate||.82;speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    hear.hidden=false;hear.onclick=function(){speak(.82)};
+    slow.hidden=false;slow.onclick=function(){speak(.55)};
+
+    var ask=['¿Qué palabra oíste? 👂','¿Qué palabra está en la oración? 👂','¿Qué oración oíste? 👂'][lv];
+    function paint(){
+      pl.forEach(function(e,i){e.setAttribute('class','pz-plank-g'+(i<pos?' ok':i===pos?' next':''))});
+      cnt.textContent='Tabla '+pos+' / '+STEPS;fl.textContent='💦 '+falls;
+    }
+    function next(){
+      cq=q();busy=false;paint();msg.innerHTML=ask;
+      opts.className='pz-opts '+cq.cls;
+      opts.style.gridTemplateColumns=cq.cls==='sen'?'1fr':'repeat('+cq.opts.length+',1fr)';
+      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(S.py&&o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
+      later(function(){speak(.82)},320);
+    }
+    opts.onclick=function(e){
+      var b=e.target.closest('.pz-opt');if(!b||busy||!cq)return;busy=true;
+      var o=cq.opts[+b.dataset.i];
+      if(o.ok){
+        b.classList.add('good');sfx('ok');pos++;place(pos);
+        panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('hop');paint();
+        if(pos>=STEPS){later(function(){place(STEPS+1);later(win,580)},460)}else later(next,680);
+      }else{
+        b.classList.add('bad');sfx('fall');
+        opts.querySelectorAll('.pz-opt').forEach(function(el,i){if(cq.opts[i].ok)el.classList.add('good')});
+        falls++;fl.textContent='💦 '+falls;
+        if(pl[pos])pl[pos].setAttribute('class','pz-plank-g broke');
+        panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('fall');
+        later(function(){
+          var sp=document.createElement('div');sp.className='pz-splash';sp.textContent='💦';
+          sp.style.left=xOf(Math.max(pos,1))+'%';sp.style.top='70%';scene.appendChild(sp);
+          later(function(){sp.remove()},950);
+        },450);
+        msg.innerHTML='¡Splash! Era <b class="zh">'+cq.opts.filter(function(x){return x.ok})[0].zh+'</b>. ¡Vuelve a empezar!';
+        later(function(){speak(.75)},320);
+        later(function(){
+          pos=0;panda.style.transition='none';panda.classList.remove('fall');place(0);
+          void panda.offsetWidth;panda.style.transition='';next();
+        },2350);
+      }
+    };
+    function win(){
+      clearInterval(sunTimer);
+      panda.classList.add('win');sfx('win');
+      var n=falls===0?3:falls<=2?2:1;
+      award('p',n,lv);celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.p[lv]||0)>=2;
+      var hint=n===3?'¡Cruzaste sin caerte!':'Cruza sin caerte para ganar ★★★.';
+      opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;slow.hidden=true;
+      msg.innerHTML='';
+      opts.innerHTML='<div class="result"><div class="stars">'+starsHtml(n)+'</div><p class="msg">'+msgFor(n)+'</p><p>¡El panda llegó al bambú! 🎋 Ganaste <b>'+n+' ★</b> en el nivel '+(lv+1)+' ('+falls+' '+(falls===1?'caída':'caídas')+'). '+hint+'</p>'+
+        '<div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-again>Otra vez</button>'+(nextOpen?'<button class="btn go" data-nx>Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      var a=opts.querySelector('[data-again]');a.onclick=function(){start('p',lv,true)};
+      var nx=opts.querySelector('[data-nx]');if(nx)nx.onclick=function(){start('p',lv+1,true)};
+    }
+    next();
+  }
+  renderGames();
+})();
+</script>
+
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
+<script>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+(function(){
+  var NEW={"3": {"qd": [[{"hz": "你想去哪儿？", "ok": "¿A dónde quieres ir?", "bad": ["¿Cuándo quieres ir?", "¿A dónde fuiste?"]}, {"hz": "我还没想好呢。", "ok": "Todavía no lo decido.", "bad": ["Ya lo decidí.", "Todavía no lo compro."]}, {"hz": "为什么想去西安？", "ok": "¿Por qué quieres ir a Xi'an?", "bad": ["¿Cuándo quieres ir a Xi'an?", "¿Por qué no quieres ir a Xi'an?"]}], [{"hz": "今天回来这么晚啊！", "ok": "¡Hoy regresaste muy tarde!", "bad": ["¡Hoy regresaste muy temprano!", "¡Ayer regresaste muy tarde!"]}, {"hz": "菜都做好了，过来吃饭吧。", "ok": "La comida ya está lista, ven a comer.", "bad": ["La comida todavía no está lista, espera.", "La comida ya está lista, vamos a comer fuera."]}, {"hz": "我想休息一下，喝杯水。", "ok": "Quiero descansar un momento y tomar un vaso de agua.", "bad": ["Quiero descansar un momento y tomar un té.", "Quiero dormir un rato y tomar un vaso de agua."]}, {"hz": "吃个苹果吧，我都洗好了。", "ok": "Cómete una manzana, ya las lavé.", "bad": ["Cómete un plátano, ya los lavé.", "Cómete una manzana, todavía no las lavo."]}, {"hz": "就在桌子上，你自己拿。", "ok": "Están en la mesa, agarra tú.", "bad": ["Están en el refri, agarra tú.", "Están en la mesa, yo te las doy."]}], [{"hz": "工作太多了，下班的时候没做完。", "ok": "Tenía mucho trabajo y a la hora de salir no lo había terminado.", "bad": ["Tenía poco trabajo y a la hora de salir ya lo había terminado.", "Tenía mucho trabajo y a la hora de comer no lo había terminado."]}, {"hz": "我们找个时间去旅游，怎么样？", "ok": "¿Y si buscamos un tiempo para irnos de viaje?", "bad": ["¿Y si buscamos un tiempo para ir al cine?", "¿Y si mañana nos vamos de viaje?"]}, {"hz": "好啊，我也很想一起出去玩。", "ok": "¡Sí! Yo también tengo muchas ganas de salir a pasear juntos.", "bad": ["No, yo no tengo ganas de salir.", "¡Sí! Yo también tengo ganas de quedarme en casa juntos."]}, {"hz": "那你再想一想，你想好了，我来买票。", "ok": "Entonces piénsalo otro poco; cuando lo decidas, yo compro los boletos.", "bad": ["Entonces piénsalo otro poco; cuando lo decidas, tú compras los boletos.", "Entonces piénsalo otro poco; cuando lo decidas, yo reservo el hotel."]}, {"hz": "我去洗洗手。", "ok": "Voy a lavarme las manos.", "bad": ["Voy a lavar la ropa.", "Voy a lavar las manzanas."]}, {"hz": "我看了看网上的介绍，这个时候去西安很不错！", "ok": "Leí la información en internet: ¡en esta época está muy bien ir a Xi'an!", "bad": ["Leí un libro: ¡en esta época está muy bien ir a Xi'an!", "Leí la información en internet: en esta época no conviene ir a Xi'an."]}, {"hz": "我觉得他这个月每天都很累，真想让他休息休息。", "ok": "Siento que este mes ha estado muy cansado todos los días; de verdad quiero que descanse un poco.", "bad": ["Siento que esta semana ha estado muy cansado todos los días; de verdad quiero que descanse un poco.", "Siento que este mes ha estado muy contento todos los días; de verdad quiero que descanse un poco."]}]], "mc": {"t": [["去", "qù", "ir"], ["西安", "Xī'ān", "Xi'an (ciudad)"], ["旅游", "lǚyóu", "viajar"]], "lines": [[["刘明", "Liú Míng", "Liu Ming (nombre)"], ["今天", "jīntiān", "hoy"], ["回来", "huílai", "regresar (acá)"], ["很晚", "hěn wǎn", "muy tarde"], ["。"], ["他", "tā", "él"], ["的", "de", "de (de quién es)"], ["工作", "gōngzuò", "trabajo"], ["太多了", "tài duō le", "demasiado"], ["，"], ["下班", "xiàbān", "salir del trabajo"], ["的", "de", "de (de quién es)"], ["时候", "shíhou", "momento, cuando"], ["没做完", "méi zuò wán", "no terminó"], ["。"]], [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["菜", "cài", "comida, platillo"], ["都做好了", "dōu zuò hǎo le", "ya está todo listo"], ["。"], ["刘明", "Liú Míng", "Liu Ming (nombre)"], ["想", "xiǎng", "querer, pensar"], ["休息", "xiūxi", "descansar"], ["一下", "yíxià", "un momento"], ["，"], ["喝杯水", "hē bēi shuǐ", "tomar un vaso de agua"], ["。"]], [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["洗好", "xǐ hǎo", "dejar lavado"], ["了", "le", "ya (cambio)"], ["苹果", "píngguǒ", "manzana"], ["，"], ["苹果", "píngguǒ", "manzana"], ["就", "jiù", "justo, precisamente; entonces"], ["在", "zài", "en, estar en"], ["桌子上", "zhuōzi shang", "sobre la mesa"], ["。"]], [["他们", "tāmen", "ellos"], ["想", "xiǎng", "querer, pensar"], ["找个时间", "zhǎo ge shíjiān", "buscar un tiempo"], ["一起", "yìqǐ", "juntos"], ["出去", "chūqu", "salir"], ["旅游", "lǚyóu", "viajar"], ["。"]], [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["看", "kàn", "ver, leer"], ["了", "le", "ya (cambio)"], ["网上", "wǎng shang", "en internet"], ["的", "de", "de (de quién es)"], ["介绍", "jièshào", "presentación, información"], ["，"], ["想", "xiǎng", "querer, pensar"], ["去", "qù", "ir"], ["西安", "Xī'ān", "Xi'an (ciudad)"], ["。"], ["她", "tā", "ella"], ["觉得", "juéde", "sentir que, creer"], ["这个时候", "zhège shíhou", "en esta época"], ["去", "qù", "ir"], ["西安", "Xī'ān", "Xi'an (ciudad)"], ["很不错", "hěn búcuò", "muy bien"], ["。"]], [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["说", "shuō", "decir"], ["，"], ["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["想好", "xiǎng hǎo", "decidir"], ["了", "le", "ya (cambio)"], ["，"], ["他", "tā", "él"], ["来", "lái", "venir"], ["买票", "mǎi piào", "comprar boletos"], ["。"]], [["这个月", "zhège yuè", "este mes"], ["刘明", "Liú Míng", "Liu Ming (nombre)"], ["每", "měi", "cada"], ["天", "tiān", "día"], ["都", "dōu", "todos"], ["很", "hěn", "muy"], ["累", "lèi", "cansado"], ["，"], ["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["让", "ràng", "pedir que, hacer que"], ["他", "tā", "él"], ["休息休息", "xiūxi xiūxi", "descansar un poco"], ["。"]]], "q": [{"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["今天", "jīntiān", "hoy"], ["回来", "huílai", "regresar (acá)"], ["早", "zǎo", "temprano"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不早", "alt": ["很晚", "晚"]}, {"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["的", "de", "de (de quién es)"], ["工作", "gōngzuò", "trabajo"], ["多", "duō", "qué tan"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "太多了", "alt": ["很多", "多"]}, {"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["想", "xiǎng", "querer, pensar"], ["喝", "hē", "beber, tomar"], ["什么", "shénme", "qué"], ["？"]], "a": "水", "alt": ["一杯水", "喝杯水"]}, {"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["洗好", "xǐ hǎo", "dejar lavado"], ["了", "le", "ya (cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "苹果", "alt": []}, {"tk": [["苹果", "píngguǒ", "manzana"], ["在", "zài", "en, estar en"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "桌子上", "alt": ["在桌子上"]}, {"tk": [["他们", "tāmen", "ellos"], ["想", "xiǎng", "querer, pensar"], ["一起", "yìqǐ", "juntos"], ["去", "qù", "ir"], ["做", "zuò", "hacer, cocinar"], ["什么", "shénme", "qué"], ["？"]], "a": "旅游", "alt": ["去旅游", "出去旅游"]}, {"tk": [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["旅游", "lǚyóu", "viajar"], ["？"]], "a": "西安", "alt": ["去西安"]}, {"tk": [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["在", "zài", "en, estar en"], ["哪儿", "nǎr", "dónde"], ["看", "kàn", "ver, leer"], ["了", "le", "ya (cambio)"], ["介绍", "jièshào", "presentación, información"], ["？"]], "a": "网上", "alt": ["在网上"]}, {"tk": [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["觉得", "juéde", "sentir que, creer"], ["这个时候", "zhège shíhou", "en esta época"], ["去", "qù", "ir"], ["西安", "Xī'ān", "Xi'an (ciudad)"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "很不错", "alt": ["不错"]}, {"tk": [["谁", "shéi", "quién"], ["来", "lái", "venir"], ["买票", "mǎi piào", "comprar boletos"], ["？"]], "a": "刘明", "alt": []}, {"tk": [["这个月", "zhège yuè", "este mes"], ["刘明", "Liú Míng", "Liu Ming (nombre)"], ["每", "měi", "cada"], ["天", "tiān", "día"], ["都", "dōu", "todos"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "很累", "alt": ["累"]}, {"tk": [["王一雪", "Wáng Yīxuě", "Wang Yixue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["让", "ràng", "pedir que, hacer que"], ["刘明", "Liú Míng", "Liu Ming (nombre)"], ["做", "zuò", "hacer, cocinar"], ["什么", "shénme", "qué"], ["？"]], "a": "休息", "alt": ["休息休息"]}, {"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["下班", "xiàbān", "salir del trabajo"], ["的", "de", "de (de quién es)"], ["时候", "shíhou", "momento, cuando"], ["工作", "gōngzuò", "trabajo"], ["做完", "zuò wán", "terminar"], ["了", "le", "ya (cambio)"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "没做完", "alt": ["没有", "没"]}, {"tk": [["菜", "cài", "comida, platillo"], ["做好", "zuò hǎo", "dejar listo"], ["了", "le", "ya (cambio)"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "做好了", "alt": ["都做好了"]}, {"tk": [["刘明", "Liú Míng", "Liu Ming (nombre)"], ["说", "shuō", "decir"], ["：“"], ["你", "nǐ", "tú"], ["想好", "xiǎng hǎo", "decidir"], ["了", "le", "ya (cambio)"], ["，"], ["我", "wǒ", "yo"], ["来", "lái", "venir"], ["买", "mǎi", "comprar"], ["______。”"]], "a": "票", "alt": []}], "n": [5, 10, 15]}}, "4": {"qd": [[{"hz": "我想买条裤子。", "ok": "Quiero comprar un pantalón.", "bad": ["Quiero comprar una falda.", "Quiero comprar dos pantalones."]}, {"hz": "我们进去看看吧。", "ok": "Entremos a ver.", "bad": ["Vámonos a casa.", "Salgamos a ver."]}, {"hz": "绿色的吧。", "ok": "La verde.", "bad": ["La roja.", "La negra."]}], [{"hz": "妈妈，我们来过这家商场吗？", "ok": "Mamá, ¿ya habíamos venido a este centro comercial?", "bad": ["Mamá, ¿ya habíamos venido a este restaurante?", "Mamá, ¿nunca hemos venido a este centro comercial?"]}, {"hz": "没来过，这是新开的。", "ok": "No, es nuevo.", "bad": ["Sí, venimos el año pasado.", "No, ya lo cerraron."]}, {"hz": "因为我喜欢白色啊！", "ok": "¡Porque me gusta el blanco!", "bad": ["¡Porque me gusta el rojo!", "¡Porque no me gusta el blanco!"]}, {"hz": "妈妈，我想买个新书包。", "ok": "Mamá, quiero comprar una mochila nueva.", "bad": ["Mamá, quiero comprar un libro nuevo.", "Mamá, quiero vender mi mochila."]}, {"hz": "这么多漂亮的书包！", "ok": "¡Cuántas mochilas bonitas!", "bad": ["¡Qué mochilas tan caras!", "¡Qué pocas mochilas bonitas!"]}], [{"hz": "你有很多白色的衣服，为什么还买白色的？", "ok": "Ya tienes mucha ropa blanca, ¿por qué otra vez blanco?", "bad": ["Ya tienes mucha ropa roja, ¿por qué otra vez rojo?", "Ya tienes muchos pantalones blancos, ¿por qué no compras otro?"]}, {"hz": "我觉得这条白色的不太好看，你试试那条红色的吧。", "ok": "Creo que este blanco no se ve tan bien; pruébate ese rojo.", "bad": ["Creo que este blanco no se ve tan bien; pruébate ese verde.", "Creo que este blanco se ve muy bien; pruébate otro blanco."]}, {"hz": "我没穿过红色的，红色的好看吗？", "ok": "Nunca me he puesto rojo, ¿se ve bien el rojo?", "bad": ["Siempre me pongo rojo, ¿se ve bien el rojo?", "Nunca me he puesto blanco, ¿se ve bien el blanco?"]}, {"hz": "就是因为没穿过，所以要试试啊！", "ok": "¡Justo porque nunca te lo has puesto, tienes que probártelo!", "bad": ["¡Como ya te lo pusiste, no hace falta probarlo!", "¡Justo porque nunca te lo has puesto, no lo compres!"]}, {"hz": "好，那边卖书包，我们过去看看吧。", "ok": "Bueno, allá venden mochilas, vamos a ver.", "bad": ["Bueno, aquí venden mochilas, vamos a ver.", "Bueno, allá venden ropa, vamos a ver."]}, {"hz": "不错，我也觉得绿色的更好看。", "ok": "Muy bien, yo también creo que la verde se ve mejor.", "bad": ["Muy bien, pero yo creo que la roja se ve mejor.", "Bueno, pero yo creo que la verde es más cara."]}, {"hz": "因为是新开的，所以这几天东西很便宜。", "ok": "Como es nuevo, estos días las cosas están baratas.", "bad": ["Como es nuevo, estos días las cosas están caras.", "Como ya es viejo, estos días las cosas están baratas."]}]], "mc": {"t": [["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"]], "lines": [[["刘小雪", "Liú Xiǎoxuě", "Liu Xiaoxue (nombre)"], ["和", "hé", "y"], ["妈妈", "māma", "mamá"], ["去", "qù", "ir"], ["了", "le", "ya (cambio)"], ["一家", "yì jiā", "un (negocio)"], ["新开", "xīn kāi", "recién abierto"], ["的", "de", "de (de quién es)"], ["商场", "shāngchǎng", "centro comercial"], ["。"], ["因为", "yīnwèi", "porque"], ["是", "shì", "ser"], ["新开", "xīn kāi", "recién abierto"], ["的", "de", "de (de quién es)"], ["，"], ["所以", "suǒyǐ", "por eso, así que"], ["这几天", "zhè jǐ tiān", "estos días"], ["东西", "dōngxi", "cosas"], ["很便宜", "hěn piányi", "muy barato"], ["。"]], [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["一条", "yì tiáo", "un (pantalón)"], ["白色", "báisè", "blanco"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["，"], ["因为", "yīnwèi", "porque"], ["她", "tā", "ella"], ["喜欢", "xǐhuan", "gustar"], ["白色", "báisè", "blanco"], ["。"]], [["妈妈", "māma", "mamá"], ["觉得", "juéde", "sentir que, creer"], ["白色", "báisè", "blanco"], ["的", "de", "de (de quién es)"], ["不太", "bú tài", "no muy"], ["好看", "hǎokàn", "bonito, se ve bien"], ["，"], ["让", "ràng", "pedir que, hacer que"], ["她", "tā", "ella"], ["试试", "shìshi", "probar(se)"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["。"]], [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["没穿过", "méi chuānguo", "nunca se lo ha puesto"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["。"], ["她", "tā", "ella"], ["试了试", "shì le shì", "se lo probó"], ["，"], ["觉得", "juéde", "sentir que, creer"], ["自己", "zìjǐ", "uno mismo"], ["穿", "chuān", "ponerse, vestir"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["也", "yě", "también"], ["很", "hěn", "muy"], ["好看", "hǎokàn", "bonito, se ve bien"], ["。"]], [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["还", "hái", "todavía, además"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["一个", "yí ge", "un, una"], ["新书包", "xīn shūbāo", "mochila nueva"], ["。"], ["那边", "nàbian", "allá"], ["有", "yǒu", "tener, hay"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["、"], ["绿色", "lǜsè", "verde"], ["的", "de", "de (de quién es)"], ["、"], ["黑色", "hēisè", "negro"], ["的", "de", "de (de quién es)"], ["书包", "shūbāo", "mochila"], ["。"]], [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["买", "mǎi", "comprar"], ["了", "le", "ya (cambio)"], ["绿色", "lǜsè", "verde"], ["的", "de", "de (de quién es)"], ["，"], ["妈妈", "māma", "mamá"], ["也", "yě", "también"], ["觉得", "juéde", "sentir que, creer"], ["绿色", "lǜsè", "verde"], ["的", "de", "de (de quién es)"], ["更", "gèng", "más, todavía más"], ["好看", "hǎokàn", "bonito, se ve bien"], ["。"]]], "q": [{"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["和", "hé", "y"], ["谁", "shéi", "quién"], ["去", "qù", "ir"], ["了", "le", "ya (cambio)"], ["商场", "shāngchǎng", "centro comercial"], ["？"]], "a": "妈妈", "alt": ["和妈妈"]}, {"tk": [["这", "zhè", "este, esto"], ["家", "jiā", "casa, familia"], ["商场", "shāngchǎng", "centro comercial"], ["是", "shì", "ser"], ["新开", "xīn kāi", "recién abierto"], ["的", "de", "de (de quién es)"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "是", "alt": ["是新开的", "是的"]}, {"tk": [["这几天", "zhè jǐ tiān", "estos días"], ["商场", "shāngchǎng", "centro comercial"], ["的", "de", "de (de quién es)"], ["东西", "dōngxi", "cosas"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "很便宜", "alt": ["便宜"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["什么", "shénme", "qué"], ["颜色", "yánsè", "color"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["？"]], "a": "白色", "alt": ["白色的"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["为什么", "wèi shénme", "¿por qué?"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["白色", "báisè", "blanco"], ["的", "de", "de (de quién es)"], ["？"]], "a": "因为她喜欢白色", "alt": ["她喜欢白色", "喜欢白色"]}, {"tk": [["妈妈", "māma", "mamá"], ["让", "ràng", "pedir que, hacer que"], ["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["试", "shì", "probar, probarse"], ["什么", "shénme", "qué"], ["颜色", "yánsè", "color"], ["的", "de", "de (de quién es)"], ["？"]], "a": "红色", "alt": ["红色的"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["穿过", "chuānguo", "haberse puesto"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "没穿过", "alt": ["没有", "没"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["觉得", "juéde", "sentir que, creer"], ["自己", "zìjǐ", "uno mismo"], ["穿", "chuān", "ponerse, vestir"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["怎么样", "zěnmeyàng", "¿qué tal?"], ["？"]], "a": "很好看", "alt": ["好看", "也很好看"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["还", "hái", "todavía, además"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["什么", "shénme", "qué"], ["？"]], "a": "书包", "alt": ["新书包", "一个新书包"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["买", "mǎi", "comprar"], ["了", "le", "ya (cambio)"], ["什么", "shénme", "qué"], ["颜色", "yánsè", "color"], ["的", "de", "de (de quién es)"], ["书包", "shūbāo", "mochila"], ["？"]], "a": "绿色", "alt": ["绿色的"]}, {"tk": [["妈妈", "māma", "mamá"], ["觉得", "juéde", "sentir que, creer"], ["什么", "shénme", "qué"], ["颜色", "yánsè", "color"], ["的", "de", "de (de quién es)"], ["书包", "shūbāo", "mochila"], ["更", "gèng", "más, todavía más"], ["好看", "hǎokàn", "bonito, se ve bien"], ["？"]], "a": "绿色", "alt": ["绿色的"]}, {"tk": [["妈妈", "māma", "mamá"], ["觉得", "juéde", "sentir que, creer"], ["白色", "báisè", "blanco"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["好看", "hǎokàn", "bonito, se ve bien"], ["吗", "ma", "¿…? (pregunta)"], ["？"]], "a": "不太好看", "alt": ["不好看"]}, {"tk": [["小雪", "Xiǎoxuě", "Xiaoxue (nombre)"], ["想", "xiǎng", "querer, pensar"], ["买", "mǎi", "comprar"], ["一", "yī", "uno"], ["______"], ["白色", "báisè", "blanco"], ["的", "de", "de (de quién es)"], ["裤子", "kùzi", "pantalón"], ["。"]], "a": "条", "alt": []}, {"tk": [["那边", "nàbian", "allá"], ["有", "yǒu", "tener, hay"], ["红色", "hóngsè", "rojo"], ["的", "de", "de (de quién es)"], ["、"], ["绿色", "lǜsè", "verde"], ["的", "de", "de (de quién es)"], ["、______"], ["的", "de", "de (de quién es)"], ["书包", "shūbāo", "mochila"], ["。"]], "a": "黑色", "alt": ["黑"]}, {"tk": [["因为", "yīnwèi", "porque"], ["是", "shì", "ser"], ["新开", "xīn kāi", "recién abierto"], ["的", "de", "de (de quién es)"], ["，______"], ["这几天", "zhè jǐ tiān", "estos días"], ["东西", "dōngxi", "cosas"], ["很便宜", "hěn piányi", "muy barato"], ["。"]], "a": "所以", "alt": []}], "n": [5, 10, 15]}}, "5": {"qd": [[{"hz": "你快点儿吧。", "ok": "Apúrate.", "bad": ["Ve despacio.", "Ya vámonos."]}, {"hz": "不是，奶茶是爷爷买的。", "ok": "No, el té con leche lo compró el abuelo.", "bad": ["No, el té con leche lo compró la abuela.", "Sí, el té con leche lo hice yo."]}, {"hz": "都12点了，我们吃饭吧。", "ok": "Ya son las 12, vamos a comer.", "bad": ["Ya son las 2, vamos a comer.", "Ya son las 12, vamos a dormir."]}], [{"hz": "还有时间，你上来吧。", "ok": "Todavía hay tiempo, sube tú.", "bad": ["Ya no hay tiempo, sube tú.", "Todavía hay tiempo, baja tú."]}, {"hz": "我不上去了，就在下面等你。", "ok": "No voy a subir, te espero aquí abajo.", "bad": ["Voy a subir, espérame arriba.", "No voy a subir, te espero en el coche."]}, {"hz": "那我一会儿就下去。", "ok": "Entonces bajo en un momento.", "bad": ["Entonces subo en un momento.", "Entonces bajo mañana."]}, {"hz": "这是送你们的礼物。", "ok": "Esto es un regalo para ustedes.", "bad": ["Esto es un regalo para los niños.", "Esto es comida para ustedes."]}, {"hz": "都是我自己做的，你们多吃点儿。", "ok": "Todo lo hice yo, coman mucho.", "bad": ["Todo lo compré, coman mucho.", "Todo lo hice yo, coman poquito."]}], [{"hz": "家月，快下来吧，第一次去中国朋友家，别晚了。", "ok": "Jiayue, baja rápido; es la primera vez que vamos a casa de amigos chinos, no lleguemos tarde.", "bad": ["Jiayue, baja rápido; es la segunda vez que vamos a casa de amigos chinos, no lleguemos tarde.", "Jiayue, sube rápido; es la primera vez que vamos a casa de amigos chinos, no lleguemos tarde."]}, {"hz": "没事，一雪姐说11点前到就可以。", "ok": "No pasa nada, la hermana Yixue dijo que basta con llegar antes de las 11.", "bad": ["No pasa nada, la hermana Yixue dijo que basta con llegar antes de las 12.", "No pasa nada, la hermana Yixue dijo que basta con llegar después de las 11."]}, {"hz": "我给你们介绍一下，这是孩子们的爷爷、奶奶。", "ok": "Les presento: son el abuelo y la abuela de los niños.", "bad": ["Les presento: son el papá y la mamá de los niños.", "Les presento: son los maestros de los niños."]}, {"hz": "你们太客气了，还拿这么多礼物来！", "ok": "¡Qué amables, no se hubieran molestado con tantos regalos!", "bad": ["¡Qué amables, no se hubieran molestado con tanta comida!", "¿Por qué no trajeron regalos?"]}, {"hz": "奶茶也很好喝，是您自己做的吗？", "ok": "El té con leche también está muy rico, ¿usted lo hizo?", "bad": ["El café también está muy rico, ¿usted lo hizo?", "El té con leche no está rico, ¿usted lo hizo?"]}, {"hz": "就在前边的商场，吃完饭你们可以跟我去看看。", "ok": "En el centro comercial de enfrente; cuando terminemos de comer pueden venir conmigo a verlo.", "bad": ["En el centro comercial de atrás; cuando terminemos de comer pueden venir conmigo a verlo.", "En el centro comercial de enfrente; antes de comer pueden ir solas a verlo."]}, {"hz": "因为吃了太多东西，我们吃完饭是走回酒店的。", "ok": "Como comimos demasiado, después de comer regresamos caminando al hotel.", "bad": ["Como comimos demasiado, después de comer regresamos en taxi al hotel.", "Como comimos demasiado, después de comer regresamos caminando a casa."]}]], "mc": {"t": [["第一次", "dì yī cì", "la primera vez"], ["去", "qù", "ir"], ["中国朋友", "Zhōngguó péngyou", "amigos chinos"], ["家", "jiā", "casa, familia"]], "lines": [[["回国", "huí guó", "regresar a su país"], ["前一天", "qián yì tiān", "un día antes"], ["，"], ["白家月", "Bái Jiāyuè", "Bai Jiayue (nombre)"], ["和", "hé", "y"], ["安妮", "Ānnī", "Annie (nombre)"], ["去", "qù", "ir"], ["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["家", "jiā", "casa, familia"], ["。"], ["这", "zhè", "este, esto"], ["是", "shì", "ser"], ["她们", "tāmen", "ellas"], ["第一次", "dì yī cì", "la primera vez"], ["去", "qù", "ir"], ["中国朋友", "Zhōngguó péngyou", "amigos chinos"], ["家", "jiā", "casa, familia"], ["。"]], [["安妮", "Ānnī", "Annie (nombre)"], ["在", "zài", "en, estar en"], ["下面", "xiàmiàn", "abajo"], ["等", "děng", "esperar"], ["家月", "Jiāyuè", "Jiayue (nombre)"], ["，"], ["她", "tā", "ella"], ["说", "shuō", "decir"], ["：“"], ["快", "kuài", "rápido; apúrate"], ["下来", "xiàlái", "bajar (hacia acá)"], ["吧", "ba", "(para sugerir)"], ["，"], ["别", "bié", "no (hagas)"], ["晚", "wǎn", "tarde"], ["了", "le", "ya (cambio)"], ["。”"]], [["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["说", "shuō", "decir"], ["11点", "shíyī diǎn", "las 11"], ["前", "qián", "antes"], ["到", "dào", "llegar"], ["就", "jiù", "justo, precisamente; entonces"], ["可以", "kěyǐ", "poder (permiso)"], ["。"]], [["到", "dào", "llegar"], ["了", "le", "ya (cambio)"], ["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["家", "jiā", "casa, familia"], ["，"], ["她", "tā", "ella"], ["给", "gěi", "a, para (a quién va la acción)"], ["她们", "tāmen", "ellas"], ["介绍", "jièshào", "presentación, información"], ["了", "le", "ya (cambio)"], ["孩子们", "háizimen", "los niños"], ["的", "de", "de (de quién es)"], ["爷爷", "yéye", "abuelo"], ["、"], ["奶奶", "nǎinai", "abuela"], ["。"]], [["家月", "Jiāyuè", "Jiayue (nombre)"], ["和", "hé", "y"], ["安妮", "Ānnī", "Annie (nombre)"], ["给", "gěi", "a, para (a quién va la acción)"], ["爷爷", "yéye", "abuelo"], ["、"], ["奶奶", "nǎinai", "abuela"], ["和", "hé", "y"], ["孩子们", "háizimen", "los niños"], ["准备", "zhǔnbèi", "preparar"], ["了", "le", "ya (cambio)"], ["礼物", "lǐwù", "regalo"], ["。"]], [["12点", "shí'èr diǎn", "las 12"], ["的", "de", "de (de quién es)"], ["时候", "shíhou", "momento, cuando"], ["，"], ["他们", "tāmen", "ellos"], ["一起", "yìqǐ", "juntos"], ["吃饭", "chīfàn", "comer (una comida)"], ["。"], ["饭菜", "fàncài", "comida"], ["都", "dōu", "todos"], ["是", "shì", "ser"], ["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["自己", "zìjǐ", "uno mismo"], ["做", "zuò", "hacer, cocinar"], ["的", "de", "de (de quién es)"], ["，"], ["奶茶", "nǎichá", "té con leche (bubble tea)"], ["是", "shì", "ser"], ["爷爷", "yéye", "abuelo"], ["买", "mǎi", "comprar"], ["的", "de", "de (de quién es)"], ["。"]], [["因为", "yīnwèi", "porque"], ["吃", "chī", "comer"], ["了", "le", "ya (cambio)"], ["太多", "tài duō", "demasiado"], ["东西", "dōngxi", "cosas"], ["，"], ["她们", "tāmen", "ellas"], ["吃完饭", "chī wán fàn", "después de comer"], ["是", "shì", "ser"], ["走回", "zǒu huí", "regresar caminando"], ["酒店", "jiǔdiàn", "hotel"], ["的", "de", "de (de quién es)"], ["。"]]], "q": [{"tk": [["白家月", "Bái Jiāyuè", "Bai Jiayue (nombre)"], ["和", "hé", "y"], ["安妮", "Ānnī", "Annie (nombre)"], ["去", "qù", "ir"], ["谁", "shéi", "quién"], ["家", "jiā", "casa, familia"], ["？"]], "a": "一雪姐家", "alt": ["王一雪家", "一雪家"]}, {"tk": [["这", "zhè", "este, esto"], ["是", "shì", "ser"], ["她们", "tāmen", "ellas"], ["第几次", "dì jǐ cì", "qué número de vez"], ["去", "qù", "ir"], ["中国朋友", "Zhōngguó péngyou", "amigos chinos"], ["家", "jiā", "casa, familia"], ["？"]], "a": "第一次", "alt": []}, {"tk": [["安妮", "Ānnī", "Annie (nombre)"], ["在", "zài", "en, estar en"], ["哪儿", "nǎr", "dónde"], ["等", "děng", "esperar"], ["家月", "Jiāyuè", "Jiayue (nombre)"], ["？"]], "a": "下面", "alt": ["在下面"]}, {"tk": [["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["说", "shuō", "decir"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "hora"], ["前", "qián", "antes"], ["到", "dào", "llegar"], ["就", "jiù", "justo, precisamente; entonces"], ["可以", "kěyǐ", "poder (permiso)"], ["？"]], "a": "11点", "alt": ["十一点"]}, {"tk": [["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["给", "gěi", "a, para (a quién va la acción)"], ["她们", "tāmen", "ellas"], ["介绍", "jièshào", "presentación, información"], ["了", "le", "ya (cambio)"], ["谁", "shéi", "quién"], ["？"]], "a": "爷爷、奶奶", "alt": ["爷爷奶奶", "孩子们的爷爷奶奶"]}, {"tk": [["她们", "tāmen", "ellas"], ["给", "gěi", "a, para (a quién va la acción)"], ["孩子们", "háizimen", "los niños"], ["准备", "zhǔnbèi", "preparar"], ["了", "le", "ya (cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "礼物", "alt": []}, {"tk": [["他们", "tāmen", "ellos"], ["几", "jǐ", "cuántos"], ["点", "diǎn", "hora"], ["吃饭", "chīfàn", "comer (una comida)"], ["？"]], "a": "12点", "alt": ["十二点"]}, {"tk": [["饭菜", "fàncài", "comida"], ["是", "shì", "ser"], ["谁", "shéi", "quién"], ["做", "zuò", "hacer, cocinar"], ["的", "de", "de (de quién es)"], ["？"]], "a": "一雪姐", "alt": ["一雪姐自己做的", "王一雪", "一雪"]}, {"tk": [["奶茶", "nǎichá", "té con leche (bubble tea)"], ["是", "shì", "ser"], ["谁", "shéi", "quién"], ["买", "mǎi", "comprar"], ["的", "de", "de (de quién es)"], ["？"]], "a": "爷爷", "alt": ["刘爷爷"]}, {"tk": [["她们", "tāmen", "ellas"], ["是", "shì", "ser"], ["怎么", "zěnme", "cómo"], ["回", "huí", "regresar"], ["酒店", "jiǔdiàn", "hotel"], ["的", "de", "de (de quién es)"], ["？"]], "a": "走回酒店的", "alt": ["走回去的", "走回去", "走"]}, {"tk": [["她们", "tāmen", "ellas"], ["为什么", "wèi shénme", "¿por qué?"], ["走回", "zǒu huí", "regresar caminando"], ["酒店", "jiǔdiàn", "hotel"], ["？"]], "a": "因为吃了太多东西", "alt": ["吃了太多东西", "吃太多了"]}, {"tk": [["她们", "tāmen", "ellas"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["去", "qù", "ir"], ["一雪姐", "Yīxuě jiě", "la hermana Yixue"], ["家", "jiā", "casa, familia"], ["？"]], "a": "回国前一天", "alt": []}, {"tk": [["安妮", "Ānnī", "Annie (nombre)"], ["说", "shuō", "decir"], ["：“"], ["快", "kuài", "rápido; apúrate"], ["下来", "xiàlái", "bajar (hacia acá)"], ["吧", "ba", "(para sugerir)"], ["，"], ["别", "bié", "no (hagas)"], ["______"], ["了", "le", "ya (cambio)"], ["。”"]], "a": "晚", "alt": []}, {"tk": [["吃完饭", "chī wán fàn", "después de comer"], ["她们", "tāmen", "ellas"], ["回", "huí", "regresar"], ["哪儿", "nǎr", "dónde"], ["？"]], "a": "酒店", "alt": ["回酒店"]}, {"tk": [["爷爷", "yéye", "abuelo"], ["买", "mǎi", "comprar"], ["了", "le", "ya (cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "奶茶", "alt": []}], "n": [5, 10, 15]}}};
+  var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
+  var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
+  var has=function(k){var n=cur&&NEW[cur.id];return !!n&&(k!=='w'||!!n.qd)};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var e2=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.w))s.w=[];if(!Array.isArray(s.x))s.x=[];return s};
+  if(!S.dif)S.dif={};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='w'&&k!=='x')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s[k][lv]||0))s[k][lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var btn=function(g,s){return '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'"><span class="ic">'+g.ic+'</span><span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="tot"><span class="s">★</span> '+psum(s[g.k])+' / 9 · 3 niveles</span></span></button>'};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    var d=box.querySelector('[data-g="d"]');
+    if(has('w')){if(d)d.insertAdjacentHTML('afterend',btn(GW,s));else box.insertAdjacentHTML('beforeend',btn(GW,s));}
+    box.insertAdjacentHTML('beforeend',btn(GX,s));   // el Mini cuento siempre al final
+  };
+  var _start=start; start=function(k,lv,go){
+    if(k!=='w'&&k!=='x')return _start.apply(this,arguments);
+    if(!has(k))return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game=k;level=0;renderGames();
+    if(k==='w')gQueDijo(lv);else gCuento(lv,go)};
+  function pickLv(k,lv){var s=st(cur.id),open=function(i){return i===0||(s[k][i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s[k][i]||0)<3)break}}
+    if(!open(lv))lv=0;return {lv:lv,open:open,s:s}}
+  function bar(k,lv,open,s,names){return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-'+k+'lv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+names[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s[k][i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+  function starsFor(err){return err===0?3:err<=2?2:1}
+
+  /* ===== ¿Qué dijo? ===== */
+  function gQueDijo(lv0){
+    var P=pickLv('w',lv0),lv=P.lv,items=NEW[cur.id].qd[lv];
+    var names=items.map?['3 frases','5 frases','7 frases']:[];
+    names=NEW[cur.id].qd.map(function(x){return x.length+' frases'});
+    var deck=shuffle(items),i=0,err=0,busy=false,alive=true;
+    cleanup=function(){alive=false;try{speechSynthesis.cancel()}catch(e){}};
+    function draw(){
+      if(!alive)return;
+      if(i>=deck.length)return fin();
+      var it=deck[i],ops=shuffle([{t:it.ok,ok:true}].concat(it.bad.map(function(b){return {t:b,ok:false}})));
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,P.s,names)+
+        '<h3>¿Qué dijo?</h3><p class="sub">Escucha la frase y elige lo que significa. Las otras dos opciones tienen un error muy pequeño: escucha con atención.</p>'+voiceNote()+
+        '<div class="qd-ear"><button class="btn primary qd-say">🔊 Escuchar</button><span class="count">'+(i+1)+' / '+deck.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<div class="qd-ops">'+ops.map(function(o,j){return '<button class="qd-op" data-j="'+j+'">'+e2(o.t)+'</button>'}).join('')+'</div><p class="qd-fb" aria-live="polite"></p></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var sayIt=function(){say(it.hz)};
+      stage.querySelector('.qd-say').onclick=sayIt;setTimeout(function(){if(alive)sayIt()},300);
+      busy=false;
+      stage.querySelector('.qd-ops').onclick=function(e){
+        var b=e.target.closest('.qd-op');if(!b||busy)return;busy=true;
+        var o=ops[+b.dataset.j],fb=stage.querySelector('.qd-fb');
+        stage.querySelectorAll('.qd-op').forEach(function(x,j){if(ops[j].ok)x.classList.add('good')});
+        if(o.ok){fb.innerHTML='✅ ¡Bien! <span class="zh">'+e2(it.hz)+'</span>'}
+        else{err++;b.classList.add('bad');fb.innerHTML='❌ Dijo: <span class="zh">'+e2(it.hz)+'</span> = '+e2(it.ok);say(it.hz)}
+        fb.insertAdjacentHTML('beforeend','<div class="row"><button class="btn go qd-next">Siguiente →</button></div>');
+        stage.querySelector('.qd-next').onclick=function(){i++;draw()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('w',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.w[lv]||0)>=2;
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Sin errores!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+
+        '<div class="row"><button class="btn" data-wa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-wn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var a=stage.querySelector('[data-wa]');if(a)a.onclick=function(){start('w',lv)};
+      var nx=stage.querySelector('[data-wn]');if(nx)nx.onclick=function(){start('w',lv+1)};
+    }
+    draw();
+  }
+
+  /* ===== Mini cuento ===== */
+  function difList(){var d=S.dif[cur.id]||(S.dif[cur.id]=[]);return d}
+  function tokHtml(tks){return tks.map(function(t){
+    if(t.length===1)return e2(t[0]);
+    return '<span class="mc-w" data-w="'+e2(t[0])+'" data-py="'+e2(t[1])+'" data-es="'+e2(t[2])+'">'+e2(t[0])+'</span>'}).join('')}
+  function clean(s){return String(s).replace(/[\s　，。！？、；：“”‘’（）《》…,.!?;:'"()\-—_]/g,'')}
+  function gCuento(lv0,go){
+    var P=pickLv('x',lv0),lv=P.lv,M=NEW[cur.id].mc,N=M.n[lv];
+    var names=M.n.map(function(n){return n+' preguntas'});
+    var alive=true,pop=null;
+    cleanup=function(){alive=false;document.removeEventListener('copy',noCopy,true);document.removeEventListener('cut',noCopy,true);try{speechSynthesis.cancel()}catch(e){}if(pop)pop.remove()};
+    function noCopy(e){if(stage.contains(e.target)||e.target===document||e.target===document.body){e.preventDefault()}}
+    document.addEventListener('copy',noCopy,true);document.addEventListener('cut',noCopy,true);
+    var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
+    var head='<div class="mc">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
+    var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
+      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+    function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
+    if(!go){
+      stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
+        '<div class="row"><button class="btn go mc-go">Ya lo leí: empezar preguntas ✍️</button></div></div>';
+      bind();stage.querySelector('.mc-go').onclick=function(){start('x',lv,true)};return;
+    }
+    function ask(){
+      if(!alive)return;
+      if(i>=qs.length)return fin();
+      var q=qs[i];tries=0;
+      stage.innerHTML=head+story+'<div class="mc-q"><div class="mc-qh"><span class="count">Pregunta '+(i+1)+' / '+qs.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<p class="zh mc-qt">'+tokHtml(q.tk)+'</p><div class="mc-boxes" aria-hidden="true">'+q.a.split('').map(function(){return '<i></i>'}).join('')+'</div>'+
+        '<p class="sub" style="margin:2px 0 6px">La respuesta lleva '+q.a.length+' carácter'+(q.a.length>1?'es':'')+'.</p>'+
+        '<form class="mc-form" autocomplete="off"><input class="mc-in zh" lang="zh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe tu respuesta en chino"><button class="btn go" type="submit">Revisar</button></form>'+
+        '<p class="qd-fb" aria-live="polite"></p></div>'+difHtml()+'</div>';
+      bind();
+      var inp=stage.querySelector('.mc-in'),fb=stage.querySelector('.qd-fb');
+      ['paste','drop','dragover'].forEach(function(ev){inp.addEventListener(ev,function(e){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'})});
+      inp.addEventListener('beforeinput',function(e){if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'||e.inputType==='insertReplacementText'&&e.data&&e.data.length>3){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'}});
+      inp.addEventListener('input',function(){var v=clean(inp.value).length,b=stage.querySelectorAll('.mc-boxes i');b.forEach(function(x,j){x.classList.toggle('on',j<v)})});
+      try{inp.focus({preventScroll:true})}catch(e){}
+      stage.querySelector('.mc-form').onsubmit=function(e){
+        e.preventDefault();var v=clean(inp.value);if(!v)return;
+        if(/[a-zA-Z]/.test(v)){fb.innerHTML='✍️ Escribe con <b>caracteres chinos</b>, no con letras. Activa el teclado chino (pinyin) de tu dispositivo.';return}
+        var okList=[q.a].concat(q.alt||[]).map(clean);
+        if(okList.indexOf(v)>=0){
+          fb.innerHTML='✅ ¡Correcto! <span class="zh">'+e2(q.a)+'</span><div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+          inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};return;
+        }
+        err++;tries++;stage.querySelector('.qd-err').textContent='Errores: '+err;
+        if(tries<2){fb.innerHTML='❌ No es correcto. Lee otra vez el cuento e inténtalo otra vez.';inp.select();return}
+        fb.innerHTML='❌ La respuesta era <span class="zh">'+e2(q.a)+'</span>.<div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+        inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('x',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.x[lv]||0)>=2;
+      stage.innerHTML='<div class="mc">'+bar('x',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Todas bien a la primera!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+difHtml()+
+        '<div class="row"><button class="btn" data-xa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-xn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      bind();
+      var a=stage.querySelector('[data-xa]');if(a)a.onclick=function(){start('x',lv)};
+      var nx=stage.querySelector('[data-xn]');if(nx)nx.onclick=function(){start('x',lv+1)};
+    }
+    function bind(){
+      stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
+      var last={t:0,el:null};
+      stage.querySelectorAll('.mc-w').forEach(function(w){
+        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
+        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+      });
+    }
+    function show(w){
+      if(pop)pop.remove();
+      var hz=w.dataset.w,py=w.dataset.py,es=w.dataset.es,d=difList();
+      if(!d.some(function(x){return x[0]===hz})){d.push([hz,py,es]);save()}
+      pop=document.createElement('div');pop.className='mc-pop';pop.setAttribute('role','dialog');
+      pop.innerHTML='<span class="zh">'+e2(hz)+'</span><span class="py">'+e2(py)+'</span><span class="es">'+e2(es)+'</span><div class="row"><button class="btn mc-ps">🔊</button><button class="btn mc-pc">Cerrar</button></div><small>Guardada en Mis palabras difíciles</small>';
+      document.body.appendChild(pop);
+      var r=w.getBoundingClientRect(),pw=Math.min(260,innerWidth-24);pop.style.width=pw+'px';
+      pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2))+'px';
+      pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?Math.max(8,r.top-pop.offsetHeight-8):r.bottom+8)+'px';
+      pop.querySelector('.mc-ps').onclick=function(){say(hz)};
+      pop.querySelector('.mc-pc').onclick=function(){pop.remove();pop=null};
+      say(hz);
+      var sm=stage.querySelector('.mc-dif summary');if(sm)sm.textContent='📒 Mis palabras difíciles ('+d.length+')';
+    }
+    ask();
+  }
+})();
+
+</script>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../aula.js"></script>
+<script>
+/* Conexión con el Aula: el avance se guarda en la cuenta del alumno */
+(function(){
+  var APP="hsk2-3.0", KEY="chinoDivertidoHSK2v3", yo=null, t0=Date.now(), timer=null;
+  function subir(){ if(!yo) return; clearTimeout(timer); timer=setTimeout(function(){
+    var o={}; o[KEY]=localStorage.getItem(KEY); Aula.guardarAvance(APP,o).catch(function(){}); },1200); }
+  var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
+  var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
+  var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
+      var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
+      Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
+    return r; };
+  Aula.protegerApp(APP).then(async function(u){
+    if(!u) return; yo=u;
+    var marca='aula-dueno-'+APP, local=localStorage.getItem(KEY), d=null;
+    try{ d=await Aula.leerAvance(APP); }catch(e){ return; }
+    var srv=d&&d[KEY]!=null?d[KEY]:null;
+    if(localStorage.getItem(marca)!==String(u.id)){
+      localStorage.setItem(marca,String(u.id));
+      if(srv!==null) localStorage.setItem(KEY,srv); else localStorage.removeItem(KEY);
+      if((srv||null)!==(local||null)){ location.reload(); return; }
+    } else if(srv!==null && srv!==local){
+      localStorage.setItem(KEY,srv); location.reload(); return;
+    } else if(srv===null && local){ subir(); }
+    Aula.mandarPendientes();
+  });
+})();
+</script>
+<style id="modern-2d-theme">
+/* ===== REDISEÑO 2D MODERNO (Sin modificar estructura ni lógica) ===== */
+:root{
+  --bg:#E6F0F8;
+  --surface:#FFFFFF;
+  --surface2:#F3F8FC;
+  --ink:#14243B;
+  --muted:#5B7088;
+  --line:#CBD9E6;
+  --red:#EF4444;
+  --red-dark:#B91C1C;
+  --red-soft:#FEE2E2;
+  --jade:#10B981;
+  --jade-dark:#047857;
+  --jade-soft:#D1FAE5;
+  --sun:#F59E0B;
+  --sun-dark:#B45309;
+  --sky:#3B82F6;
+  --sky-dark:#1D4ED8;
+  --sky-soft:#DBEAFE;
+  --r:22px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1522; --surface:#152336; --surface2:#1C2E45;
+    --ink:#F1F5F9; --muted:#94A3B8; --line:#2B415C;
+    --red:#F87171; --red-dark:#991B1B; --red-soft:#3B1919;
+    --jade:#34D399; --jade-dark:#065F46; --jade-soft:#10382B;
+    --sky:#60A5FA; --sky-dark:#1E40AF; --sky-soft:#172C4D;
+  }
+}
+
+body{
+  background:radial-gradient(circle at 15% 10%, rgba(59,130,246,.08), transparent 35%),
+             radial-gradient(circle at 85% 90%, rgba(16,185,129,.08), transparent 35%),
+             var(--bg);
+}
+
+/* Encabezado y pastillas */
+.seal{
+  border-radius:16px;
+  background:linear-gradient(145deg,#FF5A52,var(--red));
+  box-shadow:0 5px 0 var(--red-dark), 0 10px 20px rgba(239,68,68,.25);
+  transform:rotate(-5deg);
+  transition:transform .2s;
+}
+.seal:hover{transform:rotate(0deg) scale(1.06)}
+
+.pill,.toggle{
+  border-radius:999px;
+  border:2px solid var(--line);
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .12s, box-shadow .12s, border-color .15s;
+}
+.toggle:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+
+/* Pestañas de lección */
+.tab{
+  border-radius:18px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+}
+.tab:hover{transform:translateY(-2px);border-color:var(--sky)}
+.tab[aria-selected="true"]{
+  border-color:var(--red);
+  background:linear-gradient(180deg,var(--surface),var(--red-soft));
+  box-shadow:0 5px 0 var(--red);
+}
+.tab .bar i{background:linear-gradient(90deg,var(--jade),#34D399)}
+
+/* Truco de gramática */
+.tip{
+  border:2px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+}
+.tip summary::before{
+  border-radius:10px;
+  background:linear-gradient(145deg,#FCD34D,var(--sun));
+  box-shadow:0 3px 0 var(--sun-dark);
+}
+.ex{
+  border:2px solid var(--line);
+  border-radius:14px;
+}
+
+/* Tarjetas selectoras de juegos */
+.game{
+  border-radius:20px;
+  border:2px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+}
+.game:hover{transform:translateY(-3px);border-color:var(--sky)}
+.game:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.game[aria-pressed="true"]{
+  border-color:var(--ink);
+  box-shadow:0 5px 0 var(--ink);
+  background:linear-gradient(180deg,var(--surface),var(--surface2));
+}
+.game .ic{
+  border-radius:14px;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.1);
+}
+
+/* Escenario principal de todos los juegos */
+.stage{
+  border-radius:28px;
+  border:3px solid var(--line);
+  box-shadow:0 8px 0 var(--line), 0 18px 40px rgba(20,36,59,.08);
+  background:var(--surface);
+}
+
+/* Botones globales 2D táctiles */
+.btn{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .1s, box-shadow .1s, filter .15s;
+}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{
+  background:linear-gradient(180deg,#F87171,var(--red));
+  border-color:var(--red-dark);
+  box-shadow:0 5px 0 var(--red-dark);
+}
+.btn.go{
+  background:linear-gradient(180deg,#34D399,var(--jade));
+  border-color:var(--jade-dark);
+  box-shadow:0 5px 0 var(--jade-dark);
+}
+
+/* Niveles */
+.lv{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .12s;
+}
+.lv[aria-pressed="true"]{
+  border-color:var(--red);
+  box-shadow:0 4px 0 var(--red);
+  background:var(--red-soft);
+}
+
+/* 1. TARJETAS */
+.face{
+  border-radius:26px;
+  border:3px solid var(--line);
+  box-shadow:0 8px 0 var(--line);
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+}
+.face.back{
+  background:linear-gradient(160deg,#ECFDF5,var(--jade-soft));
+  border-color:var(--jade);
+  box-shadow:0 8px 0 var(--jade-dark);
+}
+
+/* 2. MEMORAMA */
+.mc{
+  border-radius:18px;
+  border:3px solid var(--sky-dark);
+  background:linear-gradient(145deg,#60A5FA,var(--sky));
+  box-shadow:0 5px 0 var(--sky-dark);
+  transition:transform .15s, box-shadow .15s;
+}
+.mc:hover:not(.open):not(.done){transform:translateY(-2px)}
+.mc.open{
+  border-color:var(--line);
+  background:var(--surface);
+  box-shadow:0 4px 0 var(--line);
+}
+.mc.done{
+  border-color:var(--jade-dark);
+  background:linear-gradient(145deg,#ECFDF5,var(--jade-soft));
+  box-shadow:0 4px 0 var(--jade-dark);
+}
+
+/* 3. ESCUCHA Y ELIGE + COMPLETA EL HUECO + ¿CUÁL VA? */
+.play{
+  background:linear-gradient(145deg,#FF5E57,var(--red));
+  box-shadow:0 8px 0 var(--red-dark), 0 0 0 10px var(--red-soft);
+  transition:transform .12s, box-shadow .12s;
+}
+.play:hover{transform:scale(1.04)}
+.play:active{transform:translateY(4px);box-shadow:0 3px 0 var(--red-dark), 0 0 0 6px var(--red-soft)}
+
+.opt{
+  border-radius:20px;
+  border:3px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+  transition:transform .12s, border-color .15s, box-shadow .12s;
+}
+.opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{border-color:var(--jade-dark);box-shadow:0 5px 0 var(--jade-dark);background:var(--jade-soft)}
+.opt.no{border-color:var(--red-dark);box-shadow:0 5px 0 var(--red-dark);background:var(--red-soft)}
+
+/* 4. ARMA LA FRASE */
+.answer{
+  border-radius:22px;
+  background:var(--surface2);
+  border:3px dashed var(--line);
+}
+.blk{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+  transition:transform .1s, box-shadow .1s;
+}
+.blk:hover{transform:translateY(-2px);border-color:var(--sky)}
+.blk:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.answer .blk{
+  border-color:var(--sky);
+  box-shadow:0 4px 0 var(--sky-dark);
+}
+
+/* 5. CONTRA RELOJ */
+.mt{
+  border-radius:18px;
+  border:3px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+}
+.mt.sel{
+  border-color:var(--sky);
+  background:var(--sky-soft);
+  box-shadow:0 5px 0 var(--sky-dark);
+}
+
+/* 6. LLUVIA DE CARACTERES */
+.sky{
+  border-radius:24px;
+  border:3px solid var(--sky-dark);
+  background:linear-gradient(180deg,#7DD3FC 0%,#E0F2FE 65%,#F0FDF4 100%);
+  box-shadow:inset 0 6px 18px rgba(14,116,144,.15);
+}
+.ground{
+  height:14px;
+  background:linear-gradient(180deg,#34D399,var(--jade-dark));
+}
+.drop{
+  border-radius:20px;
+  border:3px solid var(--line);
+  background:linear-gradient(180deg,#FFFFFF,#F1F5F9);
+  box-shadow:0 6px 0 var(--line), 0 8px 16px rgba(0,0,0,.12);
+}
+.drop.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 6px 0 var(--jade-dark)}
+.drop.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 6px 0 var(--red-dark)}
+
+/* 7. ¿QUÉ DIJO? Y MINI CUENTO */
+.qd-op{
+  border-radius:18px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+  transition:transform .12s, border-color .15s;
+}
+.qd-op:hover{transform:translateY(-2px);border-color:var(--red)}
+.mc-box{
+  border-radius:22px;
+  border:2px solid #FDE68A;
+  background:linear-gradient(180deg,#FFFBEB,#FEF3C7);
+  box-shadow:0 5px 0 #FCD34D;
+  color:#292524;
+}
+.mc-q{
+  border-radius:22px;
+  border:2px solid var(--line);
+  background:var(--surface2);
+  box-shadow:0 4px 0 var(--line);
+}
+.mc-in{
+  border-radius:14px;
+  border:2px solid var(--line);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.06);
+}
+</style>
+
+<style id="extra-4-games-css">
+/* ===== Estilos para las 4 actividades nuevas (¿Qué contestarías?, Corrige el error, Conecta las dos mitades, Escucha y ordena) ===== */
+.game[data-g="r"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.gx{max-width:780px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.gx-card{width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:20px;padding:18px 20px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.gx-card .zh{font-size:clamp(24px,4.8vw,34px);font-weight:700;line-height:1.4;margin:0}
+.gx-card .py{color:var(--sky);font-weight:800;font-size:17px;margin-top:6px}
+.gx-card .es{color:var(--muted);font-weight:700;font-size:15px;margin-top:4px}
+
+.gx-ops{display:grid;gap:10px;width:100%}
+.gx-op{border:3px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 18px;text-align:left;cursor:pointer;
+  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,box-shadow .12s}
+.gx-op:hover{transform:translateY(-2px);border-color:var(--sky)}
+.gx-op:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.gx-op .zh{font-size:clamp(20px,3.8vw,26px);font-weight:700;display:block;line-height:1.3}
+.gx-op .py{font-size:14px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
+.gx-op .es{font-size:14px;color:var(--muted);font-weight:700;display:block;margin-top:2px}
+.gx-op.ok{border-color:var(--jade-dark,#047857);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark,#047857)}
+.gx-op.no{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);box-shadow:0 4px 0 var(--red-dark,#B91C1C);animation:shake .4s}
+
+.gx-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+@media (max-width:600px){.gx-cols{grid-template-columns:1fr}}
+.gx-col{display:flex;flex-direction:column;gap:10px}
+.gx-col-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
+.gx-half{border:3px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;
+  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,background .15s}
+.gx-half .zh{font-size:clamp(18px,3.2vw,22px);font-weight:700;display:block;line-height:1.35}
+.gx-half .py{font-size:13px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
+.gx-half.sel{border-color:var(--sky);background:var(--sky-soft);box-shadow:0 4px 0 var(--sky-dark,#1D4ED8);transform:scale(1.02)}
+.gx-half.done{border-color:var(--jade-dark,#047857);background:var(--jade-soft);opacity:.85;box-shadow:0 2px 0 var(--jade-dark,#047857);cursor:default}
+.gx-half.bad{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);animation:shake .4s}
+
+.gx-why{width:100%;background:var(--surface2);border-left:5px solid var(--sky);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:left}
+.gx-why.ok{border-color:var(--jade);background:var(--jade-soft);color:#064E3B}
+.gx-why.no{border-color:var(--red);background:var(--red-soft);color:#7F1D1D}
+.gx-why .zh{font-size:19px}
+</style>
+
+
+<script id="extra-4-games-js">
+/* ===== 4 Nuevas actividades pedagógicas (Lecciones 1 a 5):
+   r = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta las dos mitades (Oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'r',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase de oído'}
+  ];
+
+  var REACT={
+    1:[
+      {q:"你是安娜吧？",py:"Nǐ shì Ānnà ba?",es:"Tú eres Ana, ¿verdad?",ok:"是，我是安娜。",okEs:"Sí, soy Ana.",bad:["我来接你。","我是坐飞机来的。"]},
+      {q:"你是怎么来的？",py:"Nǐ shì zěnme lái de?",es:"¿Cómo viniste?",ok:"我是坐飞机来的。",okEs:"Vine en avión.",bad:["我们不是来旅游的。","他请我们吃了北京烤鸭。"]},
+      {q:"你明天有时间吗？我想请你帮个忙。",py:"Nǐ míngtiān yǒu shíjiān ma? Wǒ xiǎng qǐng nǐ bāng ge máng.",es:"¿Tienes tiempo mañana? Quiero pedirte un favor.",ok:"有时间，你说吧。",okEs:"Sí tengo tiempo, dime.",bad:["不好意思，我不懂。","这是我第一次来中国。"]},
+      {q:"老师让你来做什么？",py:"Lǎoshī ràng nǐ lái zuò shénme?",es:"¿Para qué te pidió el maestro que vinieras?",ok:"老师让我来接你们。",okEs:"Me pidió que viniera por ustedes.",bad:["我给妈妈打了个电话。","我已经到北京了。"]}
+    ],
+    2:[
+      {q:"公交车很便宜，但车站太远了。",py:"Gōngjiāochē hěn piányi, dàn chēzhàn tài yuǎn le.",es:"El camión es barato, pero la parada está muy lejos.",ok:"那我们还是打车去吧。",okEs:"Entonces mejor vamos en taxi.",bad:["教室里有二十多个学生。","这是我在网上买的票。"]},
+      {q:"今天下雨，我们去不去北大？",py:"Jīntiān xià yǔ, wǒmen qù bu qù Běidà?",es:"Hoy llueve, ¿vamos o no a la Universidad de Pekín?",ok:"今天下雨，我们还是别去了。",okEs:"Hoy llueve, mejor no vamos.",bad:["电影票很便宜。","你过来一下。"]},
+      {q:"这儿有到学校的公交车吗？",py:"Zhèr yǒu dào xuéxiào de gōngjiāochē ma?",es:"¿De aquí hay camión a la escuela?",ok:"有，不过车站有点儿远。",okEs:"Sí hay, pero la parada está un poco lejos.",bad:["这两个苹果五块多钱。","我有三千多名外国学生。"]},
+      {q:"你这个电影票是在哪儿买的？",py:"Nǐ zhège diànyǐngpiào shì zài nǎr mǎi de?",es:"¿Dónde compraste esta entrada de cine?",ok:"这是我在网上买的票。",okEs:"Es el boleto que compré en internet.",bad:["别看手机了。","你过来一下吧。"]}
+    ],
+    3:[
+      {q:"今天回来这么晚啊！",py:"Jīntiān huílai zhème wǎn a!",es:"¡Hoy regresaste muy tarde!",ok:"工作太多了，下班的时候没做完。",okEs:"Tenía mucho trabajo y al salir no lo terminé.",bad:["我去看了一下。","菜都做好了。"]},
+      {q:"我们找个时间去旅游，怎么样？",py:"Wǒmen zhǎo ge shíjiān qù lǚyóu, zěnmeyàng?",es:"¿Y si buscamos tiempo para viajar?",ok:"好啊，我也很想一起出去玩。",okEs:"¡Sí! Yo también quiero salir a pasear juntos.",bad:["我去洗洗手。","我还没想好呢。"]},
+      {q:"为什么想去西安？",py:"Wèi shénme xiǎng qù Xī'ān?",es:"¿Por qué quieres ir a Xi'an?",ok:"我看了看网上的介绍，这个时候去很不错！",okEs:"Leí en internet que en esta época está muy bien.",bad:["吃个苹果吧。","就在桌子上。"]},
+      {q:"菜都做好了，过来吃饭吧。",py:"Cài dōu zuòhǎo le, guòlai chīfàn ba.",es:"La comida ya está lista, ven a comer.",ok:"好，我去洗洗手。",okEs:"Bueno, voy a lavarme las manos.",bad:["我没做完工作。","你再想一想。"]}
+    ],
+    4:[
+      {q:"我们来过这家商场吗？",py:"Wǒmen láiguo zhè jiā shāngchǎng ma?",es:"¿Ya habíamos venido a este centro comercial?",ok:"没来过，这是新开的。",okEs:"No, es nuevo (lo acaban de abrir).",bad:["我喜欢白色。","那边卖书包。"]},
+      {q:"我没穿过红色的，红色的好看吗？",py:"Wǒ méi chuānguo hóngsè de, hóngsè de hǎokàn ma?",es:"Nunca me he puesto rojo, ¿se ve bien?",ok:"就是因为没穿过，所以要试试啊！",okEs:"¡Justo porque nunca te lo has puesto, pruébatelo!",bad:["我想买个新书包。","这是我第一次来中国。"]},
+      {q:"白色的和绿色的书包，你喜欢哪个？",py:"Báisè de hé lǜsè de shūbāo, nǐ xǐhuan nǎge?",es:"¿Qué mochila te gusta, la blanca o la verde?",ok:"我觉得绿色的更好看。",okEs:"Creo que la verde se ve mejor.",bad:["因为是新开的，所以很便宜。","我想买条裤子。"]},
+      {q:"你有很多白色的衣服，为什么还买白色的？",py:"Nǐ yǒu hěn duō báisè de yīfu, wèi shénme hái mǎi báisè de?",es:"Tienes mucha ropa blanca, ¿por qué compras más?",ok:"因为我喜欢白色啊！",okEs:"¡Porque me gusta el blanco!",bad:["我们进去看看吧。","我也觉得红色的不错。"]}
+    ],
+    5:[
+      {q:"还有时间，你上来吧。",py:"Hái yǒu shíjiān, nǐ shànglai ba.",es:"Todavía hay tiempo, sube tú.",ok:"我不上去了，就在下面等你。",okEs:"No voy a subir, te espero aquí abajo.",bad:["都12点了，我们吃饭吧。","奶茶是爷爷买的。"]},
+      {q:"家月，你什么时候下来？",py:"Jiāyuè, nǐ shénme shíhou xiàlái?",es:"Jiayue, ¿cuándo bajas?",ok:"那我一会儿就下去。",okEs:"Entonces bajo en un momento.",bad:["你们快进来！","都是我自己做的。"]},
+      {q:"奶茶很好喝，是您自己做的吗？",py:"Nǎichá hěn hǎohē, shì nín zìjǐ zuò de ma?",es:"El té con leche está muy rico, ¿usted lo hizo?",ok:"不是，奶茶是爷爷买的。",okEs:"No, el té con leche lo compró el abuelo.",bad:["我不上去了。","走回酒店的。"]},
+      {q:"你们太客气了，还拿这么多礼物来！",py:"Nǐmen tài kèqi le, hái ná zhème duō lǐwù lái!",es:"¡Qué amables, no se hubieran molestado con tantos regalos!",ok:"这是给孩子们准备的礼物。",okEs:"Es un regalo que preparamos para los niños.",bad:["快下来吧，别晚了。","都12点了。"]}
+    ]
+  };
+
+  var BUGS={
+    1:[
+      {bad:"我不是旅游的。",ok:"我不是来旅游的。",es:"No vengo de paseo.",why:"En la estructura <b>是…的</b> negativa no se puede quitar <b>是</b> ni el verbo (来)."},
+      {bad:"我是今天早上到了。",ok:"我是今天早上到的。",es:"Llegué hoy en la mañana.",why:"Cuando usas <b>是</b> para decir cuándo o cómo pasó algo, la oración cierra con <b>的</b>, no con 了."},
+      {bad:"老师给我们说中文。",ok:"老师让我们说中文。",es:"La maestra nos pide que hablemos chino.",why:"Para pedirle a alguien que haga una acción se usa <b>让 / 请 / 叫</b> + persona + verbo."},
+      {bad:"你们就是她的学生吗？",ok:"你们就是她的学生吧？",es:"Ustedes son sus alumnos, ¿verdad?",why:"Cuando ya casi estás seguro (con 就是), se usa <b>吧</b> al final para confirmar."}
+    ],
+    2:[
+      {bad:"教室里有二十个多学生。",ok:"教室里有二十多个学生。",es:"En el salón hay más de veinte alumnos.",why:"Como 20 es un número redondo, <b>多</b> va <b>antes</b> de la medida 个."},
+      {bad:"这两个苹果五多块钱。",ok:"这两个苹果五块多钱。",es:"Estas dos manzanas cuestan poco más de cinco yuanes.",why:"Como 5 no es redondo, <b>多</b> va <b>después</b> de la medida 块."},
+      {bad:"北京大学有四万多间学生。",ok:"北京大学有四万多名学生。",es:"La Universidad de Pekín tiene más de cuarenta mil alumnos.",why:"Para personas se usa <b>名</b>; <b>间</b> es solo para cuartos o salones."},
+      {bad:"打车太贵了，我们或者坐公交车吧。",ok:"打车太贵了，我们还是坐公交车吧。",es:"El taxi es muy caro, mejor vamos en camión.",why:"Para sugerir la opción que más conviene se usa <b>还是…吧</b>, no 或者."}
+    ],
+    3:[
+      {bad:"我没吃完饭了。",ok:"我没吃完饭。",es:"No terminé de comer.",why:"En negativo con complemento de resultado (<b>没 + verbo + resultado</b>) se quita <b>了</b>."},
+      {bad:"我想休息了休息。",ok:"我想休息一下。",es:"Quiero descansar un momento.",why:"Con verbos de dos sílabas que no han pasado se dice <b>ABAB</b> o <b>AB一下</b>, nunca A了A."},
+      {bad:"我看了网上的介绍。",ok:"我看了看网上的介绍。",es:"Leí un poco la información en internet.",why:"Para algo que ya hiciste un ratito con verbo de una sílaba se usa <b>A了A</b> (看了看)."},
+      {bad:"这本书你看好了吗？",ok:"这本书你看懂了吗？",es:"¿Entendiste este libro?",why:"Para indicar que leíste y comprendiste el significado se usa <b>看懂</b>, no 看好."}
+    ],
+    4:[
+      {bad:"你已经有一个黑色的裤子了。",ok:"你已经有一条黑色的裤子了。",es:"Ya tienes un pantalón negro.",why:"Para pantalones y cosas largas se usa la medida <b>条</b>, no 个."},
+      {bad:"我没穿了红色的裤子。",ok:"我没穿过红色的裤子。",es:"Nunca me he puesto un pantalón rojo.",why:"Para decir que nunca has tenido una experiencia se usa <b>没 + verbo + 过</b> (no 了)."},
+      {bad:"因为是新开的，因为东西很便宜。",ok:"因为是新开的，所以东西很便宜。",es:"Como es nuevo, las cosas están baratas.",why:"La pareja de causa y resultado es <b>因为…，所以…</b>."},
+      {bad:"我觉得绿色的很多好看。",ok:"我觉得绿色的更好看。",es:"Creo que la verde se ve mejor.",why:"Para comparar y decir 'más… que lo otro' se usa <b>更</b> + adjetivo."}
+    ],
+    5:[
+      {bad:"你们快进来教室吧。",ok:"你们快进教室来吧。",es:"Entren rápido al salón.",why:"Con verbo + 来/去 + lugar, el lugar va <b>antes</b> de 来/去 (进教室来)."},
+      {bad:"我们在下面等你，你快下去吧！",ok:"我们在下面等你，你快下来吧！",es:"Te esperamos abajo, ¡baja rápido!",why:"Quien habla está abajo, así que bajar <b>hacia él</b> es <b>下来</b>, no 下去."},
+      {bad:"也12点了，我们吃饭吧。",ok:"都12点了，我们吃饭吧。",es:"Ya son las 12, vamos a comer.",why:"Para decir 'ya es tarde / ya pasó' se usa <b>都…了</b>."},
+      {bad:"吃完饭你们可以给我去看看。",ok:"吃完饭你们可以跟我去看看。",es:"Después de comer pueden venir conmigo a verlo.",why:"Para decir 'con alguien' se usa <b>跟</b> + persona, no 给."}
+    ]
+  };
+
+  var HALVES={
+    1:[
+      {l:"我们不是来旅游的，",r:"是来学中文的。"},
+      {l:"你有事",r:"就给我打电话。"},
+      {l:"我的中文不太好，",r:"有时不懂他的意思。"},
+      {l:"他给我们介绍了",r:"很多北京的东西。"}
+    ],
+    2:[
+      {l:"公交车很便宜，",r:"但车站太远了。"},
+      {l:"今天下雨，",r:"我们还是别去了。"},
+      {l:"这是我",r:"在网上买的票。"},
+      {l:"打车太贵了，",r:"我们还是坐公交车吧。"}
+    ],
+    3:[
+      {l:"工作太多了，",r:"下班的时候没做完。"},
+      {l:"我们找个时间去旅游，",r:"怎么样？"},
+      {l:"我看了看网上的介绍，",r:"这个时候去西安很不错！"},
+      {l:"他这个月每天都很累，",r:"真想让他休息休息。"}
+    ],
+    4:[
+      {l:"因为是新开的，",r:"所以东西很便宜。"},
+      {l:"就是因为没穿过，",r:"所以要试试啊！"},
+      {l:"那边卖书包，",r:"我们过去看看吧。"},
+      {l:"我觉得这条不太好看，",r:"你试试那条红色的吧。"}
+    ],
+    5:[
+      {l:"我不上去了，",r:"就在下面等你。"},
+      {l:"都12点了，",r:"我们吃饭吧。"},
+      {l:"因为吃了太多东西，",r:"我们是走回酒店的。"},
+      {l:"这是给孩子们",r:"准备的礼物。"}
+    ]
+  };
+
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['r','g','u','o'].forEach(function(k){if(typeof s[k]!=='number')s[k]=0});
+    return s;
+  };
+  var _aw=award;
+  award=function(k,n,lv){
+    if(['r','g','u','o'].indexOf(k)<0)return _aw.apply(this,arguments);
+    var s=st(cur.id);
+    if(n>(s[k]||0))s[k]=n;
+    save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}
+    renderGames();
+  };
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var s=st(cur.id),box=document.getElementById('games');
+    if(!box)return;
+    EXTRA_GAMES.forEach(function(g){
+      if(box.querySelector('[data-g="'+g.k+'"]'))return;
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'">'+
+        '<span class="ic">'+g.ic+'</span>'+
+        '<span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="st">'+starsHtml(s[g.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+  var _start=start;
+  start=function(k,lv,go){
+    if(['r','g','u','o'].indexOf(k)<0)return _start.apply(this,arguments);
+    stopActive();game=k;level=0;renderGames();
+    if(k==='r')gReact();
+    else if(k==='g')gBugs();
+    else if(k==='u')gHalves();
+    else if(k==='o')gBlindOrder();
+  };
+
+  /* 1. ¿Qué contestarías? */
+  function gReact(){
+    var items=shuffle(REACT[cur.id]||REACT[1]);
+    var r=0,ok=0;
+    function draw(){
+      var it=items[r],answered=false;
+      var opts=shuffle([{t:it.ok,es:it.okEs,good:true}].concat(it.bad.map(function(b){return {t:b,es:'',good:false}})));
+      stage.innerHTML='<div class="gx"><h3>¿Qué contestarías?</h3><p class="sub" style="margin:0">Escucha o lee la frase y elige la respuesta natural del diálogo.</p>'+
+        '<div class="gx-card"><p class="zh">'+esc(it.q)+'</p>'+(S.py?'<p class="py">'+esc(it.py)+'</p>':'')+'<p class="es" id="qes" hidden>'+esc(it.es)+'</p>'+
+        '<div class="row" style="margin-top:8px"><button class="btn" id="rHear">'+SPK+' Escuchar</button></div></div>'+
+        '<div class="gx-ops">'+opts.map(function(o,i){return '<button class="gx-op" data-i="'+i+'"><span class="zh">'+esc(o.t)+'</span>'+(S.py?'<span class="py">'+esc(pyOf(o.t.replace(/[，。！？]/g,'')))+'</span>':'')+'</button>'}).join('')+'</div>'+
+        '<div id="rfb"></div><div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div><div id="rnx"></div></div>';
+      stage.querySelector('#rHear').onclick=function(){say(it.q)};
+      setTimeout(function(){say(it.q)},250);
+      stage.querySelectorAll('.gx-op').forEach(function(b){
+        b.onclick=function(){
+          if(answered)return;answered=true;
+          var o=opts[+b.dataset.i];
+          stage.querySelector('#qes').hidden=false;
+          if(o.good){ok++;b.classList.add('ok');celebrate();stage.querySelector('#rfb').innerHTML='<div class="gx-why ok">✅ ¡Exacto! <span class="zh">'+esc(it.ok)+'</span> — '+esc(it.okEs)+'</div>';}
+          else{b.classList.add('no');stage.querySelectorAll('.gx-op').forEach(function(x,j){if(opts[j].good)x.classList.add('ok')});stage.querySelector('#rfb').innerHTML='<div class="gx-why no">❌ La respuesta natural es <span class="zh">'+esc(it.ok)+'</span> — '+esc(it.okEs)+'</div>';}
+          say(it.ok);
+          stage.querySelector('#rnx').innerHTML='<button class="btn go" id="rGo">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          stage.querySelector('#rGo').onclick=function(){r++;if(r<items.length)draw();else finishOne('r',ok/items.length,'Acertaste '+ok+' de '+items.length+' diálogos.')};
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 2. Corrige el error */
+  function gBugs(){
+    var items=shuffle(BUGS[cur.id]||BUGS[1]);
+    var r=0,ok=0;
+    function draw(){
+      var it=items[r],answered=false;
+      var opts=shuffle([{t:it.bad,good:false},{t:it.ok,good:true}]);
+      stage.innerHTML='<div class="gx"><h3>Corrige el error</h3><p class="sub" style="margin:0">Una de estas dos oraciones tiene un error típico. Elige la que está <b>correcta</b>.</p>'+
+        '<div class="gx-card"><p class="es" style="margin:0;font-size:18px;color:var(--ink)">“'+esc(it.es)+'”</p></div>'+
+        '<div class="gx-ops">'+opts.map(function(o,i){return '<button class="gx-op" data-i="'+i+'"><span class="zh">'+esc(o.t)+'</span></button>'}).join('')+'</div>'+
+        '<div id="gfb"></div><div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div><div id="gnx"></div></div>';
+      stage.querySelectorAll('.gx-op').forEach(function(b){
+        b.onclick=function(){
+          if(answered)return;answered=true;
+          var o=opts[+b.dataset.i];
+          if(o.good){ok++;b.classList.add('ok');celebrate();}
+          else{b.classList.add('no');stage.querySelectorAll('.gx-op').forEach(function(x,j){if(opts[j].good)x.classList.add('ok')});}
+          say(it.ok);
+          stage.querySelector('#gfb').innerHTML='<div class="gx-why '+(o.good?'ok':'no')+'">'+(o.good?'✅ ¡Bien! ':'❌ La correcta es <span class="zh">'+esc(it.ok)+'</span>. ')+it.why+'</div>';
+          stage.querySelector('#gnx').innerHTML='<button class="btn go" id="gGo">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          stage.querySelector('#gGo').onclick=function(){r++;if(r<items.length)draw();else finishOne('g',ok/items.length,'Acertaste '+ok+' de '+items.length+' correcciones.')};
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 3. Conecta las dos mitades */
+  function gHalves(){
+    var pairs=(HALVES[cur.id]||HALVES[1]).slice();
+    var lefts=shuffle(pairs.map(function(p,i){return {i:i,t:p.l}}));
+    var rights=shuffle(pairs.map(function(p,i){return {i:i,t:p.r}}));
+    var selL=null,done=0,errs=0;
+    function draw(){
+      stage.innerHTML='<div class="gx"><h3>Conecta las dos mitades</h3><p class="sub" style="margin:0">Toca primero una mitad de la izquierda y luego su continuación de la derecha.</p>'+
+        '<div class="gx-cols">'+
+          '<div class="gx-col"><div class="gx-col-h">Inicio</div>'+lefts.map(function(x){return '<button class="gx-half" data-side="l" data-i="'+x.i+'"><span class="zh">'+esc(x.t)+'</span></button>'}).join('')+'</div>'+
+          '<div class="gx-col"><div class="gx-col-h">Final</div>'+rights.map(function(x){return '<button class="gx-half" data-side="r" data-i="'+x.i+'"><span class="zh">'+esc(x.t)+'</span></button>'}).join('')+'</div>'+
+        '</div>'+
+        '<div id="ufb"></div><div class="row"><span class="count" id="ucnt">Parejas: 0 / '+pairs.length+'</span><span class="count" id="uerr">Errores: 0</span></div></div>';
+      stage.querySelectorAll('.gx-half').forEach(function(b){
+        b.onclick=function(){
+          if(b.classList.contains('done'))return;
+          var side=b.dataset.side,idx=+b.dataset.i;
+          if(side==='l'){
+            stage.querySelectorAll('[data-side="l"]').forEach(function(x){x.classList.remove('sel')});
+            selL={idx:idx,el:b};b.classList.add('sel');say(pairs[idx].l);return;
+          }
+          if(!selL){stage.querySelector('#ufb').innerHTML='<div class="gx-why">Primero toca una frase de la columna <b>Inicio</b>.</div>';return;}
+          if(selL.idx===idx){
+            selL.el.classList.remove('sel');selL.el.classList.add('done');b.classList.add('done');
+            var full=pairs[idx].l+pairs[idx].r;say(full);
+            stage.querySelector('#ufb').innerHTML='<div class="gx-why ok">✅ <span class="zh">'+esc(full)+'</span></div>';
+            selL=null;done++;
+            stage.querySelector('#ucnt').textContent='Parejas: '+done+' / '+pairs.length;
+            if(done===pairs.length){
+              setTimeout(function(){
+                var ratio=errs===0?1:errs<=2?0.7:0.4;
+                finishOne('u',ratio,'Completaste las '+pairs.length+' oraciones con '+errs+' '+(errs===1?'error':'errores')+'.');
+              },650);
+            }
+          }else{
+            errs++;stage.querySelector('#uerr').textContent='Errores: '+errs;
+            b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},450);
+            stage.querySelector('#ufb').innerHTML='<div class="gx-why no">❌ Esa mitad no combina bien. Intenta otra.</div>';
+          }
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 5. Escucha y ordena (Arma la frase a ciegas) */
+  function gBlindOrder(){
+    var all=(cur.sent||[]).reduce(function(a,b){return a.concat(b)},[]);
+    var rounds=shuffle(all).slice(0,5);
+    var r=0,firstOk=0;
+    function draw(){
+      var s=rounds[r],target=s.b.join(''),accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i}});
+      do{pool=shuffle(pool)}while(pool.length>1&&accept.indexOf(pool.map(function(x){return x.t}).join(''))>=0);
+      var ans=[],tries=0,solved=false;
+      var shown=s.show||target+(s.p||'');
+      stage.innerHTML='<div class="gx"><h3>Escucha y ordena</h3><p class="sub" style="margin:0">¡Sin ver la traducción! Escucha la oración y acomoda los bloques de oído.</p>'+
+        '<div class="row"><button class="btn primary" id="oHear">'+SPK+' Escuchar oración</button><button class="btn" id="oSlow">🐢 Lento</button></div>'+
+        '<div class="answer" id="oAns"></div><div class="pool" id="oPool"></div>'+
+        '<p class="feedback" id="oFb"></p>'+
+        '<div class="row" id="oCtl"><button class="btn primary" id="oChk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div></div>';
+      function sayRate(rt){
+        if(!('speechSynthesis' in window))return;
+        try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(target);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=rt;speechSynthesis.speak(u)}catch(e){}
+      }
+      stage.querySelector('#oHear').onclick=function(){sayRate(.82)};
+      stage.querySelector('#oSlow').onclick=function(){sayRate(.55)};
+      setTimeout(function(){sayRate(.82)},300);
+      var blk=function(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+x.t+'</span>'+(S.py?'<span class="py">'+pyOf(x.t)+'</span>':'')+'</button>'};
+      function paint(){
+        stage.querySelector('#oAns').innerHTML=ans.map(blk).join('');
+        stage.querySelector('#oPool').innerHTML=pool.map(blk).join('');
+        var chk=stage.querySelector('#oChk');if(chk)chk.disabled=solved||pool.length>0;
+        stage.querySelector('#oAns').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){if(solved)return;var k=+b.dataset.k,x=ans.find(function(y){return y.i===k});ans=ans.filter(function(y){return y!==x});pool.push(x);clearFb();paint()};
+        });
+        stage.querySelector('#oPool').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){if(solved)return;var k=+b.dataset.k,x=pool.find(function(y){return y.i===k});pool=pool.filter(function(y){return y!==x});ans.push(x);say(x.t);clearFb();paint()};
+        });
+      }
+      function clearFb(){stage.querySelector('#oAns').classList.remove('no');stage.querySelector('#oFb').className='feedback';stage.querySelector('#oFb').textContent=''}
+      stage.querySelector('#oChk').onclick=function(){
+        var got=ans.map(function(x){return x.t}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true;if(tries===0)firstOk++;
+          stage.querySelector('#oAns').classList.add('ok');
+          stage.querySelector('#oFb').className='feedback ok';
+          stage.querySelector('#oFb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><span style="color:var(--muted)">“'+esc(s.es)+'”</span>';
+          say(got);celebrate();paint();
+          stage.querySelector('#oCtl').innerHTML='<button class="btn go" id="oGo">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          stage.querySelector('#oGo').onclick=function(){r++;if(r<rounds.length)draw();else finishOne('o',firstOk/rounds.length,firstOk+' de '+rounds.length+' oraciones al primer intento.')};
+        }else{
+          tries++;stage.querySelector('#oAns').classList.remove('no');void stage.querySelector('#oAns').offsetWidth;stage.querySelector('#oAns').classList.add('no');
+          stage.querySelector('#oFb').className='feedback no';
+          stage.querySelector('#oFb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span> — acomódala tú.':'Escucha de nuevo e intenta otro orden.';
+          if(tries>=2)sayRate(.65);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  renderGames();
+})();
+</script>
+
+</body></html>
