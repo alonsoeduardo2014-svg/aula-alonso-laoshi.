@@ -804,60 +804,116 @@ renderAll();start('t');
 </script>
 
 <style>
-/* ---------- Puente del panda ---------- */
-.pz{max-width:760px;margin:0 auto;text-align:center}
+/* ---------- Puente del panda (Versión Mejorada 2D) ---------- */
+.pz{max-width:780px;margin:0 auto;text-align:center}
 .pz .levels{margin-bottom:10px}
-.pz-scene{position:relative;height:200px;border-radius:18px;overflow:hidden;margin:4px 0 8px;
-  background:linear-gradient(#cdeeff 0,#e9f7ff 36%,#62b6e8 36%,#2f86c4 100%);box-shadow:inset 0 -6px 0 #2373ad}
-.pz-water{position:absolute;left:0;right:0;top:36%;bottom:0;opacity:.35;
-  background:repeating-radial-gradient(circle at 0 100%,transparent 0 14px,#fff 15px 16px,transparent 17px 30px);
-  background-size:60px 30px;animation:pzw 6s linear infinite}
-@keyframes pzw{to{background-position:240px 0}}
-.pz-bank{position:absolute;top:30%;bottom:0;width:9%;background:linear-gradient(#8fd16f,#5aa548);}
-.pz-bank.l{left:0;border-radius:0 14px 0 0}.pz-bank.r{right:0;border-radius:14px 0 0 0}
-.pz-bamboo{position:absolute;right:1%;top:4%;font-size:34px}
-.pz-bridge{position:absolute;left:9%;right:9%;top:34%;display:flex;gap:3px;padding:0 2px}
-.pz-plank{flex:1;height:20px;border-radius:4px;background:#c58b4c;border:2px solid #8a5a2b;opacity:.28;transition:opacity .3s}
-.pz-plank.ok{opacity:1}
-.pz-plank.next{opacity:.6;outline:3px dashed #fff3;outline-offset:2px}
-.pz-plank.broke{opacity:0;transform:translateY(60px) rotate(25deg);transition:all .6s}
-.pz-rope{position:absolute;left:9%;right:9%;top:calc(34% - 26px);height:2px;background:#8a5a2b55}
-.pz-panda{position:absolute;top:calc(34% - 46px);font-size:42px;line-height:1;transform:translateX(-50%);transition:left .45s ease;z-index:2}
-.pz-panda.hop{animation:pzhop .45s ease}
-@keyframes pzhop{50%{margin-top:-28px}}
-.pz-panda.fall{animation:pzfall 1.1s ease-in forwards}
-@keyframes pzfall{30%{margin-top:-14px}100%{margin-top:150px;transform:translateX(-50%) rotate(200deg);opacity:0}}
-.pz-panda.win{animation:pzwin .5s ease 3}
-@keyframes pzwin{50%{margin-top:-22px}}
-.pz-splash{position:absolute;bottom:14%;font-size:40px;transform:translateX(-50%);animation:pzsp 1s ease-out forwards;z-index:3}
-@keyframes pzsp{0%{opacity:0;transform:translateX(-50%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.6)}}
-.pz-count{position:absolute;left:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#5a3a1a}
-.pz-falls{position:absolute;right:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#2373ad}
-.pz-msg{min-height:26px;font-size:17px;margin:6px 0}
+.pz-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pz-vbar{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:800}
+.pz-vbar select{font:inherit;border:none;background:transparent;color:var(--ink);max-width:190px;cursor:pointer;outline:none}
+.pz-scene{position:relative;height:250px;border-radius:20px;overflow:hidden;margin:4px 0 10px;
+  border:3px solid var(--line);box-shadow:0 6px 0 var(--line);background:#b9e6ff}
+.pz-svg{width:100%;height:100%;display:block}
+.pz-wave{animation:pzwave 4s ease-in-out infinite alternate}
+.pz-wave2{animation:pzwave 5.5s ease-in-out infinite alternate-reverse}
+@keyframes pzwave{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+.pz-cloud{animation:pzcloud 68s linear infinite}
+.pz-cloud2{animation:pzcloud2 92s linear infinite}
+@keyframes pzcloud{from{transform:translateX(-260px)}to{transform:translateX(860px)}}
+@keyframes pzcloud2{from{transform:translateX(-620px)}to{transform:translateX(420px)}}
+.pz-sun{transition:transform 1s linear,fill 1.5s linear}
+.pz-sky-tint{transition:opacity 1.5s linear;pointer-events:none}
+.pz-plank-g{transition:transform .45s cubic-bezier(.5,.05,.7,1),opacity .45s}
+.pz-plank-g.broke{transform:translateY(90px) rotate(22deg);opacity:0}
+.pz-plank-g.ok rect{filter:brightness(1.06)}
+.pz-plank-g.next rect{stroke:#fff;stroke-width:2.5;stroke-dasharray:5 3}
+.pz-panda-wrap{position:absolute;top:0;left:0;width:62px;height:68px;pointer-events:none;
+  transform:translate(-50%,-88%);transition:left .48s cubic-bezier(.22,.8,.36,1),top .48s cubic-bezier(.22,.8,.36,1);z-index:5}
+.pz-panda-wrap.hop{animation:pzhop .46s ease-out}
+@keyframes pzhop{0%{transform:translate(-50%,-88%) scale(1,1)}45%{transform:translate(-50%,-135%) scale(.95,1.08)}100%{transform:translate(-50%,-88%) scale(1,1)}}
+.pz-panda-wrap.fall{animation:pzfall 1.05s ease-in forwards}
+@keyframes pzfall{
+  0%{transform:translate(-50%,-88%) rotate(0deg)}
+  20%{transform:translate(-50%,-110%) rotate(-12deg)}
+  100%{transform:translate(-50%,130%) rotate(190deg);opacity:0}
+}
+.pz-panda-wrap.win{animation:pzwin .5s ease-in-out 3}
+@keyframes pzwin{0%,100%{transform:translate(-50%,-88%)}50%{transform:translate(-50%,-122%)}}
+.pz-splash{position:absolute;font-size:38px;transform:translate(-50%,-50%);animation:pzsp .95s ease-out forwards;z-index:6;pointer-events:none}
+@keyframes pzsp{0%{opacity:0;transform:translate(-50%,-20%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(-50%,-95%) scale(1.5)}}
+.pz-hud{position:absolute;left:12px;right:12px;bottom:10px;display:flex;justify-content:space-between;pointer-events:none;z-index:4}
+.pz-pill{background:rgba(255,255,255,.92);color:#15263a;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.pz-msg{min-height:28px;font-size:17px;font-weight:700;margin:6px 0 8px}
 .pz-opts{display:grid;gap:10px;margin:8px 0}
-.pz-opt{font:inherit;cursor:pointer;color:#3a1a1a;border:3px solid #8a5a2b;border-radius:12px;padding:12px 10px;
-  background:repeating-linear-gradient(90deg,#e2b47c 0 22px,#d9a76c 22px 26px);box-shadow:0 4px 0 #8a5a2b;transition:transform .1s}
-.pz-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a2b}
+.pz-opt{font:inherit;cursor:pointer;color:#3a210c;border:3px solid #8a5a2b;border-radius:14px;padding:12px 12px;
+  background:repeating-linear-gradient(90deg,#e9c08a 0 24px,#dfaf72 24px 28px);
+  box-shadow:0 4px 0 #7b4e24;transition:transform .1s,filter .15s}
+.pz-opt:hover{filter:brightness(1.04)}
+.pz-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #7b4e24}
 .pz-opt .zh{display:block;font-size:30px;font-weight:700;line-height:1.25}
-.pz-opt .py{display:block;font-size:15px;opacity:.8}
+.pz-opt .py{display:block;font-size:15px;opacity:.85;font-weight:800}
 .pz-opts.sen .pz-opt .zh{font-size:22px}
-.pz-opt.good{background:#9bdc8f;border-color:#3f8a33;box-shadow:0 4px 0 #3f8a33}
-.pz-opt.bad{background:#f1a0a0;border-color:#a33;box-shadow:0 4px 0 #a33;animation:pzsh .4s}
+.pz-opt.good{background:#a5e69a;border-color:#2e7d32;color:#143d18;box-shadow:0 4px 0 #2e7d32}
+.pz-opt.bad{background:#f7b1b1;border-color:#b71c1c;color:#4a0d0d;box-shadow:0 4px 0 #b71c1c;animation:pzsh .4s}
 @keyframes pzsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
-.pz-big{font-size:20px;padding:12px 26px}
-@media (prefers-reduced-motion: reduce){.pz-water{animation:none}}
+.pz-big{font-size:20px;padding:12px 28px}
+@media (prefers-reduced-motion: reduce){.pz-wave,.pz-wave2,.pz-cloud,.pz-cloud2{animation:none}}
 </style>
+
 <script>
-/* ---------- Puente del panda: escucha y cruza el río ---------- */
+/* ---------- Puente del panda (Versión Mejorada 2D + Audio FX + Selector de voz) ---------- */
 (function(){
   var PANDA_LESSONS=[1,2,3,4,5];
   var PG={k:'p',ic:'桥',name:'Puente del panda',d:'Escucha y cruza el río'};
-  var STEPS=8, LVN=['Palabras','Oraciones','Oración completa'];
+  var STEPS=6, LVN=['Palabras','Oraciones','Oración completa'];
   var has=function(){return !!cur&&PANDA_LESSONS.indexOf(cur.id)>=0};
   var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
   var pick1=function(a){return a[Math.floor(Math.random()*a.length)]};
   var stxt=function(x){return x.show||(x.b.join('')+(x.p||''))};
 
+  /* --- Efectos de sonido (Web Audio API) --- */
+  var actx=null;
+  function getCtx(){if(!actx&&(window.AudioContext||window.webkitAudioContext))actx=new (window.AudioContext||window.webkitAudioContext)();if(actx&&actx.state==='suspended')actx.resume();return actx}
+  function sfx(type){
+    try{
+      var c=getCtx();if(!c)return;var t=c.currentTime;
+      if(type==='ok'){
+        [523.25,659.25,783.99].forEach(function(f,i){
+          var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+i*.06);
+          g.gain.setValueAtTime(.001,t+i*.06);g.gain.exponentialRampToValueAtTime(.14,t+i*.06+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.06+.22);
+          o.connect(g);g.connect(c.destination);o.start(t+i*.06);o.stop(t+i*.06+.24);
+        });
+      }else if(type==='fall'){
+        var o=c.createOscillator(),g=c.createGain();o.type='sawtooth';o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(95,t+.38);
+        g.gain.setValueAtTime(.1,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.42);
+        var buf=c.createBuffer(1,c.sampleRate*.35,c.sampleRate),d=buf.getChannelData(0);
+        for(var i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(c.sampleRate*.11));
+        var n=c.createBufferSource(),gn=c.createGain();n.buffer=buf;gn.gain.setValueAtTime(.18,t+.28);gn.gain.exponentialRampToValueAtTime(.001,t+.65);
+        n.connect(gn);gn.connect(c.destination);n.start(t+.28);
+      }else if(type==='win'){
+        [523.25,659.25,783.99,1046.5].forEach(function(f,i){
+          var o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.setValueAtTime(f,t+i*.09);
+          g.gain.setValueAtTime(.001,t+i*.09);g.gain.exponentialRampToValueAtTime(.16,t+i*.09+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.09+.38);
+          o.connect(g);g.connect(c.destination);o.start(t+i*.09);o.stop(t+i*.09+.4);
+        });
+      }
+    }catch(e){}
+  }
+
+  /* --- Prioridad de voces naturales zh-CN --- */
+  function getZhVoices(){
+    if(!('speechSynthesis' in window))return [];
+    var v=speechSynthesis.getVoices().filter(function(x){return /^zh/i.test(x.lang)});
+    var score=function(x){
+      var s=0,n=(x.name||'').toLowerCase();
+      if(/zh[-_]cn/i.test(x.lang))s+=10;
+      if(/natural|neural|online/i.test(n))s+=50;
+      if(/xiaoxiao|yunxi|yunjian|xiaoyi|ting-ting|meijia/i.test(n))s+=20;
+      return s;
+    };
+    return v.sort(function(a,b){return score(b)-score(a)});
+  }
+
+  /* --- Integración con tu app --- */
   var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.p))s.p=[];return s};
   var _aw=award; award=function(k,n,lv){
     if(k!=='p')return _aw.apply(this,arguments);
@@ -872,38 +928,125 @@ renderAll();start('t');
     if(!has())return _start.call(this,'t');
     stopActive();if(typeof RID!=='undefined')RID++;game='p';level=0;renderGames();gPanda(lv,go)};
 
+  var PANDA_SVG='<svg viewBox="0 0 80 86" width="62" height="68" aria-hidden="true">'+
+    '<ellipse cx="40" cy="79" rx="18" ry="5" fill="rgba(0,0,0,.18)"/>'+
+    '<ellipse cx="26" cy="68" rx="9" ry="7" fill="#262626"/>'+
+    '<ellipse cx="54" cy="68" rx="9" ry="7" fill="#262626"/>'+
+    '<ellipse cx="40" cy="54" rx="22" ry="18" fill="#fff" stroke="#262626" stroke-width="2.5"/>'+
+    '<ellipse cx="20" cy="48" rx="7" ry="11" transform="rotate(24 20 48)" fill="#262626"/>'+
+    '<ellipse cx="60" cy="48" rx="7" ry="11" transform="rotate(-24 60 48)" fill="#262626"/>'+
+    '<circle cx="22" cy="18" r="9" fill="#262626"/><circle cx="58" cy="18" r="9" fill="#262626"/>'+
+    '<ellipse cx="40" cy="30" rx="23" ry="20" fill="#fff" stroke="#262626" stroke-width="2.5"/>'+
+    '<ellipse cx="30" cy="29" rx="7" ry="8" transform="rotate(-14 30 29)" fill="#262626"/>'+
+    '<ellipse cx="50" cy="29" rx="7" ry="8" transform="rotate(14 50 29)" fill="#262626"/>'+
+    '<circle cx="31" cy="28" r="3" fill="#fff"/><circle cx="49" cy="28" r="3" fill="#fff"/>'+
+    '<circle cx="31.8" cy="27.2" r="1.2" fill="#262626"/><circle cx="48.2" cy="27.2" r="1.2" fill="#262626"/>'+
+    '<ellipse cx="22" cy="37" rx="4.5" ry="2.5" fill="#f7a8b8" opacity=".8"/>'+
+    '<ellipse cx="58" cy="37" rx="4.5" ry="2.5" fill="#f7a8b8" opacity=".8"/>'+
+    '<ellipse cx="40" cy="35" rx="3.5" ry="2.2" fill="#262626"/>'+
+    '<path d="M36 40q4 4 8 0" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round"/>'+
+    '</svg>';
+
+  function buildSceneSvg(){
+    var bx=112,bw=576,gap=8,pw=(bw-gap*(STEPS-1))/STEPS,planks='';
+    for(var i=0;i<STEPS;i++){
+      var px=bx+i*(pw+gap);
+      planks+='<g class="pz-plank-g" data-pi="'+i+'">'+
+        '<rect x="'+px.toFixed(1)+'" y="128" width="'+pw.toFixed(1)+'" height="22" rx="5" fill="#c98e4e" stroke="#6e431c" stroke-width="2.5"/>'+
+        '<line x1="'+(px+8).toFixed(1)+'" y1="134" x2="'+(px+pw-8).toFixed(1)+'" y2="134" stroke="#e4b77d" stroke-width="2" stroke-linecap="round"/>'+
+        '<circle cx="'+(px+7).toFixed(1)+'" cy="143" r="1.8" fill="#5d3614"/><circle cx="'+(px+pw-7).toFixed(1)+'" cy="143" r="1.8" fill="#5d3614"/>'+
+        '<text x="'+(px+pw/2).toFixed(1)+'" y="144" text-anchor="middle" font-size="11" font-weight="800" fill="#4f2c0e" opacity=".75">'+(i+1)+'</text>'+
+        '</g>';
+    }
+    return '<svg class="pz-svg" viewBox="0 0 800 250" preserveAspectRatio="none">'+
+      '<defs>'+
+        '<linearGradient id="pzSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#eef9ff"/></linearGradient>'+
+        '<linearGradient id="pzSunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a62"/><stop offset="1" stop-color="#ffd59e"/></linearGradient>'+
+        '<linearGradient id="pzRiv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#48a8e3"/><stop offset="1" stop-color="#1e6ba8"/></linearGradient>'+
+        '<linearGradient id="pzGrs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#82cc64"/><stop offset="1" stop-color="#478e3b"/></linearGradient>'+
+      '</defs>'+
+      '<rect width="800" height="250" fill="url(#pzSky)"/>'+
+      '<rect class="pz-sky-tint" width="800" height="170" fill="url(#pzSunset)" opacity="0"/>'+
+      '<circle class="pz-sun" cx="670" cy="48" r="24" fill="#ffe27a" opacity=".95"/>'+
+      '<g class="pz-cloud" opacity=".88" fill="#fff"><ellipse cx="180" cy="42" rx="34" ry="13"/><ellipse cx="205" cy="36" rx="22" ry="12"/><ellipse cx="155" cy="44" rx="18" ry="10"/></g>'+
+      '<g class="pz-cloud2" opacity=".78" fill="#fff"><ellipse cx="510" cy="54" rx="38" ry="12"/><ellipse cx="536" cy="48" rx="22" ry="11"/></g>'+
+      '<path d="M0 155 Q110 72 230 142 Q370 58 510 135 Q650 66 800 138 L800 180 L0 180 Z" fill="#9fd0bf"/>'+
+      '<path d="M0 165 Q160 110 310 155 Q490 95 660 150 Q730 128 800 152 L800 185 L0 185 Z" fill="#77b698"/>'+
+      '<rect x="0" y="152" width="800" height="98" fill="url(#pzRiv)"/>'+
+      '<path class="pz-wave" d="M-20 176 Q40 168 100 176 T220 176 T340 176 T460 176 T580 176 T700 176 T820 176" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round"/>'+
+      '<path class="pz-wave2" d="M-20 205 Q50 197 120 205 T260 205 T400 205 T540 205 T680 205 T820 205" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2.5" stroke-linecap="round"/>'+
+      '<path d="M0 124 L98 124 Q112 124 114 140 L118 250 L0 250 Z" fill="url(#pzGrs)"/>'+
+      '<path d="M800 124 L702 124 Q688 124 686 140 L682 250 L800 250 Z" fill="url(#pzGrs)"/>'+
+      '<rect x="102" y="92" width="12" height="58" rx="4" fill="#6d431d"/><rect x="686" y="92" width="12" height="58" rx="4" fill="#6d431d"/>'+
+      '<path d="M108 100 Q400 122 692 100" fill="none" stroke="#8a5a2b" stroke-width="3.5"/>'+
+      '<path d="M108 134 Q400 144 692 134" fill="none" stroke="#6d431d" stroke-width="3"/>'+
+      '<g stroke="#2d7a3c" stroke-width="5" stroke-linecap="round"><line x1="744" y1="124" x2="744" y2="42"/><line x1="762" y1="124" x2="762" y2="56"/><line x1="778" y1="124" x2="778" y2="68"/></g>'+
+      '<g fill="#58b957"><ellipse cx="734" cy="54" rx="14" ry="4" transform="rotate(-25 734 54)"/><ellipse cx="756" cy="44" rx="14" ry="4" transform="rotate(20 756 44)"/><ellipse cx="774" cy="64" rx="13" ry="3.5" transform="rotate(-20 774 64)"/><ellipse cx="752" cy="76" rx="13" ry="3.5" transform="rotate(18 752 76)"/></g>'+
+      planks+
+      '</svg>';
+  }
+
   function gPanda(lv,go){
     var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};
     if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s.p[i]||0)<3)break}}
     if(!open(lv))lv=0;
     var bar='<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>';
-    var planks='';for(var j=0;j<STEPS;j++)planks+='<div class="pz-plank"></div>';
-    stage.innerHTML='<div class="pz">'+bar+
-      '<div class="pz-scene"><div class="pz-water"></div><div class="pz-bank l"></div><div class="pz-bank r"></div><div class="pz-bamboo">🎋</div>'+
-      '<div class="pz-rope"></div><div class="pz-bridge">'+planks+'</div><div class="pz-panda">🐼</div>'+
-      '<div class="pz-count">0 / '+STEPS+'</div><div class="pz-falls">💦 0</div></div>'+
+    var voices=getZhVoices();
+    var vbar=voices.length?'<div class="pz-vbar">🎙️ <select id="pzVoice" aria-label="Elegir voz en chino">'+voices.map(function(v,idx){return '<option value="'+idx+'">'+esc(v.name.replace(/Microsoft |Google /g,''))+'</option>'}).join('')+'</select></div>':'';
+
+    stage.innerHTML='<div class="pz"><div class="pz-top">'+bar+vbar+'</div>'+
+      '<div class="pz-scene">'+buildSceneSvg()+
+        '<div class="pz-panda-wrap">'+PANDA_SVG+'</div>'+
+        '<div class="pz-hud"><span class="pz-pill pz-count">Tabla 0 / '+STEPS+'</span><span class="pz-pill pz-falls">💦 0</span></div>'+
+      '</div>'+
       '<p class="pz-msg"></p><div class="pz-opts"></div>'+
-      '<p><button class="btn pz-hear" hidden>🔊 Escuchar otra vez</button></p></div>';
-    var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda'),pl=root.querySelectorAll('.pz-plank'),
-        msg=root.querySelector('.pz-msg'),opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
-        cnt=root.querySelector('.pz-count'),fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene');
+      '<div class="row" style="margin-top:8px"><button class="btn pz-hear" hidden>🔊 Escuchar otra vez</button><button class="btn pz-slow" hidden>🐢 Lento</button></div></div>';
+
+    var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda-wrap'),
+        pl=root.querySelectorAll('.pz-plank-g'),msg=root.querySelector('.pz-msg'),
+        opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
+        slow=root.querySelector('.pz-slow'),cnt=root.querySelector('.pz-count'),
+        fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene'),
+        vsel=root.querySelector('#pzVoice');
+
+    if(vsel&&voices.length){
+      zhVoice=voices[0];
+      vsel.onchange=function(){zhVoice=voices[+vsel.value]||voices[0];if(cq)speak(.85)};
+    }
     root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}});
+
     var T=[],alive=true;
-    cleanup=function(){alive=false;T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
+    var sun=root.querySelector('.pz-sun'),skyTint=root.querySelector('.pz-sky-tint');
+    var sunStart=Date.now(),sunTimer=null,SUN_MAX_MS=90000;
+    function updateSun(){
+      if(!alive||!sun)return;
+      var p=Math.min(1,(Date.now()-sunStart)/SUN_MAX_MS);
+      var dy=p*86;
+      sun.style.transform='translateY('+dy.toFixed(1)+'px)';
+      var g=Math.round(226-p*88),b=Math.round(122-p*72);
+      sun.setAttribute('fill','rgb(255,'+g+','+b+')');
+      if(skyTint)skyTint.setAttribute('opacity',(p*0.58).toFixed(2));
+    }
+    if(go){sunTimer=setInterval(updateSun,1000);}
+    cleanup=function(){alive=false;clearInterval(sunTimer);T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
     var later=function(f,ms){T.push(setTimeout(function(){if(alive)f()},ms))};
-    var xOf=function(p){return p<=0?4.5:p>STEPS?95.5:9+(p-.5)*(82/STEPS)};
-    var place=function(p){panda.style.left='clamp(22px, '+xOf(p)+'%, calc(100% - 22px))'};
+    var xOf=function(p){
+      if(p<=0)return 6.8;
+      if(p>STEPS)return 92.8;
+      var bx=112,bw=576,gap=8,pw=(bw-gap*(STEPS-1))/STEPS;
+      return ((bx+(p-1)*(pw+gap)+pw/2)/800)*100;
+    };
+    var place=function(p){panda.style.left=xOf(p)+'%';panda.style.top=(p<=0||p>STEPS?'51%':'53%')};
     place(0);
 
     var help=['Escucha la palabra y toca la tabla correcta.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
     if(!go){
-      msg.innerHTML=help+'<br>Si te equivocas, ¡el panda se cae al río y vuelve a empezar! Cruza sin caerte para ganar ★★★.';
+      msg.innerHTML=help+'<br>Son '+STEPS+' tablas: si te equivocas, el panda se cae al río y vuelve a empezar. Cruza sin caerte para ganar ★★★.';
       opts.innerHTML='<div><button class="btn go pz-big">¡Empezar! 🐼</button></div>';
       opts.querySelector('button').onclick=function(){start('p',lv,true)};
       return;
     }
 
-    // ----- preguntas -----
     var words=cur.words.filter(function(w){return w&&w[0]});
     var sents=[].concat.apply([],cur.sent||[]).filter(function(x){return x&&x.b&&x.b.length});
     var allW=[].concat.apply([],LESSONS.map(function(l){return l.words}));
@@ -930,45 +1073,63 @@ renderAll();start('t');
     }
 
     var pos=0,falls=0,busy=false,cq=null;
-    var speak=function(){if(cq)say(cq.say)};
-    hear.hidden=false;hear.onclick=speak;
+    function speak(rate){
+      if(!cq||!('speechSynthesis' in window))return;
+      try{
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(cq.say);u.lang='zh-CN';
+        if(zhVoice)u.voice=zhVoice;u.rate=rate||.82;speechSynthesis.speak(u);
+      }catch(e){}
+    }
+    hear.hidden=false;hear.onclick=function(){speak(.82)};
+    slow.hidden=false;slow.onclick=function(){speak(.55)};
+
     var ask=['¿Qué palabra oíste? 👂','¿Qué palabra está en la oración? 👂','¿Qué oración oíste? 👂'][lv];
     function paint(){
-      pl.forEach(function(e,i){e.className='pz-plank'+(i<pos?' ok':i===pos?' next':'')});
-      cnt.textContent=pos+' / '+STEPS;fl.textContent='💦 '+falls;
+      pl.forEach(function(e,i){e.setAttribute('class','pz-plank-g'+(i<pos?' ok':i===pos?' next':''))});
+      cnt.textContent='Tabla '+pos+' / '+STEPS;fl.textContent='💦 '+falls;
     }
     function next(){
       cq=q();busy=false;paint();msg.innerHTML=ask;
       opts.className='pz-opts '+cq.cls;
       opts.style.gridTemplateColumns=cq.cls==='sen'?'1fr':'repeat('+cq.opts.length+',1fr)';
-      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
-      later(speak,350);
+      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(S.py&&o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
+      later(function(){speak(.82)},320);
     }
     opts.onclick=function(e){
       var b=e.target.closest('.pz-opt');if(!b||busy||!cq)return;busy=true;
       var o=cq.opts[+b.dataset.i];
       if(o.ok){
-        b.classList.add('good');pos++;place(pos);panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('hop');paint();
-        if(pos>=STEPS){later(function(){place(STEPS+1);later(win,600)},450)}else later(next,650);
+        b.classList.add('good');sfx('ok');pos++;place(pos);
+        panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('hop');paint();
+        if(pos>=STEPS){later(function(){place(STEPS+1);later(win,580)},460)}else later(next,680);
       }else{
-        b.classList.add('bad');
-        opts.querySelectorAll('.pz-opt').forEach(function(e,i){if(cq.opts[i].ok)e.classList.add('good')});
+        b.classList.add('bad');sfx('fall');
+        opts.querySelectorAll('.pz-opt').forEach(function(el,i){if(cq.opts[i].ok)el.classList.add('good')});
         falls++;fl.textContent='💦 '+falls;
-        if(pl[pos])pl[pos].classList.add('broke');
+        if(pl[pos])pl[pos].setAttribute('class','pz-plank-g broke');
         panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('fall');
-        later(function(){var sp=document.createElement('div');sp.className='pz-splash';sp.textContent='💦';sp.style.left=xOf(Math.max(pos,1))+'%';scene.appendChild(sp);later(function(){sp.remove()},1000)},500);
-        msg.innerHTML='¡Splash! 🐼💦 Era <b>'+cq.opts.filter(function(x){return x.ok})[0].zh+'</b>. ¡Vuelve a empezar!';
-        later(function(){say(cq.say)},300);
-        later(function(){pos=0;panda.style.transition='none';panda.classList.remove('fall');place(0);void panda.offsetWidth;panda.style.transition='';next()},2400);
+        later(function(){
+          var sp=document.createElement('div');sp.className='pz-splash';sp.textContent='💦';
+          sp.style.left=xOf(Math.max(pos,1))+'%';sp.style.top='70%';scene.appendChild(sp);
+          later(function(){sp.remove()},950);
+        },450);
+        msg.innerHTML='¡Splash! Era <b class="zh">'+cq.opts.filter(function(x){return x.ok})[0].zh+'</b>. ¡Vuelve a empezar!';
+        later(function(){speak(.75)},320);
+        later(function(){
+          pos=0;panda.style.transition='none';panda.classList.remove('fall');place(0);
+          void panda.offsetWidth;panda.style.transition='';next();
+        },2350);
       }
     };
     function win(){
-      panda.classList.add('win');
+      clearInterval(sunTimer);
+      panda.classList.add('win');sfx('win');
       var n=falls===0?3:falls<=2?2:1;
       award('p',n,lv);celebrate();
       var s2=st(cur.id),nextOpen=lv<2&&(s2.p[lv]||0)>=2;
       var hint=n===3?'¡Cruzaste sin caerte!':'Cruza sin caerte para ganar ★★★.';
-      opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;
+      opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;slow.hidden=true;
       msg.innerHTML='';
       opts.innerHTML='<div class="result"><div class="stars">'+starsHtml(n)+'</div><p class="msg">'+msgFor(n)+'</p><p>¡El panda llegó al bambú! 🎋 Ganaste <b>'+n+' ★</b> en el nivel '+(lv+1)+' ('+falls+' '+(falls===1?'caída':'caídas')+'). '+hint+'</p>'+
         '<div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-again>Otra vez</button>'+(nextOpen?'<button class="btn go" data-nx>Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
@@ -980,6 +1141,37 @@ renderAll();start('t');
   renderGames();
 })();
 </script>
+
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
 
 
 <script src="../config.js"></script>
@@ -1014,4 +1206,682 @@ renderAll();start('t');
   });
 })();
 </script>
+
+<style id="modern-2d-theme">
+/* ===== REDISEÑO 2D MODERNO (Sin modificar estructura ni lógica) ===== */
+:root{
+  --bg:#E6F0F8;
+  --surface:#FFFFFF;
+  --surface2:#F3F8FC;
+  --ink:#14243B;
+  --muted:#5B7088;
+  --line:#CBD9E6;
+  --red:#EF4444;
+  --red-dark:#B91C1C;
+  --red-soft:#FEE2E2;
+  --jade:#10B981;
+  --jade-dark:#047857;
+  --jade-soft:#D1FAE5;
+  --sun:#F59E0B;
+  --sun-dark:#B45309;
+  --sky:#3B82F6;
+  --sky-dark:#1D4ED8;
+  --sky-soft:#DBEAFE;
+  --r:22px;
+}
+
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B1522; --surface:#152336; --surface2:#1C2E45;
+    --ink:#F1F5F9; --muted:#94A3B8; --line:#2B415C;
+    --red:#F87171; --red-dark:#991B1B; --red-soft:#3B1919;
+    --jade:#34D399; --jade-dark:#065F46; --jade-soft:#10382B;
+    --sky:#60A5FA; --sky-dark:#1E40AF; --sky-soft:#172C4D;
+  }
+}
+
+body{
+  background:radial-gradient(circle at 15% 10%, rgba(59,130,246,.08), transparent 35%),
+             radial-gradient(circle at 85% 90%, rgba(16,185,129,.08), transparent 35%),
+             var(--bg);
+}
+
+/* Encabezado y pastillas */
+.seal{
+  border-radius:16px;
+  background:linear-gradient(145deg,#FF5A52,var(--red));
+  box-shadow:0 5px 0 var(--red-dark), 0 10px 20px rgba(239,68,68,.25);
+  transform:rotate(-5deg);
+  transition:transform .2s;
+}
+.seal:hover{transform:rotate(0deg) scale(1.06)}
+
+.pill,.toggle{
+  border-radius:999px;
+  border:2px solid var(--line);
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .12s, box-shadow .12s, border-color .15s;
+}
+.toggle:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+
+/* Pestañas de lección */
+.tab{
+  border-radius:18px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+}
+.tab:hover{transform:translateY(-2px);border-color:var(--sky)}
+.tab[aria-selected="true"]{
+  border-color:var(--red);
+  background:linear-gradient(180deg,var(--surface),var(--red-soft));
+  box-shadow:0 5px 0 var(--red);
+}
+.tab .bar i{background:linear-gradient(90deg,var(--jade),#34D399)}
+
+/* Truco de gramática */
+.tip{
+  border:2px solid var(--line);
+  border-radius:20px;
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+}
+.tip summary::before{
+  border-radius:10px;
+  background:linear-gradient(145deg,#FCD34D,var(--sun));
+  box-shadow:0 3px 0 var(--sun-dark);
+}
+.ex{
+  border:2px solid var(--line);
+  border-radius:14px;
+}
+
+/* Tarjetas selectoras de juegos */
+.game{
+  border-radius:20px;
+  border:2px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+}
+.game:hover{transform:translateY(-3px);border-color:var(--sky)}
+.game:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.game[aria-pressed="true"]{
+  border-color:var(--ink);
+  box-shadow:0 5px 0 var(--ink);
+  background:linear-gradient(180deg,var(--surface),var(--surface2));
+}
+.game .ic{
+  border-radius:14px;
+  box-shadow:inset 0 -3px 0 rgba(0,0,0,.1);
+}
+
+/* Escenario principal de todos los juegos */
+.stage{
+  border-radius:28px;
+  border:3px solid var(--line);
+  box-shadow:0 8px 0 var(--line), 0 18px 40px rgba(20,36,59,.08);
+  background:var(--surface);
+}
+
+/* Botones globales 2D táctiles */
+.btn{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  transition:transform .1s, box-shadow .1s, filter .15s;
+}
+.btn:hover{filter:brightness(1.03)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{
+  background:linear-gradient(180deg,#F87171,var(--red));
+  border-color:var(--red-dark);
+  box-shadow:0 5px 0 var(--red-dark);
+}
+.btn.go{
+  background:linear-gradient(180deg,#34D399,var(--jade));
+  border-color:var(--jade-dark);
+  box-shadow:0 5px 0 var(--jade-dark);
+}
+
+/* Niveles */
+.lv{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .12s;
+}
+.lv[aria-pressed="true"]{
+  border-color:var(--red);
+  box-shadow:0 4px 0 var(--red);
+  background:var(--red-soft);
+}
+
+/* 1. TARJETAS */
+.face{
+  border-radius:26px;
+  border:3px solid var(--line);
+  box-shadow:0 8px 0 var(--line);
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+}
+.face.back{
+  background:linear-gradient(160deg,#ECFDF5,var(--jade-soft));
+  border-color:var(--jade);
+  box-shadow:0 8px 0 var(--jade-dark);
+}
+
+/* 2. MEMORAMA */
+.mc{
+  border-radius:18px;
+  border:3px solid var(--sky-dark);
+  background:linear-gradient(145deg,#60A5FA,var(--sky));
+  box-shadow:0 5px 0 var(--sky-dark);
+  transition:transform .15s, box-shadow .15s;
+}
+.mc:hover:not(.open):not(.done){transform:translateY(-2px)}
+.mc.open{
+  border-color:var(--line);
+  background:var(--surface);
+  box-shadow:0 4px 0 var(--line);
+}
+.mc.done{
+  border-color:var(--jade-dark);
+  background:linear-gradient(145deg,#ECFDF5,var(--jade-soft));
+  box-shadow:0 4px 0 var(--jade-dark);
+}
+
+/* 3. ESCUCHA Y ELIGE + COMPLETA EL HUECO + ¿CUÁL VA? */
+.play{
+  background:linear-gradient(145deg,#FF5E57,var(--red));
+  box-shadow:0 8px 0 var(--red-dark), 0 0 0 10px var(--red-soft);
+  transition:transform .12s, box-shadow .12s;
+}
+.play:hover{transform:scale(1.04)}
+.play:active{transform:translateY(4px);box-shadow:0 3px 0 var(--red-dark), 0 0 0 6px var(--red-soft)}
+
+.opt{
+  border-radius:20px;
+  border:3px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+  transition:transform .12s, border-color .15s, box-shadow .12s;
+}
+.opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{border-color:var(--jade-dark);box-shadow:0 5px 0 var(--jade-dark);background:var(--jade-soft)}
+.opt.no{border-color:var(--red-dark);box-shadow:0 5px 0 var(--red-dark);background:var(--red-soft)}
+
+/* 4. ARMA LA FRASE */
+.answer{
+  border-radius:22px;
+  background:var(--surface2);
+  border:3px dashed var(--line);
+}
+.blk{
+  border-radius:16px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+  transition:transform .1s, box-shadow .1s;
+}
+.blk:hover{transform:translateY(-2px);border-color:var(--sky)}
+.blk:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.answer .blk{
+  border-color:var(--sky);
+  box-shadow:0 4px 0 var(--sky-dark);
+}
+
+/* 5. CONTRA RELOJ */
+.mt{
+  border-radius:18px;
+  border:3px solid var(--line);
+  box-shadow:0 5px 0 var(--line);
+  background:var(--surface);
+}
+.mt.sel{
+  border-color:var(--sky);
+  background:var(--sky-soft);
+  box-shadow:0 5px 0 var(--sky-dark);
+}
+
+/* 6. LLUVIA DE CARACTERES */
+.sky{
+  border-radius:24px;
+  border:3px solid var(--sky-dark);
+  background:linear-gradient(180deg,#7DD3FC 0%,#E0F2FE 65%,#F0FDF4 100%);
+  box-shadow:inset 0 6px 18px rgba(14,116,144,.15);
+}
+.ground{
+  height:14px;
+  background:linear-gradient(180deg,#34D399,var(--jade-dark));
+}
+.drop{
+  border-radius:20px;
+  border:3px solid var(--line);
+  background:linear-gradient(180deg,#FFFFFF,#F1F5F9);
+  box-shadow:0 6px 0 var(--line), 0 8px 16px rgba(0,0,0,.12);
+}
+.drop.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 6px 0 var(--jade-dark)}
+.drop.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 6px 0 var(--red-dark)}
+
+/* 7. ¿QUÉ DIJO? Y MINI CUENTO */
+.qd-op{
+  border-radius:18px;
+  border:2px solid var(--line);
+  box-shadow:0 4px 0 var(--line);
+  background:var(--surface);
+  transition:transform .12s, border-color .15s;
+}
+.qd-op:hover{transform:translateY(-2px);border-color:var(--red)}
+.mc-box{
+  border-radius:22px;
+  border:2px solid #FDE68A;
+  background:linear-gradient(180deg,#FFFBEB,#FEF3C7);
+  box-shadow:0 5px 0 #FCD34D;
+  color:#292524;
+}
+.mc-q{
+  border-radius:22px;
+  border:2px solid var(--line);
+  background:var(--surface2);
+  box-shadow:0 4px 0 var(--line);
+}
+.mc-in{
+  border-radius:14px;
+  border:2px solid var(--line);
+  box-shadow:inset 0 2px 4px rgba(0,0,0,.06);
+}
+</style>
+
+<style id="extra-4-games-css">
+/* ===== Estilos para las 4 actividades nuevas (¿Qué contestarías?, Corrige el error, Conecta las dos mitades, Escucha y ordena) ===== */
+.game[data-g="r"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.gx{max-width:780px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.gx-card{width:100%;background:var(--surface2);border:2px solid var(--line);border-radius:20px;padding:18px 20px;text-align:center;box-shadow:0 4px 0 var(--line)}
+.gx-card .zh{font-size:clamp(24px,4.8vw,34px);font-weight:700;line-height:1.4;margin:0}
+.gx-card .py{color:var(--sky);font-weight:800;font-size:17px;margin-top:6px}
+.gx-card .es{color:var(--muted);font-weight:700;font-size:15px;margin-top:4px}
+
+.gx-ops{display:grid;gap:10px;width:100%}
+.gx-op{border:3px solid var(--line);background:var(--surface);border-radius:18px;padding:14px 18px;text-align:left;cursor:pointer;
+  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,box-shadow .12s}
+.gx-op:hover{transform:translateY(-2px);border-color:var(--sky)}
+.gx-op:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.gx-op .zh{font-size:clamp(20px,3.8vw,26px);font-weight:700;display:block;line-height:1.3}
+.gx-op .py{font-size:14px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
+.gx-op .es{font-size:14px;color:var(--muted);font-weight:700;display:block;margin-top:2px}
+.gx-op.ok{border-color:var(--jade-dark,#047857);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark,#047857)}
+.gx-op.no{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);box-shadow:0 4px 0 var(--red-dark,#B91C1C);animation:shake .4s}
+
+.gx-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+@media (max-width:600px){.gx-cols{grid-template-columns:1fr}}
+.gx-col{display:flex;flex-direction:column;gap:10px}
+.gx-col-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:center}
+.gx-half{border:3px solid var(--line);background:var(--surface);border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;
+  box-shadow:0 4px 0 var(--line);transition:transform .12s,border-color .15s,background .15s}
+.gx-half .zh{font-size:clamp(18px,3.2vw,22px);font-weight:700;display:block;line-height:1.35}
+.gx-half .py{font-size:13px;color:var(--sky);font-weight:800;display:block;margin-top:2px}
+.gx-half.sel{border-color:var(--sky);background:var(--sky-soft);box-shadow:0 4px 0 var(--sky-dark,#1D4ED8);transform:scale(1.02)}
+.gx-half.done{border-color:var(--jade-dark,#047857);background:var(--jade-soft);opacity:.85;box-shadow:0 2px 0 var(--jade-dark,#047857);cursor:default}
+.gx-half.bad{border-color:var(--red-dark,#B91C1C);background:var(--red-soft);animation:shake .4s}
+
+.gx-why{width:100%;background:var(--surface2);border-left:5px solid var(--sky);border-radius:12px;padding:10px 14px;font-size:15px;font-weight:700;text-align:left}
+.gx-why.ok{border-color:var(--jade);background:var(--jade-soft);color:#064E3B}
+.gx-why.no{border-color:var(--red);background:var(--red-soft);color:#7F1D1D}
+.gx-why .zh{font-size:19px}
+</style>
+
+
+
+<script id="extra-4-games-js">
+/* ===== 4 Nuevas actividades pedagógicas HSK 1 (Lecciones 1 a 5):
+   w = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta mitades (Une oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'w',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
+  ];
+
+  /* Banco de datos creado con las oraciones y diálogos existentes de HSK 1 (Lecciones 1-5) */
+  var DATA={
+    "1":{
+      "reply":[
+        {"p":"大家好！","py":"Dàjiā hǎo!","es":"¡Hola a todos!","opts":["老师，您好！","不客气！","再见！"],"ok":0,"why":"Cuando la maestra saluda a todos, se responde con respeto: 老师，您好！"},
+        {"p":"谢谢！","py":"Xièxie!","es":"¡Gracias!","opts":["不客气！","你好！","同学再见！"],"ok":0,"why":"A 谢谢 (gracias) siempre se contesta 不客气 (de nada)."},
+        {"p":"同学们，再见！","py":"Tóngxuémen, zàijiàn!","es":"¡Adiós, compañeros!","opts":["老师，再见！","老师，您好！","谢谢您！"],"ok":0,"why":"Para despedirse de la maestra se dice 老师，再见！"},
+        {"p":"王老师，你好！","py":"Wáng lǎoshī, nǐ hǎo!","es":"¡Hola, maestra Wang!","opts":["AI小语，你好！","不客气！","同学们，再见！"],"ok":0,"why":"Se devuelve el saludo usando el nombre de la persona."}
+      ],
+      "fix":[
+        {"bad":["你","们","您","好"],"py":["nǐ","men","nín","hǎo"],"err":2,"fix":"好","full":"你们好！","why":"Con 你们 se dice 你们好, nunca se junta con 您."},
+        {"bad":["不","客","再","气"],"py":["bú","kè","zài","qi"],"err":2,"fix":"(quitar)","full":"不客气！","why":"La expresión correcta es 不客气 (de nada)."},
+        {"bad":["好","王","老","师"],"py":["hǎo","Wáng","lǎo","shī"],"err":0,"fix":"王老师好","full":"王老师，您好！","why":"En chino primero va el nombre/título (王老师) y luego el saludo (你好/您好)."},
+        {"bad":["您","们","好"],"py":["nín","men","hǎo"],"err":1,"fix":"(quitar)","full":"您好！","why":"您 (usted) nunca lleva 们. Para un grupo se dice 你们好 o 大家好."}
+      ],
+      "match":[
+        ["老师，您好！","Wáng lǎoshī, nín hǎo!","¡Buenos días, maestra!"],
+        ["谢谢老师！","不客气！","Gracias — ¡De nada!"],
+        ["同学们，","再见！","Compañeros, ¡adiós!"],
+        ["学生们，","大家好！","Alumnos, ¡hola a todos!"]
+      ]
+    },
+    "2":{
+      "reply":[
+        {"p":"请问，你叫什么名字？","py":"Qǐngwèn, nǐ jiào shénme míngzi?","es":"Disculpa, ¿cómo te llamas?","opts":["我叫陈天中。","没关系！","认识你我也很高兴。"],"ok":0,"why":"Se responde con 我叫 + tu nombre."},
+        {"p":"对不起！","py":"Duìbuqǐ!","es":"¡Perdón!","opts":["没关系！","不客气！","再见！"],"ok":0,"why":"A 对不起 (perdón) se contesta 没关系 o 没事."},
+        {"p":"很高兴认识你。","py":"Hěn gāoxìng rènshi nǐ.","es":"Mucho gusto en conocerte.","opts":["认识你我也很高兴。","我不是安妮。","请问，你叫什么名字？"],"ok":0,"why":"Para decir «el gusto también es mío» se usa 也 (también): 认识你我也很高兴。"},
+        {"p":"你好，安妮！","py":"Nǐ hǎo, Ānnī!","es":"¡Hola, Annie!","opts":["我不是安妮，我是白家月。","谢谢你！","不客气！"],"ok":0,"why":"Si te confunden de nombre, se aclara con 我不是…, 我是…"}
+      ],
+      "fix":[
+        {"bad":["我","没","是","安妮"],"py":["wǒ","méi","shì","Ānnī"],"err":1,"fix":"不","full":"我不是安妮。","why":"El verbo 是 (ser) se niega con 不, nunca con 没."},
+        {"bad":["你","叫","哪","名字"],"py":["nǐ","jiào","nǎ","míngzi"],"err":2,"fix":"什么","full":"你叫什么名字？","why":"Para preguntar el nombre se usa 什么 (qué): 你叫什么名字？"},
+        {"bad":["我","很","也","高兴"],"py":["wǒ","hěn","yě","gāoxìng"],"err":2,"fix":"也很","full":"我也很高兴。","why":"也 (también) va antes de 很: 我也很高兴。"},
+        {"bad":["对不起","——","不客气"],"py":["duìbuqǐ","—","bú kèqi"],"err":2,"fix":"没关系","full":"对不起！没关系！","why":"A 对不起 se contesta 没关系 (no pasa nada), no 不客气 (de nada)."}
+      ],
+      "match":[
+        ["我不是安妮，","我是白家月。","No soy Annie, soy Bai Jiayue."],
+        ["很高兴认识你。","认识你我也很高兴。","Mucho gusto — El gusto es mío."],
+        ["对不起！","没关系！","¡Perdón! — ¡No pasa nada!"],
+        ["请问，","你叫什么名字？","Disculpa, ¿cómo te llamas?"]
+      ]
+    },
+    "3":{
+      "reply":[
+        {"p":"这是谁？","py":"Zhè shì shéi?","es":"¿Quién es ella?","opts":["这是我女朋友。","我不太忙。","她是法国人。"],"ok":0,"why":"A 谁 (¿quién?) se responde identificando a la persona."},
+        {"p":"你女朋友是哪国人？","py":"Nǐ nǚpéngyou shì nǎ guó rén?","es":"¿De qué país es tu novia?","opts":["她也是泰国人。","对，还很忙。","我也想你们。"],"ok":0,"why":"Se responde con país + 人."},
+        {"p":"你工作还忙吗？","py":"Nǐ gōngzuò hái máng ma?","es":"¿Sigues muy ocupada en el trabajo?","opts":["对，还很忙。","我是中国人。","这是谁？"],"ok":0,"why":"Se contesta confirmando con 对，还很忙 o negando con 我不太忙。"},
+        {"p":"我们很想你。","py":"Wǒmen hěn xiǎng nǐ.","es":"Te extrañamos mucho.","opts":["我也想你们。","我不是老师。","你忙吗？"],"ok":0,"why":"Se corresponde con 我也想你们 (yo también los extraño)."}
+      ],
+      "fix":[
+        {"bad":["这","是","谁","吗"],"py":["zhè","shì","shéi","ma"],"err":3,"fix":"(quitar)","full":"这是谁？","why":"Si ya hay una palabra de pregunta (谁, 什么, 哪), no se pone 吗 al final."},
+        {"bad":["我","中文老师","也","是中国人"],"py":["wǒ","Zhōngwén lǎoshī","yě","shì Zhōngguó rén"],"err":0,"fix":"我的","full":"我的中文老师也是中国人。","why":"Para indicar posesión con maestros o cosas se usa 的: 我的中文老师."},
+        {"bad":["你","是","什么","国人"],"py":["nǐ","shì","shénme","guó rén"],"err":2,"fix":"哪","full":"你是哪国人？","why":"Para preguntar la nacionalidad se usa 哪 (cuál): 哪国人？"},
+        {"bad":["我","太","不","忙"],"py":["wǒ","tài","bù","máng"],"err":1,"fix":"不太","full":"我不太忙。","why":"Para decir «no tan…» se pone 不 antes de 太: 不太忙。"}
+      ],
+      "match":[
+        ["我是法国人，","我的中文老师也是中国人。","Soy francesa y mi maestra es china."],
+        ["你工作还忙吗？","对，还很忙。","¿Sigues ocupado? — Sí, mucho."],
+        ["我不太忙，","我们很想你。","No estoy tan ocupada, te extrañamos."],
+        ["你女朋友是哪国人？","她也是泰国人。","¿De qué país es? — De Tailandia."]
+      ]
+    },
+    "4":{
+      "reply":[
+        {"p":"她有多少个学生？","py":"Tā yǒu duōshao ge xuésheng?","es":"¿Cuántos alumnos tiene?","opts":["她有二十个学生。","他今年五岁。","我没有哥哥。"],"ok":0,"why":"Se responde con el número + medida 个 + 学生."},
+        {"p":"我有两个哥哥，你呢？","py":"Wǒ yǒu liǎng ge gēge, nǐ ne?","es":"Tengo dos hermanos mayores, ¿y tú?","opts":["我没有哥哥。","她今年十二。","他很忙。"],"ok":0,"why":"Se contesta sobre los propios hermanos usando 有 o 没有."},
+        {"p":"您儿子几岁？","py":"Nín érzi jǐ suì?","es":"¿Cuántos años tiene su hijo?","opts":["他今年五岁。","她有二十个学生。","我家有四口人。"],"ok":0,"why":"Para responder la edad se usa 今年 + número + 岁."},
+        {"p":"你家有几口人？","py":"Nǐ jiā yǒu jǐ kǒu rén?","es":"¿Cuántos son en tu familia?","opts":["我家有四口人。","我有两个孩子。","没有哥哥。"],"ok":0,"why":"Se usa la medida 口 para los miembros de la familia."}
+      ],
+      "fix":[
+        {"bad":["我","不","有","哥哥"],"py":["wǒ","bù","yǒu","gēge"],"err":1,"fix":"没","full":"我没有哥哥。","why":"有 (tener) SIEMPRE se niega con 没, nunca con 不."},
+        {"bad":["我","有","二","个","哥哥"],"py":["wǒ","yǒu","èr","gē","gēge"],"err":2,"fix":"两","full":"我有两个哥哥。","why":"Antes de una medida (个, 口), el número 2 se dice 两."},
+        {"bad":["你家","有","几","个","人"],"py":["nǐ jiā","yǒu","jǐ","ge","rén"],"err":3,"fix":"口","full":"你家有几口人？","why":"Para contar los miembros de la familia se usa 口: 几口人."},
+        {"bad":["您","女儿","几","大"],"py":["nín","nǚ'ér","jǐ","dà"],"err":2,"fix":"多","full":"您女儿多大？","why":"Para preguntar la edad a mayores de 10 años se usa 多大."}
+      ],
+      "match":[
+        ["我有两个孩子，","一个儿子，一个女儿。","Tengo dos hijos: un niño y una niña."],
+        ["我家有四口人，","爸爸、妈妈、妹妹和我。","Somos cuatro: papá, mamá, hermana y yo."],
+        ["我有两个哥哥，","你呢？","Tengo dos hermanos mayores, ¿y tú?"],
+        ["她今年十二，","他今年五岁。","Ella tiene doce, él tiene cinco."]
+      ]
+    },
+    "5":{
+      "reply":[
+        {"p":"今天几号？","py":"Jīntiān jǐ hào?","es":"¿Qué fecha es hoy?","opts":["今天9月8号。","星期日。","我会做饺子。"],"ok":0,"why":"La fecha se dice mes (月) + día (号)."},
+        {"p":"星期几？","py":"Xīngqī jǐ?","es":"¿Qué día de la semana?","opts":["星期日。今天我休息。","今天9月8号。","真好看！"],"ok":0,"why":"Se responde con 星期 + día."},
+        {"p":"你会做饭吗？","py":"Nǐ huì zuò fàn ma?","es":"¿Sabes cocinar?","opts":["我会做。","下班。","我也很喜欢它。"],"ok":0,"why":"Las preguntas con 会 se responden con 我会 o 我不会."},
+        {"p":"真好看！","py":"Zhēn hǎokàn!","es":"¡Qué bonita!","opts":["我也很喜欢它。","今天我休息。","星期日。"],"ok":0,"why":"Para coincidir en que algo te gusta se dice 我也很喜欢它。"}
+      ],
+      "fix":[
+        {"bad":["今天","八号","九月"],"py":["jīntiān","bā hào","jiǔ yuè"],"err":1,"fix":"九月八号","full":"今天九月八号。","why":"En chino la fecha va de lo grande a lo chico: primero el mes (九月) y luego el día (八号)."},
+        {"bad":["我","也","会","做","饭","吗"],"py":["wǒ","yě","huì","zuò","fàn","ma"],"err":5,"fix":"(quitar)","full":"我也会做饭。","why":"Si estás afirmando algo, no pongas 吗 al final."},
+        {"bad":["今天","星期","什么"],"py":["jīntiān","xīngqī","shénme"],"err":2,"fix":"几","full":"今天星期几？","why":"Para preguntar el día de la semana se dice 星期几."},
+        {"bad":["我","很","不","喜欢","它"],"py":["wǒ","hěn","bù","xǐhuan","tā"],"err":1,"fix":"(quitar)","full":"我不喜欢它。","why":"Para negar un verbo de gusto se dice 不喜欢, sin 很 antes."}
+      ],
+      "match":[
+        ["今天9月8号，","星期日。","Hoy es 8 de septiembre, domingo."],
+        ["我会做面条儿、饺子，","也会做一些菜。","Sé hacer fideos, jiaozi y algunos platillos."],
+        ["这是我的新电脑，","我也很喜欢它。","Esta es mi computadora nueva, me gusta mucho."],
+        ["星期日，","今天我休息。","Es domingo, hoy descanso."]
+      ]
+    }
+  };
+
+  /* Extender st(id) para guardar estrellas de w, g, u, o */
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['w','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    return s;
+  };
+
+  /* Extender lessonStars y lessonMax para incluir las 4 nuevas actividades (+12 estrellas) */
+  var _ls=lessonStars;
+  lessonStars=function(id){
+    var s=st(id);
+    return _ls(id) + (s.w||0) + (s.g||0) + (s.u||0) + (s.o||0);
+  };
+  var _lm=lessonMax;
+  lessonMax=function(l){
+    return _lm(l) + (DATA[l.id]?12:0);
+  };
+
+  /* Renderizar las 4 tarjetas nuevas dentro de #games */
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var box=document.getElementById('games');
+    if(!box || !DATA[cur.id]) return;
+    var s=st(cur.id);
+    EXTRA_GAMES.forEach(function(eg){
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===eg.k)+'" data-g="'+eg.k+'">'+
+        '<span class="ic">'+eg.ic+'</span>'+
+        '<span><b>'+eg.name+'</b><span class="d">'+eg.d+'</span>'+
+        '<span class="st">'+starsHtml(s[eg.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+
+  /* Interceptar start() para lanzar las 4 actividades nuevas */
+  var _start=start;
+  start=function(k,lv,go){
+    if(k==='w'||k==='g'||k==='u'||k==='o'){
+      if(!DATA[cur.id]) return _start.call(this,'t');
+      stopActive(); if(typeof RID!=='undefined') RID++;
+      game=k; level=0; renderGames();
+      if(k==='w') gReply();
+      else if(k==='g') gFix();
+      else if(k==='u') gConnect();
+      else if(k==='o') gBlindOrder();
+      return;
+    }
+    return _start.apply(this,arguments);
+  };
+
+  /* 1. ¿Qué contestarías? (Reacción en diálogo) */
+  function gReply(){
+    var items=shuffle(DATA[cur.id].reply.slice());
+    var r=0, ok=0;
+    function draw(){
+      var it=items[r];
+      var opts=shuffle(it.opts.map(function(txt,i){return {txt:txt, ok:i===it.ok};}));
+      var done=false;
+      stage.innerHTML=
+        '<h3>¿Qué contestarías?</h3>'+
+        '<p class="sub" style="margin:0">Escucha lo que te dicen y elige la mejor respuesta.</p>'+
+        '<div class="x-bubble">'+
+          '<button class="btn" id="rSay" style="padding:8px 12px;min-height:44px" aria-label="Escuchar">'+SPK+'</button>'+
+          '<div><div class="zh">'+esc(it.p)+'</div>'+(S.py?'<div class="py">'+esc(it.py)+'</div>':'')+'<div class="es">'+esc(it.es)+'</div></div>'+
+        '</div>'+
+        '<div class="x-opts">'+opts.map(function(o,i){return '<button class="x-opt" data-i="'+i+'">'+esc(o.txt)+'</button>';}).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      $('#rSay').onclick=function(){say(it.p);};
+      setTimeout(function(){say(it.p);},250);
+      stage.querySelectorAll('.x-opt').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var o=opts[+b.dataset.i];
+          if(o.ok){ ok++; b.classList.add('ok'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-opt').forEach(function(x,i){if(opts[i].ok) x.classList.add('ok');}); }
+          say(it.opts[it.ok]);
+          $('#fb').className='feedback '+(o.ok?'ok':'no');
+          $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('w', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 2. Corrige el error (Caza-errores de gramática) */
+  function gFix(){
+    var items=shuffle(DATA[cur.id].fix.slice());
+    var r=0, ok=0;
+    function draw(){
+      var it=items[r], done=false;
+      stage.innerHTML=
+        '<h3>Corrige el error</h3>'+
+        '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
+        '<div class="x-fix-row">'+it.bad.map(function(w,i){
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span>'+(S.py?'<span class="py">'+esc(it.py[i]||'')+'</span>':'')+'</button>';
+        }).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      stage.querySelectorAll('.x-tok').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var idx=+b.dataset.i, right=(idx===it.err);
+          if(right){ ok++; b.classList.add('err'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-tok')[it.err].classList.add('err'); }
+          $('#fb').className='feedback '+(right?'ok':'no');
+          $('#fb').innerHTML=(right?'¡Bien visto! ':'El error era <span class="zh">'+esc(it.bad[it.err])+'</span>. ')+
+            'Correcta: <span class="zh">'+esc(it.full)+'</span><br><small style="color:var(--muted)">'+esc(it.why)+'</small>';
+          say(it.full);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('g', ok/items.length, 'Atrapaste '+ok+' de '+items.length+' errores.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 3. Conecta las dos mitades (Oraciones compuestas) */
+  function gConnect(){
+    var pairs=DATA[cur.id].match.slice();
+    var leftOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[0], es:p[2]};}));
+    var rightOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[1]};}));
+    var selL=null, done=new Set(), errs=0;
+    function draw(){
+      stage.innerHTML=
+        '<h3>Conecta las dos mitades</h3>'+
+        '<p class="sub" style="margin:0">Toca primero una mitad izquierda y luego su pareja de la derecha.</p>'+
+        '<div class="x-conn">'+
+          '<div class="x-col">'+leftOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':selL===x.i?' sel':'');
+            return '<button class="'+cls+'" data-l="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+(done.has(x.i)?'<small style="display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);margin-top:2px">'+esc(x.es)+'</small>':'')+'</button>';
+          }).join('')+'</div>'+
+          '<div class="x-col">'+rightOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':'');
+            return '<button class="'+cls+'" data-r="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+'</button>';
+          }).join('')+'</div>'+
+        '</div>'+
+        '<div class="row"><span class="count">Parejas: '+done.size+' / '+pairs.length+'</span><span class="count">Errores: '+errs+'</span></div>';
+      stage.querySelectorAll('[data-l]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.l; if(done.has(id)) return;
+          selL=(selL===id?null:id); say(pairs[id][0]); draw();
+        };
+      });
+      stage.querySelectorAll('[data-r]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.r; if(done.has(id)) return;
+          if(selL===null){ say(pairs[id][1]); return; }
+          if(selL===id){
+            done.add(id); selL=null; say(pairs[id][0]+pairs[id][1]); celebrate();
+            if(done.size===pairs.length){
+              setTimeout(function(){ finishOne('u', Math.max(0.5, (pairs.length-errs)/pairs.length), 'Conectaste todas con '+errs+' '+(errs===1?'error':'errores')+'.'); }, 600);
+            } else draw();
+          } else {
+            errs++; b.classList.add('no');
+            setTimeout(function(){ b.classList.remove('no'); draw(); }, 450);
+          }
+        };
+      });
+    }
+    draw();
+  }
+
+  /* 4. Escucha y ordena (Arma la frase a ciegas, sin ver traducción) */
+  function gBlindOrder(){
+    var allS=(cur.sent||[]).reduce(function(a,b){return a.concat(b);},[]);
+    var rounds=shuffle(allS).slice(0,5);
+    var r=0, firstOk=0;
+    function draw(){
+      var s=rounds[r], target=s.b.join(''), accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i};});
+      do{ pool=shuffle(pool); } while(pool.length>1 && accept.indexOf(pool.map(function(x){return x.t;}).join(''))>=0);
+      var ans=[], tries=0, solved=false;
+      var shown=s.show||(target+(s.p||''));
+      stage.innerHTML=
+        '<h3>Escucha y ordena</h3>'+
+        '<p class="sub" style="margin:0">Escucha la frase <b>sin ver el español</b> y arma el orden correcto.</p>'+
+        '<button class="play" id="bPlay" aria-label="Escuchar frase" style="width:92px;height:92px">'+SPK+'</button>'+
+        '<div class="answer" id="ans"></div><div class="pool" id="pool"></div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span>'+(S.py?'<span class="py">'+esc(pyOf(x.t))+'</span>':'')+'</button>';}
+      function paint(){
+        $('#ans').innerHTML=ans.map(blk).join('');
+        $('#pool').innerHTML=pool.map(blk).join('');
+        $('#chk').disabled=solved||pool.length>0;
+        $('#ans').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=ans.find(function(y){return y.i===k;}); ans=ans.filter(function(y){return y!==x;}); pool.push(x); paint(); };
+        });
+        $('#pool').querySelectorAll('.blk').forEach(function(b){
+          b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=pool.find(function(y){return y.i===k;}); pool=pool.filter(function(y){return y!==x;}); ans.push(x); say(x.t); paint(); };
+        });
+      }
+      $('#bPlay').onclick=function(){say(target);};
+      setTimeout(function(){say(target);},300);
+      $('#chk').onclick=function(){
+        var got=ans.map(function(x){return x.t;}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true; if(tries===0) firstOk++;
+          $('#ans').classList.add('ok');
+          $('#fb').className='feedback ok';
+          $('#fb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><small style="color:var(--muted)">'+esc(s.es)+'</small>';
+          say(got); celebrate(); paint();
+          $('#ctl').innerHTML='<button class="btn go" id="go">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<rounds.length) draw(); else finishOne('o', firstOk/rounds.length, firstOk+' de '+rounds.length+' frases al primer intento.'); };
+        } else {
+          tries++; $('#ans').classList.remove('no'); void $('#ans').offsetWidth; $('#ans').classList.add('no');
+          $('#fb').className='feedback no';
+          $('#fb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span>':'Escucha de nuevo y cambia el orden.';
+          say(target);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  /* Refrescar barra de juegos y totales */
+  renderAll();
+})();
+</script>
+
 </body></html>
