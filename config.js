@@ -32,6 +32,9 @@ window.AULA_CONFIG = {
     "HSK3 3.0": [
       { id: "hsk3-3.0", titulo: "HSK3 (3.0)", icono: "3", enlace: "https://claude.ai/artifact/Sqsz7Qc3jEFNfFakEm7iqH", url: "apps/hsk3-3.0.html" }
     ],
+    "HSK5 2.0": [
+      { id: "hsk5-2.0", titulo: "HSK5 (2.0) · libro 5上", icono: "5", url: "apps/hsk5-2.0.html" }
+    ],
     "El Chino de Hoy 1": [
       { id: "chino-hoy-1", titulo: "El Chino de Hoy 1", icono: "今", enlace: "https://claude.ai/artifact/22kGvojZR7gDLRGYjL3LRC", url: "apps/chino-hoy-1.html" },
       { id: "chino-hoy-1-l13", titulo: "El Chino de Hoy 1 · práctica extra", icono: "今", enlace: "https://claude.ai/artifact/KpgEfV63s5f8niDT183wwp", url: "apps/chino-hoy-1-l13.html" }
