@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 /* encabezado */
 .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .seal{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:30px;transform:rotate(-4deg);flex:none}
-.brand{flex:1;min-width:0}
+.brand{flex:1;min-width:220px}
 .brand h1{font-family:var(--f-display);font-weight:800;font-size:clamp(26px,4vw,34px);line-height:1;margin:0}
 .brand p{margin:2px 0 0;color:var(--muted);font-size:15px}
 .pill{display:flex;align-items:center;gap:6px;background:var(--surface);border:2px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:800;font-variant-numeric:tabular-nums}
@@ -70,13 +70,6 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .tip-list{display:grid;gap:12px;padding:0 0 16px;margin:0;list-style:none}
 .tip-list li{display:grid;gap:6px}
 .tip-list p{margin:0;max-width:65ch}
-.tip-list li{gap:8px;padding-bottom:12px;border-bottom:1px dashed var(--line)}
-.ojo{background:var(--sun-soft,#FDF1D3);border-radius:10px;padding:6px 10px;font-size:15px}
-.savebox{position:fixed;inset:0;z-index:30;background:rgba(10,20,30,.55);display:grid;place-items:center;padding:16px}
-.savecard{background:var(--surface);color:var(--ink);border-radius:20px;padding:20px;width:min(520px,100%);display:flex;flex-direction:column;gap:12px;max-height:90vh;overflow:auto}
-.savecard h3{font-family:var(--f-display);margin:0;font-size:22px}
-.savecard textarea{font:14px/1.4 ui-monospace,monospace;width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--surface2);color:var(--ink);word-break:break-all}
-.savecard p{margin:0;color:var(--muted)}
 .ex{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);border-radius:12px;padding:8px 10px}
 .ex .zh{font-size:22px;font-weight:700}
 .ex .py{color:var(--sky);font-weight:700}
@@ -85,7 +78,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .today .zh{font-size:22px;color:var(--red)}
 
 /* fichas de juegos */
-.games{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media (max-width:760px){.games{grid-template-columns:repeat(2,1fr)}}
 .game{border:2px solid var(--line);background:var(--surface);border-radius:var(--r);padding:12px;display:flex;gap:12px;align-items:center;text-align:left;min-height:84px}
 .game .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-zh);font-weight:700;font-size:26px;flex:none;background:var(--sky-soft);color:var(--sky)}
@@ -127,7 +120,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .tag{position:absolute;top:12px;left:12px;background:var(--sky-soft);color:var(--sky);font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px}
 
 /* memorama */
-.mem{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;width:100%;max-width:860px}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:620px}
 @media (max-width:640px){.mem{grid-template-columns:repeat(4,1fr);gap:8px}}
 .mc{aspect-ratio:1/0.9;max-width:100%;min-width:0;border:3px solid var(--line);border-radius:16px;background:var(--sky);color:#fff;display:grid;place-items:center;padding:6px;font-weight:800;position:relative}
 .mc .back{font-family:var(--f-zh);font-size:30px;opacity:.55}
@@ -142,6 +135,14 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .sentence{font-size:clamp(24px,4.6vw,32px);font-weight:700;text-align:center;line-height:1.45;margin:0;max-width:30ch}
 .sentence .gap{display:inline-block;min-width:2.2em;border-bottom:4px solid var(--sky);margin:0 4px;color:var(--sky)}
 .trans{color:var(--muted);font-weight:700;text-align:center;margin:-6px 0 0;max-width:52ch}
+
+.opts.one{grid-template-columns:1fr}
+.opts.one .opt{min-height:62px;flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 14px;font-weight:800;font-size:19px;text-align:left}
+.opt .spk{border:none;background:var(--sky-soft);color:var(--sky);border-radius:12px;width:44px;height:44px;display:grid;place-items:center;flex:none}
+.steps{display:flex;gap:6px;justify-content:center}.steps span{padding:4px 12px;border-radius:999px;background:var(--line);font-weight:800;font-size:13px}
+.steps span.on{background:var(--ink);color:var(--surface)}.steps span.ok{background:var(--jade);color:#fff}
+.bigzh{font-family:var(--f-zh);font-size:clamp(64px,16vw,96px);font-weight:700;line-height:1.1;text-align:center}
+
 /* diálogo */
 .dtools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .dtools .on{background:var(--sky-soft);border-color:var(--sky);color:var(--sky)}
@@ -158,6 +159,8 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 .dbub .py{display:block;color:var(--sky);font-weight:700;font-size:15px}
 .dbub .es{display:block;color:var(--muted);font-size:15px}
 .hidepy .dbub .py,.hidees .dbub .es{display:none}
+.ojo{background:color-mix(in srgb,var(--sun) 18%,transparent);border-radius:10px;padding:6px 10px;font-size:15px;margin:0}
+.scn{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.scn button{border:2px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-weight:800;min-height:44px}.scn button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:#fff}
 /* niveles */
 .levels{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .lv{border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 16px;min-height:56px;display:flex;flex-direction:column;align-items:center;line-height:1.2}
@@ -253,7 +256,7 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
       <p>El Chino de Hoy 2 · Lecciones 1 a 4 y 23 a 25</p>
     </div>
     <div class="pill" title="Estrellas ganadas"><span class="s">★</span><span id="total">0 / 60</span></div>
-    <button class="toggle" id="pyToggle" aria-pressed="true">Pinyin: sí</button><button class="toggle" id="sndBtn" title="Ayuda si no se oye">🔊 ¿No se oye?</button><button class="toggle" id="saveBtn">Mi avance</button>
+    <button class="toggle" id="pyToggle" aria-pressed="true">Pinyin: sí</button><button class="toggle" id="sndBtn" title="Ayuda si no se oye">🔊 ¿No se oye?</button>
   </header>
 
   <nav class="tabs" id="tabs" role="tablist" aria-label="Lecciones"></nav>
@@ -274,27 +277,32 @@ button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 const SPK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const F=(b,p,es,o={})=>Object.assign({b,p,es},o);
 
+/* Palabras de repaso: HSK1 (para la lección 1) */
 const REVIEW=[["喜欢", "xǐhuan", "gustar", 1], ["每天", "měi tiān", "todos los días", 1], ["吃饭", "chīfàn", "comer", 1], ["学校", "xuéxiào", "escuela", 1], ["汉语", "Hànyǔ", "chino (idioma)", 1], ["朋友", "péngyou", "amigo", 1], ["衣服", "yīfu", "ropa", 1], ["周末", "zhōumò", "fin de semana", 1], ["一起", "yìqǐ", "juntos", 1], ["时间", "shíjiān", "tiempo", 1], ["电脑", "diànnǎo", "computadora", 1], ["休息", "xiūxi", "descansar", 1], ["常常", "chángcháng", "seguido", 1], ["问题", "wèntí", "problema, pregunta", 1]];
-const LESSONS=[{"id": 1, "zh": "运动", "es": "Los deportes", "words": [["运动", "yùndòng", "deporte"], ["足球", "zúqiú", "fútbol; balompié"], ["踢", "tī", "jugar al balón; patear"], ["可", "kě", "muy (可…了 = ¡qué…!)"], ["多", "duō", "mucho"], ["网球", "wǎngqiú", "tenis"], ["游泳", "yóuyǒng", "nadar"], ["滑冰", "huábīng", "patinar"], ["以后", "yǐhòu", "en adelante"], ["会", "huì", "saber; poder"], ["只", "zhǐ", "solamente"], ["游", "yóu", "nadar"], ["愿意", "yuànyì", "querer; estar dispuesto"], ["当", "dāng", "ser; desempeñar"], ["教练", "jiàoliàn", "entrenador"], ["排球", "páiqiú", "voleibol"], ["篮球", "lánqiú", "baloncesto"], ["乒乓球", "pīngpāngqiú", "tenis de mesa; ping-pong"], ["体操", "tǐcāo", "gimnasia"], ["流利", "liúlì", "fluido"], ["整齐", "zhěngqí", "ordenado; arreglado"], ["旅行", "lǚxíng", "viajar"], ["见面", "jiànmiàn", "entrevistarse; reunirse"], ["健康", "jiànkāng", "sano; saludable"], ["活动", "huódòng", "actividad"]], "sent": [[{"b": ["你", "喜欢", "什么", "运动"], "p": "？", "es": "¿Qué deporte te gusta?"}, {"b": ["我", "会", "游泳"], "p": "。", "es": "Sé nadar."}, {"b": ["他", "足球", "踢得", "可好了"], "p": "！", "es": "¡Juega futbol buenísimo!"}, {"b": ["我", "只", "会", "打", "网球"], "p": "。", "es": "Solo sé jugar tenis."}, {"b": ["运动", "对", "健康", "很", "好"], "p": "。", "es": "El ejercicio es bueno para la salud."}], [{"b": ["你", "愿意", "当", "我的", "教练", "吗"], "p": "？", "es": "¿Quieres ser mi entrenador?"}, {"b": ["我", "不会", "滑冰", "你", "能", "教", "我", "吗"], "p": "？", "es": "No sé patinar, ¿me puedes enseñar?", "show": "我不会滑冰，你能教我吗？"}, {"b": ["以后", "我", "想", "每天", "游", "一个小时"], "p": "。", "es": "De ahora en adelante quiero nadar una hora diaria.", "alt": ["我以后想每天游一个小时"]}, {"b": ["他", "汉语", "说得", "很", "流利"], "p": "。", "es": "Habla chino con mucha fluidez."}, {"b": ["我们学校", "有", "很多", "运动", "活动"], "p": "。", "es": "En nuestra escuela hay muchas actividades deportivas."}], [{"b": ["我", "喜欢", "打篮球", "也", "喜欢", "打排球"], "p": "。", "es": "Me gusta jugar básquet y también voleibol.", "show": "我喜欢打篮球，也喜欢打排球。"}, {"b": ["游完泳", "以后", "我们", "一起", "去", "吃饭", "吧"], "p": "。", "es": "Después de nadar vamos a comer juntos."}, {"b": ["他", "乒乓球", "打得", "可好了", "愿意", "当", "我们的", "教练"], "p": "。", "es": "Juega ping-pong buenísimo y quiere ser nuestro entrenador.", "show": "他乒乓球打得可好了，愿意当我们的教练。"}, {"b": ["下次", "见面", "的时候", "我们", "一起", "去", "滑冰", "吧"], "p": "。", "es": "La próxima vez que nos veamos, vamos a patinar juntos.", "show": "下次见面的时候，我们一起去滑冰吧。"}, {"b": ["做体操的", "学生", "衣服", "都", "很", "整齐"], "p": "。", "es": "Los alumnos que hacen gimnasia van muy bien arreglados."}]], "tip": [{"t": "<b>会</b> + acción = saber hacer algo porque lo aprendiste (nadar, manejar, hablar un idioma). Si es una capacidad que depende de las circunstancias, se usa <b>能</b>.", "ex": ["我会游泳。", "wǒ huì yóuyǒng.", "Sé nadar."], "exs": [["他会说汉语。", "tā huì shuō Hànyǔ.", "Él sabe hablar chino."], ["你会滑冰吗？", "nǐ huì huábīng ma?", "¿Sabes patinar?"]], "ojo": "Para decir que no sabes: <b>不会</b>. 我不会游泳 = no sé nadar."}, {"t": "<b>可</b> + adjetivo + <b>了</b> sirve para exagerar, como “¡súper…!” o “¡bien…!”. Es muy de conversación.", "ex": ["他足球踢得可好了！", "tā zúqiú tī de kě hǎo le!", "¡Juega futbol buenísimo!"], "exs": [["今天可冷了！", "jīntiān kě lěng le!", "¡Hoy hace un frío tremendo!"], ["这个菜可好吃了！", "zhège cài kě hǎochī le!", "¡Esta comida está riquísima!"]], "ojo": "No olvides el <b>了</b> al final: 可好了, no 可好."}, {"t": "Para decir <b>cómo</b> se hace una acción: acción + <b>得</b> + cómo es. Si hay objeto, se repite la acción o se pone el objeto antes: 他汉语说得很好 / 他说汉语说得很好.", "ex": ["他汉语说得很流利。", "tā Hànyǔ shuō de hěn liúlì.", "Habla chino con mucha fluidez."], "exs": [["他跑得很快。", "tā pǎo de hěn kuài.", "Él corre muy rápido."], ["她唱歌唱得很好。", "tā chàng gē chàng de hěn hǎo.", "Ella canta muy bien."]], "ojo": "Se escribe <b>得</b> (de), no 的. 说得很流利, no 说的很流利."}], "q": [{"s": "他足球踢得可好__！", "a": "了", "o": ["了", "的"], "es": "¡Juega futbol buenísimo!", "why": "可…了 siempre cierra con 了."}, {"s": "我__会打网球，不会打篮球。", "a": "只", "o": ["只", "也"], "es": "Solo sé jugar tenis, no sé jugar básquet.", "why": "只 = solamente."}, {"s": "他汉语说__很流利。", "a": "得", "o": ["得", "的"], "es": "Habla chino con mucha fluidez.", "why": "Para decir cómo se hace algo: acción + 得."}], "note": "Repaso: algunas palabras de El Chino de Hoy 1"}, {"id": 2, "zh": "吃烤鸭", "es": "A comer pato laqueado", "words": [["以前", "yǐqián", "antes"], ["过", "guo", "alguna vez (partícula de experiencia)"], ["听说", "tīngshuō", "haber oído decir"], ["有名", "yǒumíng", "famoso"], ["烤鸭", "kǎoyā", "pato laqueado"], ["店", "diàn", "restaurante; tienda"], ["已经", "yǐjīng", "ya"], ["历史", "lìshǐ", "historia"], ["座位", "zuòwèi", "asiento"], ["提前", "tíqián", "previamente; con anticipación"], ["预订", "yùdìng", "reservar"], ["几", "jǐ", "varios; algunos"], ["今天", "jīntiān", "hoy"], ["请客", "qǐngkè", "invitar"], ["点菜", "diǎn cài", "pedir platos"], ["要", "yào", "querer"], ["啤酒", "píjiǔ", "cerveza"], ["杯", "bēi", "vaso; taza"], ["矿泉水", "kuàngquánshuǐ", "agua mineral"], ["只", "zhī", "clasificador para animales y ciertas cosas"], ["瓶", "píng", "botella"], ["全聚德", "Quánjùdé", "Quanjude (nombre propio)"], ["松鼠桂鱼", "sōngshǔ guìyú", "pescado-ardilla"], ["西兰花", "xīlánhuā", "brócoli"], ["葡萄酒", "pútáojiǔ", "vino"], ["白酒", "báijiǔ", "aguardiente; licor"], ["青菜", "qīngcài", "verduras"], ["荤菜", "hūncài", "platos de carne"]], "sent": [[{"b": ["你", "吃过", "烤鸭", "吗"], "p": "？", "es": "¿Has comido pato laqueado?"}, {"b": ["我", "以前", "来过", "这儿"], "p": "。", "es": "Ya había venido aquí antes."}, {"b": ["今天", "我", "请客"], "p": "。", "es": "Hoy invito yo."}, {"b": ["我们", "点菜", "吧"], "p": "。", "es": "Pidamos."}, {"b": ["来", "一瓶", "啤酒"], "p": "。", "es": "Tráiganos una cerveza."}], [{"b": ["听说", "这家店", "很", "有名"], "p": "。", "es": "Dicen que este lugar es muy famoso."}, {"b": ["这家店", "已经", "有", "一百多年的", "历史", "了"], "p": "。", "es": "Este lugar ya tiene más de cien años de historia."}, {"b": ["我们", "要", "提前", "预订", "座位"], "p": "。", "es": "Hay que reservar lugar con anticipación."}, {"b": ["我", "要", "一杯", "矿泉水"], "p": "。", "es": "Quiero un vaso de agua mineral."}, {"b": ["我们", "点", "一只", "烤鸭", "和", "几个", "青菜"], "p": "。", "es": "Pedimos un pato laqueado y unas verduras."}], [{"b": ["我", "没", "吃过", "松鼠桂鱼", "想", "尝尝"], "p": "。", "es": "Nunca he comido pescado-ardilla, quiero probarlo.", "show": "我没吃过松鼠桂鱼，想尝尝。"}, {"b": ["你", "喝", "啤酒", "还是", "葡萄酒"], "p": "？", "es": "¿Tomas cerveza o vino?"}, {"b": ["听说", "全聚德的", "烤鸭", "很", "有名", "我们", "去", "尝尝", "吧"], "p": "。", "es": "Dicen que el pato de Quanjude es muy famoso, vamos a probarlo.", "show": "听说全聚德的烤鸭很有名，我们去尝尝吧。"}, {"b": ["人", "太多了", "已经", "没有", "座位", "了"], "p": "。", "es": "Hay demasiada gente, ya no hay lugares.", "show": "人太多了，已经没有座位了。"}, {"b": ["我", "不", "喝", "白酒", "给我", "一杯", "矿泉水", "吧"], "p": "。", "es": "No tomo aguardiente, dame un vaso de agua mineral.", "show": "我不喝白酒，给我一杯矿泉水吧。"}]], "tip": [{"t": "Acción + <b>过</b> = lo has hecho alguna vez en tu vida. Sirve para hablar de experiencias.", "ex": ["你吃过烤鸭吗？", "nǐ chīguo kǎoyā ma?", "¿Has comido pato laqueado?"], "exs": [["我去过北京。", "wǒ qùguo Běijīng.", "He ido a Pekín."], ["你看过这个电影吗？", "nǐ kànguo zhège diànyǐng ma?", "¿Has visto esta película?"]], "ojo": "Para negar se usa <b>没</b>, nunca 不: 我没吃过烤鸭."}, {"t": "<b>已经</b> … <b>了</b> = ya. 已经 va antes de la acción y 了 al final.", "ex": ["这家店已经有一百多年的历史了。", "zhè jiā diàn yǐjīng yǒu yìbǎi duō nián de lìshǐ le.", "Este lugar ya tiene más de cien años de historia."], "exs": [["我已经吃饭了。", "wǒ yǐjīng chīfàn le.", "Ya comí."], ["他已经到北京了。", "tā yǐjīng dào Běijīng le.", "Él ya llegó a Pekín."]], "ojo": "Casi siempre van juntos: si pones 已经, pon también 了."}, {"t": "<b>听说</b> = “dicen que”, “oí que”. Va al inicio, antes de la noticia.", "ex": ["听说这家店很有名。", "tīngshuō zhè jiā diàn hěn yǒumíng.", "Dicen que este lugar es muy famoso."], "exs": [["听说他结婚了。", "tīngshuō tā jiéhūn le.", "Dicen que se casó."], ["我听说明天下雨。", "wǒ tīngshuō míngtiān xià yǔ.", "Oí que mañana llueve."]], "ojo": "Si dices quién lo dijo: 我听老师说… = oí al maestro decir…"}], "q": [{"s": "我以前吃__烤鸭。", "a": "过", "o": ["过", "了"], "es": "Ya había comido pato laqueado antes.", "why": "Experiencia de antes: 过."}, {"s": "我没吃__松鼠桂鱼。", "a": "过", "o": ["过", "了"], "es": "Nunca he comido pescado-ardilla.", "why": "没…过 = nunca lo he hecho."}, {"s": "来一__啤酒。", "a": "瓶", "o": ["瓶", "只"], "es": "Tráiganos una botella de cerveza.", "why": "瓶 para botellas."}, {"s": "我们点一__烤鸭。", "a": "只", "o": ["只", "瓶"], "es": "Pedimos un pato.", "why": "只 para animales."}]}, {"id": 3, "zh": "找工作", "es": "Buscando trabajo", "words": [["图书馆", "túshūguǎn", "biblioteca"], ["找", "zhǎo", "buscar"], ["报", "bào", "periódico"], ["招聘", "zhāopìn", "solicitar aspirantes para un empleo"], ["广告", "guǎnggào", "anuncio"], ["公司", "gōngsī", "compañía"], ["需要", "xūyào", "necesitar"], ["懂", "dǒng", "entender"], ["听", "tīng", "escuchar; oír"], ["广播", "guǎngbō", "radiodifusión"], ["简历", "jiǎnlì", "currículum vitae"], ["准备", "zhǔnbèi", "preparar"], ["经理", "jīnglǐ", "gerente"], ["先", "xiān", "antes que nada"], ["面试", "miànshì", "hacer entrevistas"], ["一次", "yí cì", "una vez"], ["杂志", "zázhì", "revista"], ["小说", "xiǎoshuō", "novela"], ["画报", "huàbào", "revista ilustrada"], ["电视", "diànshì", "televisión"], ["笔试", "bǐshì", "examen escrito"], ["口试", "kǒushì", "examen oral"], ["考试", "kǎoshì", "examen; examinar"], ["考", "kǎo", "examinar"], ["成绩", "chéngjì", "éxito; resultado"], ["翻译", "fānyì", "traducir; traducción"], ["词典", "cídiǎn", "diccionario"], ["辅导", "fǔdǎo", "atender consultas; asesorar"], ["复习", "fùxí", "repasar"]], "sent": [[{"b": ["我", "去", "图书馆", "看", "报"], "p": "。", "es": "Voy a la biblioteca a leer el periódico."}, {"b": ["你", "在", "找", "什么"], "p": "？", "es": "¿Qué estás buscando?"}, {"b": ["这家公司", "需要", "翻译"], "p": "。", "es": "Esta empresa necesita traductores."}, {"b": ["你", "听得懂", "广播", "吗"], "p": "？", "es": "¿Entiendes la radio?"}, {"b": ["我", "在", "准备", "考试"], "p": "。", "es": "Estoy preparando el examen."}], [{"b": ["报上", "有", "一个", "招聘", "广告"], "p": "。", "es": "En el periódico hay un anuncio de empleo."}, {"b": ["你", "先", "准备", "一份", "简历"], "p": "。", "es": "Primero prepara un currículum."}, {"b": ["明天", "经理", "要", "面试", "你"], "p": "。", "es": "Mañana el gerente te va a entrevistar.", "alt": ["经理明天要面试你"]}, {"b": ["我", "考了", "两次", "笔试"], "p": "。", "es": "Presenté dos veces el examen escrito."}, {"b": ["他的", "口试", "成绩", "很好"], "p": "。", "es": "Le fue muy bien en el examen oral."}], [{"b": ["考试", "以前", "老师", "给我们", "辅导了", "一次"], "p": "。", "es": "Antes del examen, el maestro nos dio una asesoría.", "show": "考试以前，老师给我们辅导了一次。"}, {"b": ["你", "先", "准备", "笔试", "再", "准备", "口试"], "p": "。", "es": "Primero prepara el escrito y después el oral.", "show": "你先准备笔试，再准备口试。"}, {"b": ["这家公司", "需要", "一个", "懂中文的", "翻译"], "p": "。", "es": "Esta empresa necesita un traductor que sepa chino."}, {"b": ["我", "在图书馆", "看", "杂志", "和", "小说"], "p": "。", "es": "En la biblioteca leo revistas y novelas."}, {"b": ["他", "每天", "听广播", "看电视", "学中文"], "p": "。", "es": "Todos los días aprende chino oyendo la radio y viendo la tele.", "show": "他每天听广播、看电视学中文。"}]], "tip": [{"t": "<b>先</b> … <b>再</b> … = primero hago una cosa y después otra. Sirve para dar pasos o instrucciones.", "ex": ["你先准备笔试，再准备口试。", "nǐ xiān zhǔnbèi bǐshì, zài zhǔnbèi kǒushì.", "Primero prepara el escrito y después el oral."], "exs": [["我们先吃饭，再去看电影。", "wǒmen xiān chīfàn, zài qù kàn diànyǐng.", "Primero comemos y luego vamos al cine."], ["先写简历，再找工作。", "xiān xiě jiǎnlì, zài zhǎo gōngzuò.", "Primero haz tu currículum y luego busca trabajo."]], "ojo": "Aquí 再 no es “otra vez”, es “después”."}, {"t": "Para decir cuántas veces: acción + <b>了</b> + número + <b>次</b>. Lo que se hizo va al final.", "ex": ["我考了两次笔试。", "wǒ kǎo le liǎng cì bǐshì.", "Presenté dos veces el examen escrito."], "exs": [["我去了三次北京。", "wǒ qù le sān cì Běijīng.", "Fui tres veces a Pekín."], ["这本书我看了两次。", "zhè běn shū wǒ kàn le liǎng cì.", "Este libro lo leí dos veces."]], "ojo": "Con 2 se dice <b>两次</b>, no 二次."}, {"t": "Acción + <b>得懂</b> = sí se puede entender; acción + <b>不懂</b> = no se puede entender. Igual con 听得见, 看得清楚…", "ex": ["你听得懂广播吗？", "nǐ tīng de dǒng guǎngbō ma?", "¿Entiendes la radio?"], "exs": [["我看得懂中文报。", "wǒ kàn de dǒng Zhōngwén bào.", "Puedo entender el periódico en chino."], ["他说得太快，我听不懂。", "tā shuō de tài kuài, wǒ tīng bu dǒng.", "Habla muy rápido, no le entiendo."]], "ojo": "Para preguntar: 你听得懂吗？ o 你听得懂听不懂？"}], "q": [{"s": "你__准备简历，再去面试。", "a": "先", "o": ["先", "再"], "es": "Primero prepara tu currículum y luego ve a la entrevista.", "why": "先…再… = primero… luego…"}, {"s": "我考了两__笔试。", "a": "次", "o": ["次", "个"], "es": "Presenté dos veces el examen escrito.", "why": "Número de veces: 次."}, {"s": "你听得__广播吗？", "a": "懂", "o": ["懂", "会"], "es": "¿Entiendes la radio?", "why": "听得懂 = poder entender lo que oyes."}]}, {"id": 4, "zh": "面试", "es": "La entrevista de trabajo", "words": [["多", "duō", "cuánto; cuán; más de"], ["长", "cháng", "largo"], ["谈话", "tánhuà", "conversar"], ["用", "yòng", "usar"], ["硬件", "yìngjiàn", "hardware"], ["软件", "ruǎnjiàn", "software"], ["大学", "dàxué", "universidad"], ["毕业", "bìyè", "graduarse"], ["计算机", "jìsuànjī", "computadora"], ["专业", "zhuānyè", "carrera; especialidad"], ["秘书", "mìshū", "secretario; secretaria"], ["合同", "hétong", "contrato"], ["同意", "tóngyì", "estar de acuerdo"], ["通知", "tōngzhī", "avisar; notificar"], ["职员", "zhíyuán", "empleado"], ["英文", "Yīngwén", "lengua inglesa"], ["美国", "Měiguó", "Estados Unidos de América"], ["小时", "xiǎoshí", "hora"], ["服务", "fúwù", "servir; servicio"], ["接着", "jiēzhe", "continuar; a continuación"], ["继续", "jìxù", "continuar; seguir"], ["技术", "jìshù", "técnica"], ["计划", "jìhuà", "plan"], ["教育", "jiàoyù", "educar; educación"], ["解决", "jiějué", "solucionar"], ["经济", "jīngjì", "economía"], ["科学", "kēxué", "ciencia"]], "sent": [[{"b": ["你", "学了", "多长时间", "汉语"], "p": "？", "es": "¿Cuánto tiempo has estudiado chino?"}, {"b": ["我", "大学", "毕业", "了"], "p": "。", "es": "Ya me gradué de la universidad."}, {"b": ["我", "同意", "你的", "计划"], "p": "。", "es": "Estoy de acuerdo con tu plan."}, {"b": ["他", "是", "我们公司的", "秘书"], "p": "。", "es": "Él es el secretario de nuestra empresa."}, {"b": ["我", "会", "用", "计算机"], "p": "。", "es": "Sé usar la computadora."}], [{"b": ["你", "学的", "是", "什么", "专业"], "p": "？", "es": "¿Qué carrera estudiaste?"}, {"b": ["我", "学的", "是", "计算机专业"], "p": "。", "es": "Estudié la carrera de computación."}, {"b": ["我们", "谈了", "一个小时"], "p": "。", "es": "Platicamos una hora."}, {"b": ["你", "懂", "硬件", "还是", "软件"], "p": "？", "es": "¿Sabes de hardware o de software?"}, {"b": ["我们", "明天", "通知", "你"], "p": "。", "es": "Mañana te avisamos."}], [{"b": ["你", "大学", "毕业", "多长时间", "了"], "p": "？", "es": "¿Cuánto tiempo hace que te graduaste?"}, {"b": ["我", "在美国", "学了", "三年", "经济"], "p": "。", "es": "Estudié economía tres años en Estados Unidos."}, {"b": ["公司", "通知", "我", "明天", "来", "签", "合同"], "p": "。", "es": "La empresa me avisó que venga mañana a firmar el contrato."}, {"b": ["休息", "一下", "我们", "接着", "谈"], "p": "。", "es": "Descansemos un momento y seguimos platicando.", "show": "休息一下，我们接着谈。"}, {"b": ["这个问题", "很", "难", "我们", "一起", "解决", "吧"], "p": "。", "es": "Este problema es difícil, resolvámoslo juntos.", "show": "这个问题很难，我们一起解决吧。"}]], "tip": [{"t": "<b>多</b> + adjetivo pregunta “¿qué tan…?”: 多长 (qué tan largo), 多大 (qué tan grande / qué edad), 多高 (qué tan alto). <b>多长时间</b> = ¿cuánto tiempo?", "ex": ["你学了多长时间汉语？", "nǐ xué le duō cháng shíjiān Hànyǔ?", "¿Cuánto tiempo has estudiado chino?"], "exs": [["你多大了？", "nǐ duō dà le?", "¿Cuántos años tienes?"], ["从这儿到学校要多长时间？", "cóng zhèr dào xuéxiào yào duō cháng shíjiān?", "¿Cuánto se hace de aquí a la escuela?"]], "ojo": "Para tiempo usa <b>多长时间</b>, no 多少时间."}, {"t": "Para decir <b>cuánto duró</b> algo, el tiempo va <b>después</b> de la acción: acción + 了 + tiempo.", "ex": ["我们谈了一个小时。", "wǒmen tán le yí ge xiǎoshí.", "Platicamos una hora."], "exs": [["我学了两年汉语。", "wǒ xué le liǎng nián Hànyǔ.", "Estudié chino dos años."], ["他睡了八个小时。", "tā shuì le bā ge xiǎoshí.", "Durmió ocho horas."]], "ojo": "El tiempo que dura va después de la acción; la hora en que pasa va antes: 我八点睡觉 / 我睡了八个小时."}, {"t": "<b>接着</b> + acción = seguir haciendo lo mismo, o hacer lo siguiente justo después.", "ex": ["休息一下，我们接着谈。", "xiūxi yíxià, wǒmen jiēzhe tán.", "Descansemos un momento y seguimos platicando."], "exs": [["你接着说吧。", "nǐ jiēzhe shuō ba.", "Sigue hablando."], ["吃完饭，他接着工作。", "chī wán fàn, tā jiēzhe gōngzuò.", "Terminando de comer, siguió trabajando."]], "ojo": "<b>继续</b> también es “seguir”, pero es más formal."}], "q": [{"s": "你学了__时间汉语？", "a": "多长", "o": ["多长", "多少"], "es": "¿Cuánto tiempo has estudiado chino?", "why": "Para tiempo: 多长时间."}, {"s": "我们谈了__。", "a": "一个小时", "o": ["一个小时", "一个点"], "es": "Platicamos una hora.", "why": "Cuánto dura: 小时. 点 es la hora del reloj."}, {"s": "休息一下，我们__谈。", "a": "接着", "o": ["接着", "已经"], "es": "Descansemos y seguimos platicando.", "why": "接着 = seguir, a continuación."}]}, {"id": 23, "zh": "他不肯说", "es": "No quiso decirlo", "words": [["信用卡", "xìnyòngkǎ", "tarjeta de crédito"], ["普遍", "pǔbiàn", "común, generalizado"], ["大都", "dàdōu", "en su mayoría"], ["而且", "érqiě", "además, sino también"], ["安全", "ānquán", "seguro"], ["连……都", "lián…dōu", "incluso, hasta"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["钱包", "qiánbāo", "cartera"], ["里面", "lǐmiàn", "adentro"], ["急", "jí", "preocupado, desesperado"], ["坏", "huài", "malo; (…坏了 = muchísimo)"], ["当时", "dāngshí", "en aquel momento"], ["着急", "zháojí", "preocupado, apurado"], ["名片", "míngpiàn", "tarjeta de presentación"], ["该", "gāi", "deber"], ["肯", "kěn", "estar dispuesto a, querer"]], "sent": [[{"b": ["能", "用", "信用卡", "吗"], "p": "？", "es": "¿Se puede pagar con tarjeta?"}, {"b": ["我的", "钱包", "丢了"], "p": "。", "es": "Se me perdió la cartera."}, {"b": ["护照", "在", "钱包", "里面"], "p": "。", "es": "El pasaporte está dentro de la cartera."}, {"b": ["他", "不肯", "说"], "p": "。", "es": "No quiere decirlo."}, {"b": ["你", "该", "休息", "了"], "p": "。", "es": "Ya deberías descansar."}], [{"b": ["用", "信用卡", "比较", "安全"], "p": "。", "es": "Pagar con tarjeta es más seguro."}, {"b": ["这里", "大都", "可以", "用", "信用卡"], "p": "。", "es": "Aquí casi en todos lados aceptan tarjeta."}, {"b": ["我", "把", "名片", "给", "他", "了"], "p": "。", "es": "Le di mi tarjeta de presentación."}, {"b": ["找不到", "护照", "我", "急坏了"], "p": "。", "es": "¡No encontraba el pasaporte, me preocupé muchísimo!", "show": "找不到护照，我急坏了。"}, {"b": ["当时", "我", "很", "着急"], "p": "。", "es": "En ese momento estaba muy preocupado."}], [{"b": ["信用卡", "不但", "方便", "而且", "很", "安全"], "p": "。", "es": "La tarjeta no solo es práctica, también es segura.", "show": "信用卡不但方便，而且很安全。"}, {"b": ["他", "连", "茶", "都", "不喝", "就", "走了"], "p": "。", "es": "Se fue sin tomarse ni un té."}, {"b": ["在这儿", "用", "信用卡", "还", "不太", "普遍"], "p": "。", "es": "Aquí todavía no es muy común pagar con tarjeta."}, {"b": ["他", "把", "钱包", "给我", "送来了"], "p": "。", "es": "Me trajo la cartera."}, {"b": ["你", "真", "该", "好好", "谢谢", "他"], "p": "。", "es": "De verdad deberías agradecerle bien."}]], "tip": [{"t": "<b>不但</b> … <b>而且</b> … = no solo… sino también… La segunda parte agrega algo más fuerte o importante.", "ex": ["信用卡不但方便，而且很安全。", "xìnyòngkǎ búdàn fāngbiàn, érqiě hěn ānquán.", "La tarjeta no solo es práctica, también es segura."], "exs": [["你买的水果不但质量好，而且便宜。", "nǐ mǎi de shuǐguǒ búdàn zhìliàng hǎo, érqiě piányi.", "La fruta que compraste no solo es buena, también es barata."], ["坐飞机不但快，而且也比较舒适。", "zuò fēijī búdàn kuài, érqiě yě bǐjiào shūshì.", "Ir en avión no solo es rápido, también es más cómodo."]], "ojo": "Si las dos partes tienen el mismo sujeto, 不但 va después del sujeto: 他不但…"}, {"t": "<b>连</b> … <b>都/也</b> … = “ni siquiera…” o “hasta…”. Sirve para dar fuerza: lo que está después de 连 es lo más sorprendente.", "ex": ["他连茶都不喝就走了。", "tā lián chá dōu bù hē jiù zǒu le.", "Se fue sin tomarse ni un té."], "exs": [["那么小的孩子连钢琴都会弹了。", "nàme xiǎo de háizi lián gāngqín dōu huì tán le.", "Un niño tan pequeño hasta sabe tocar el piano."], ["他累得连话也不想说。", "tā lèi de lián huà yě bù xiǎng shuō.", "Está tan cansado que ni ganas de hablar tiene."]], "ojo": "Siempre lleva <b>都</b> o <b>也</b> después: 连…都, 连…也."}, {"t": "Con <b>把</b>, la cosa va antes de la acción, y se dice qué le pasó: se perdió, se trajo, se puso en un lugar.", "ex": ["他把钱包给我送来了。", "tā bǎ qiánbāo gěi wǒ sònglai le.", "Me trajo la cartera."], "exs": [["我把钱包丢了。", "wǒ bǎ qiánbāo diū le.", "Perdí la cartera."], ["请把门关上。", "qǐng bǎ mén guānshang.", "Cierra la puerta, por favor."]], "ojo": "Después de 把 + acción siempre va algo más (了, un lugar, un resultado). 我把钱包丢, sola, no se dice."}], "q": [{"s": "信用卡不但方便，__也很安全。", "a": "而且", "o": ["而且", "所以"], "es": "La tarjeta no solo es práctica, también es segura.", "why": "不但 va con 而且."}, {"s": "他连茶__不喝就走了。", "a": "都", "o": ["都", "还"], "es": "Se fue sin tomarse ni un té.", "why": "连 va con 都 o 也."}, {"s": "我问他名字，他不__说。", "a": "肯", "o": ["肯", "该"], "es": "Le pregunté su nombre y no quiso decirlo.", "why": "肯 = estar dispuesto; 不肯 = no quiere."}, {"s": "你真__好好谢谢他。", "a": "该", "o": ["该", "肯"], "es": "De verdad deberías agradecerle bien.", "why": "该 = deber."}], "dlg": {"title": "他不肯说", "sp": {"何塞": 0.8, "马丁": 1.05}, "lines": [["何塞", "北京能用信用卡吗？", "Běijīng néng yòng xìnyòngkǎ ma?", "¿En Pekín se puede usar tarjeta de crédito?"], ["马丁", "能，但是用得还不太普遍。", "Néng, dànshì yòng de hái bú tài pǔbiàn.", "Sí, pero todavía no se usa mucho."], ["何塞", "到饭店吃饭能用信用卡吗？", "Dào fàndiàn chī fàn néng yòng xìnyòngkǎ ma?", "¿Y para comer en un restaurante se puede pagar con tarjeta?"], ["马丁", "我听说大一点儿的饭店都可以。", "Wǒ tīngshuō dà yìdiǎnr de fàndiàn dōu kěyǐ.", "Oí que en los restaurantes un poco grandes sí se puede."], ["何塞", "商店呢？", "Shāngdiàn ne?", "¿Y en las tiendas?"], ["马丁", "大都可以。信用卡不但方便，而且也比较安全。", "Dàdōu kěyǐ. Xìnyòngkǎ búdàn fāngbiàn, érqiě yě bǐjiào ānquán.", "En la mayoría sí. La tarjeta no solo es práctica, también es más segura."], ["何塞", "那出去可以连钱都不带了。", "Nà chūqu kěyǐ lián qián dōu bú dài le.", "Entonces al salir ya ni siquiera hace falta llevar dinero."], ["马丁", "不带钱也不方便，少带一些比较好。", "Bú dài qián yě bù fāngbiàn, shǎo dài yìxiē bǐjiào hǎo.", "No llevar dinero tampoco es práctico; es mejor llevar un poco."], ["何塞", "有一次我把钱包丢了，信用卡和护照都在里面。", "Yǒu yí cì wǒ bǎ qiánbāo diū le, xìnyòngkǎ hé hùzhào dōu zài lǐmiàn.", "Una vez perdí la cartera, y la tarjeta y el pasaporte estaban adentro."], ["马丁", "急坏了吧？", "Jí huài le ba?", "¡Te habrás preocupado muchísimo!"], ["何塞", "当时挺着急，可是回到家，就有人把钱包给送来了。", "Dāngshí tǐng zháojí, kěshì huídào jiā, jiù yǒu rén bǎ qiánbāo gěi sònglai le.", "En ese momento sí me preocupé, pero al llegar a casa alguien me trajo la cartera."], ["马丁", "他怎么知道你家？", "Tā zěnme zhīdào nǐ jiā?", "¿Cómo supo dónde vivías?"], ["何塞", "我钱包里有一张名片。", "Wǒ qiánbāo li yǒu yì zhāng míngpiàn.", "En mi cartera había una tarjeta de presentación."], ["马丁", "真该好好谢谢他。", "Zhēn gāi hǎohāo xièxie tā.", "De verdad deberías agradecerle bien."], ["何塞", "没想到这位朋友把钱包放下，连茶也不喝就走了。", "Méi xiǎngdào zhè wèi péngyou bǎ qiánbāo fàngxià, lián chá yě bù hē jiù zǒu le.", "No me imaginé que ese amigo dejaría la cartera y se iría sin tomarse ni un té."], ["马丁", "你问他名字没有？", "Nǐ wèn tā míngzi méiyǒu?", "¿Le preguntaste su nombre?"], ["何塞", "问了，他不肯说。", "Wèn le, tā bù kěn shuō.", "Sí, pero no quiso decírmelo."]]}}, {"id": 24, "zh": "怎么会出洋相呢？", "es": "¿Cómo que hiciste el ridículo?", "words": [["做菜", "zuòcài", "cocinar"], ["技术", "jìshù", "técnica"], ["谈不上", "tánbushàng", "no se puede hablar de"], ["讲究", "jiǎngjiu", "ser exigente; tener su arte"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"], ["虾", "xiā", "camarón, langostino"], ["煮", "zhǔ", "cocer, hervir"], ["元宵", "yuánxiāo", "yuanxiao (bolitas dulces de arroz)"], ["出洋相", "chū yángxiàng", "hacer el ridículo"], ["别人", "biérén", "los demás"], ["锅", "guō", "olla"], ["当", "dàng", "tomar por, confundir con"], ["雪白", "xuěbái", "blanco como la nieve"], ["弄", "nòng", "hacer, dejar (de cierta forma)"], ["糊涂", "hútu", "confundido"], ["后来", "hòulái", "después"], ["特地", "tèdì", "expresamente, a propósito"], ["方法", "fāngfǎ", "método, forma"], ["容易", "róngyì", "fácil"], ["熟", "shú", "cocido, hecho"]], "sent": [[{"b": ["我", "喜欢", "做菜"], "p": "。", "es": "Me gusta cocinar."}, {"b": ["中国菜", "很", "有", "讲究"], "p": "。", "es": "La comida china tiene mucho arte."}, {"b": ["元宵", "煮熟了"], "p": "。", "es": "Los yuanxiao ya se cocieron."}, {"b": ["我", "又", "出洋相", "了"], "p": "。", "es": "Otra vez hice el ridículo."}, {"b": ["这个", "方法", "很", "容易"], "p": "。", "es": "Este método es muy fácil."}], [{"b": ["谈不上", "技术", "只是", "喜欢", "做"], "p": "。", "es": "No es técnica, solo me gusta hacerlo.", "show": "谈不上技术，只是喜欢做。"}, {"b": ["我", "特地", "给你", "做了", "红烧鱼"], "p": "。", "es": "Te hice pescado estofado a propósito."}, {"b": ["他", "把", "我", "弄", "糊涂了"], "p": "。", "es": "Me dejó confundido."}, {"b": ["后来", "我", "学会了", "煮", "元宵"], "p": "。", "es": "Después aprendí a cocer yuanxiao."}, {"b": ["别人", "都", "笑", "我"], "p": "。", "es": "Los demás se rieron de mí."}], [{"b": ["只要", "你", "有时间", "我", "就", "给你", "做"], "p": "。", "es": "Con que tengas tiempo, te cocino.", "show": "只要你有时间，我就给你做。"}, {"b": ["他", "把", "元宵", "当成了", "乒乓球"], "p": "。", "es": "Confundió los yuanxiao con pelotas de ping-pong."}, {"b": ["请", "把", "虾", "放到", "锅里"], "p": "。", "es": "Pon los camarones en la olla, por favor."}, {"b": ["我", "想", "把", "做菜的", "方法", "教给", "你"], "p": "。", "es": "Te quiero enseñar cómo cocinar."}, {"b": ["雪白雪白的", "元宵", "真", "好看"], "p": "。", "es": "Los yuanxiao blanquísimos se ven muy bonitos."}]], "tip": [{"t": "<b>只要</b> … <b>就</b> … = con que…, ya… Basta con cumplir esa condición para que pase lo segundo.", "ex": ["只要你有时间，我就给你做。", "zhǐyào nǐ yǒu shíjiān, wǒ jiù gěi nǐ zuò.", "Con que tengas tiempo, te cocino."], "exs": [["只要是星期天，我就陪你去长城。", "zhǐyào shì xīngqītiān, wǒ jiù péi nǐ qù Chángchéng.", "Con que sea domingo, te acompaño a la Gran Muralla."], ["只要有足球比赛，他就想去看。", "zhǐyào yǒu zúqiú bǐsài, tā jiù xiǎng qù kàn.", "Con que haya partido de futbol, ya quiere ir a verlo."]], "ojo": "只要 va con <b>就</b>; 只有 va con <b>才</b>. No los mezcles."}, {"t": "Cuando después de la acción va <b>到, 在, 成</b> o <b>给</b> (a dónde, dónde queda, en qué se convierte, a quién), se usa la oración con <b>把</b>.", "ex": ["请把虾放到锅里。", "qǐng bǎ xiā fàngdào guō li.", "Pon los camarones en la olla, por favor."], "exs": [["他把书放在桌子上。", "tā bǎ shū fàng zài zhuōzi shang.", "Puso el libro sobre la mesa."], ["我想把这篇文章翻译成西班牙语。", "wǒ xiǎng bǎ zhè piān wénzhāng fānyì chéng Xībānyáyǔ.", "Quiero traducir este artículo al español."], ["马丁要把照片寄给女朋友。", "Mǎdīng yào bǎ zhàopiàn jì gěi nǚpéngyou.", "Martín va a mandarle las fotos a su novia."]], "ojo": "Con estas palabras, sin 把 la frase suena mal: 放书在桌子上 ✗ → 把书放在桌子上 ✓"}, {"t": "<b>把</b> A <b>当成</b> B = confundir A con B, o tomar A como si fuera B.", "ex": ["他把元宵当成了乒乓球。", "tā bǎ yuánxiāo dàngchéng le pīngpāngqiú.", "Confundió los yuanxiao con pelotas de ping-pong."], "exs": [["他把我当成了他哥哥。", "tā bǎ wǒ dàngchéng le tā gēge.", "Me confundió con su hermano."], ["我把盐当成了糖。", "wǒ bǎ yán dàngchéng le táng.", "Confundí la sal con el azúcar."]], "ojo": "Aquí 当 se lee <b>dàng</b>, no dāng."}], "q": [{"s": "__你有时间，我就给你做。", "a": "只要", "o": ["只要", "只有"], "es": "Con que tengas tiempo, te cocino.", "why": "只要 va con 就; 只有 va con 才."}, {"s": "他把元宵当__了乒乓球。", "a": "成", "o": ["成", "到"], "es": "Confundió los yuanxiao con pelotas de ping-pong.", "why": "当成 = tomar una cosa por otra."}, {"s": "请把虾放__锅里。", "a": "到", "o": ["到", "成"], "es": "Pon los camarones en la olla.", "why": "Lugar a donde va: 到."}], "dlg": {"title": "怎么会出洋相呢？", "sp": {"玛丽亚": 1.35, "维克多": 0.8}, "lines": [["玛丽亚", "听说你特别喜欢做菜，做菜的技术很高。", "Tīngshuō nǐ tèbié xǐhuan zuòcài, zuòcài de jìshù hěn gāo.", "Dicen que te encanta cocinar y que cocinas muy bien."], ["维克多", "谈不上什么技术，只是喜欢做。", "Tánbushàng shénme jìshù, zhǐshì xǐhuan zuò.", "No es para tanto, solo me gusta hacerlo."], ["玛丽亚", "你会做中国菜吗？中国菜很有讲究。", "Nǐ huì zuò Zhōngguócài ma? Zhōngguócài hěn yǒu jiǎngjiu.", "¿Sabes hacer comida china? La comida china tiene mucho arte."], ["维克多", "我学了一些，做得还可以。", "Wǒ xué le yìxiē, zuò de hái kěyǐ.", "Aprendí algo, me sale bastante bien."], ["玛丽亚", "什么时候请我品尝品尝你做的中国菜？", "Shénme shíhou qǐng wǒ pǐncháng pǐncháng nǐ zuò de Zhōngguócài?", "¿Cuándo me invitas a probar la comida china que haces?"], ["维克多", "只要你有时间，我就给你做。这个星期天怎么样？请你吃红烧鱼、炸大虾和煮元宵。", "Zhǐyào nǐ yǒu shíjiān, wǒ jiù gěi nǐ zuò. Zhège xīngqītiān zěnmeyàng? Qǐng nǐ chī hóngshāoyú, zhá dàxiā hé zhǔ yuánxiāo.", "Con que tengas tiempo, te cocino. ¿Qué tal este domingo? Te invito pescado estofado, camarones fritos y yuanxiao."], ["玛丽亚", "太好了，说起元宵我还出过一次洋相呢。", "Tài hǎo le, shuōqǐ yuánxiāo wǒ hái chūguo yí cì yángxiàng ne.", "¡Qué bien! Hablando de yuanxiao, una vez hice el ridículo."], ["维克多", "怎么会出洋相呢？", "Zěnme huì chū yángxiàng ne?", "¿Cómo que hiciste el ridículo?"], ["玛丽亚", "刚到北京的时候，在小吃店看见煮元宵，我就问别人，为什么把乒乓球放到锅里煮？", "Gāng dào Běijīng de shíhou, zài xiǎochīdiàn kànjiàn zhǔ yuánxiāo, wǒ jiù wèn biérén, wèi shénme bǎ pīngpāngqiú fàngdào guō li zhǔ?", "Recién llegada a Pekín, vi en un puesto que cocían yuanxiao y pregunté por qué metían pelotas de ping-pong a la olla."], ["维克多", "你真“老外”，把元宵当成乒乓球了。", "Nǐ zhēn “lǎowài”, bǎ yuánxiāo dàngchéng pīngpāngqiú le.", "¡Qué “extranjera”! Confundiste los yuanxiao con pelotas de ping-pong."], ["玛丽亚", "可不，雪白雪白的元宵跟乒乓球一样，把我弄糊涂了。后来我还特地去看他们怎么做元宵，他们还把做元宵的方法教给我了。", "Kěbù, xuěbái xuěbái de yuánxiāo gēn pīngpāngqiú yíyàng, bǎ wǒ nòng hútu le. Hòulái wǒ hái tèdì qù kàn tāmen zěnme zuò yuánxiāo, tāmen hái bǎ zuò yuánxiāo de fāngfǎ jiāo gěi wǒ le.", "¡Pues sí! Los yuanxiao blanquísimos eran igualitos a las pelotas y me confundieron. Después fui a propósito a ver cómo los hacían, y hasta me enseñaron la receta."], ["维克多", "你学会了吗？", "Nǐ xuéhuì le ma?", "¿Y aprendiste?"], ["玛丽亚", "没学会做，只学会了煮和吃。", "Méi xuéhuì zuò, zhǐ xuéhuì le zhǔ hé chī.", "No aprendí a hacerlos, solo a cocerlos y comerlos."], ["维克多", "那也不简单了，元宵是不太容易煮熟的。", "Nà yě bù jiǎndān le, yuánxiāo shì bú tài róngyì zhǔshú de.", "Eso ya tiene su chiste: los yuanxiao no son tan fáciles de cocer."]]}}, {"id": 25, "zh": "你能帮我买一张吗？", "es": "¿Me puedes comprar uno?", "words": [["音乐", "yīnyuè", "música"], ["帮", "bāng", "ayudar"], ["寄", "jì", "enviar (por correo)"], ["退休", "tuìxiū", "jubilarse"], ["首先", "shǒuxiān", "primero, ante todo"], ["秋天", "qiūtiān", "otoño"], ["季节", "jìjié", "estación del año"], ["热", "rè", "caluroso"], ["下雨", "xià yǔ", "llover"], ["建议", "jiànyì", "sugerencia"], ["游览", "yóulǎn", "recorrer, visitar"], ["导游", "dǎoyóu", "guía de turistas"], ["费劲", "fèijìn", "costar trabajo"], ["东南亚", "Dōngnányà", "Sudeste Asiático"]], "sent": [[{"b": ["你的", "音乐", "真", "好听"], "p": "。", "es": "Tu música suena muy bonita."}, {"b": ["你", "能", "帮", "我", "吗"], "p": "？", "es": "¿Me puedes ayudar?"}, {"b": ["我", "妈妈", "退休了"], "p": "。", "es": "Mi mamá ya se jubiló."}, {"b": ["秋天", "不冷", "也", "不热"], "p": "。", "es": "En otoño no hace ni frío ni calor."}, {"b": ["今天", "下雨", "了"], "p": "。", "es": "Hoy llovió."}], [{"b": ["我", "把", "照片", "寄给", "她", "了"], "p": "。", "es": "Le mandé las fotos."}, {"b": ["首先", "你", "应该", "来", "北京"], "p": "。", "es": "Primero deberías venir a Pekín."}, {"b": ["我", "想", "去", "东南亚", "旅游"], "p": "。", "es": "Quiero viajar al Sudeste Asiático."}, {"b": ["有你", "当", "导游", "我", "就", "不用", "费劲了"], "p": "。", "es": "Contigo de guía, ya no tengo que batallar.", "show": "有你当导游，我就不用费劲了。"}, {"b": ["谢谢", "你的", "建议"], "p": "。", "es": "Gracias por tu sugerencia."}], [{"b": ["只有", "秋天", "才", "是", "旅游的", "最好", "季节"], "p": "。", "es": "Solo el otoño es la mejor época para viajar."}, {"b": ["我", "要", "把", "这张CD", "寄回", "西班牙"], "p": "。", "es": "Voy a mandar este CD a España."}, {"b": ["只有", "多", "练习", "才能", "说好", "中文"], "p": "。", "es": "Solo practicando mucho puedes hablar bien chino.", "show": "只有多练习，才能说好中文。"}, {"b": ["我们", "陪", "她", "游览", "一下", "北京"], "p": "。", "es": "La acompañamos a conocer Pekín."}, {"b": ["我", "一定", "把", "你的", "建议", "告诉", "她"], "p": "。", "es": "Sin falta le paso tu sugerencia."}]], "tip": [{"t": "Cuando quieres decir que una cosa <b>cambió de lugar o quedó de cierta forma</b> por una acción, usas <b>把</b>.", "ex": ["我把照片寄给她了。", "wǒ bǎ zhàopiàn jìgěi tā le.", "Le mandé las fotos."], "exs": [["他把汽车开进来了。", "tā bǎ qìchē kāi jìnlai le.", "Metió el coche (manejando)."], ["我把钱存在银行里。", "wǒ bǎ qián cún zài yínháng li.", "Guardé el dinero en el banco."]], "ojo": "La cosa de 把 ya es conocida: 把这张CD, 把你的建议, no 把一张CD."}, {"t": "<b>只有</b> … <b>才</b> … = solo si…, solo… Es la <b>única</b> condición para que pase lo segundo.", "ex": ["只有秋天才是旅游的最好季节。", "zhǐyǒu qiūtiān cái shì lǚyóu de zuì hǎo jìjié.", "Solo el otoño es la mejor época para viajar."], "exs": [["只有他才能解决这个问题。", "zhǐyǒu tā cái néng jiějué zhège wèntí.", "Solo él puede resolver este problema."], ["只有多听、多说，才能提高口语水平。", "zhǐyǒu duō tīng, duō shuō, cái néng tígāo kǒuyǔ shuǐpíng.", "Solo escuchando y hablando mucho puedes mejorar tu expresión oral."]], "ojo": "只有 va con <b>才</b>; 只要 va con <b>就</b>."}, {"t": "<b>首先</b> = primero, antes que nada. Se usa para ordenar ideas o pasos; después puede venir 然后 o 其次.", "ex": ["首先你应该来北京。", "shǒuxiān nǐ yīnggāi lái Běijīng.", "Primero deberías venir a Pekín."], "exs": [["首先，我们要了解情况。", "shǒuxiān, wǒmen yào liǎojiě qíngkuàng.", "Primero hay que conocer la situación."], ["首先学拼音，然后学汉字。", "shǒuxiān xué pīnyīn, ránhòu xué Hànzì.", "Primero se aprende el pinyin y luego los caracteres."]], "ojo": "首先 va al inicio de la frase o justo antes de la acción."}], "q": [{"s": "__秋天才是旅游的最好季节。", "a": "只有", "o": ["只有", "只要"], "es": "Solo el otoño es la mejor época para viajar.", "why": "只有 va con 才."}, {"s": "我把照片寄__她了。", "a": "给", "o": ["给", "到"], "es": "Le mandé las fotos.", "why": "A quién va la cosa: 给."}, {"s": "我一定__你的建议告诉她。", "a": "把", "o": ["把", "被"], "es": "Sin falta le paso tu sugerencia.", "why": "Tú haces la acción sobre la sugerencia: 把."}], "dlg": {"title": "你能帮我买一张吗？", "sp": {"马丁": 1.05, "李芳": 1.35}, "lines": [["马丁", "你放的音乐真好听。", "Nǐ fàng de yīnyuè zhēn hǎotīng.", "La música que pusiste suena muy bonita."], ["李芳", "这张CD是我刚买到的，前几天还买不到呢。", "Zhè zhāng CD shì wǒ gāng mǎidào de, qián jǐ tiān hái mǎi bu dào ne.", "Este CD lo acabo de conseguir; hace unos días todavía no se encontraba."], ["马丁", "你能帮我买一张吗？", "Nǐ néng bāng wǒ mǎi yì zhāng ma?", "¿Me puedes comprar uno?"], ["李芳", "可以。", "Kěyǐ.", "Claro."], ["马丁", "我要把它寄回西班牙去，让我妈妈也听听，她也很喜欢中国音乐。", "Wǒ yào bǎ tā jìhuí Xībānyá qù, ràng wǒ māma yě tīngting, tā yě hěn xǐhuan Zhōngguó yīnyuè.", "Lo quiero mandar a España para que mi mamá también lo escuche; a ella también le gusta la música china."], ["李芳", "你妈妈来过中国吗？", "Nǐ māma láiguo Zhōngguó ma?", "¿Tu mamá ha venido a China?"], ["马丁", "她没来过中国。她以前是教历史的，现在退休了。她很想到东南亚各国旅游。", "Tā méi láiguo Zhōngguó. Tā yǐqián shì jiāo lìshǐ de, xiànzài tuìxiū le. Tā hěn xiǎng dào Dōngnányà gè guó lǚyóu.", "No ha venido. Antes daba clases de historia, ahora ya se jubiló. Tiene muchas ganas de viajar por los países del Sudeste Asiático."], ["李芳", "有你在北京，你妈妈首先应该来中国。", "Yǒu nǐ zài Běijīng, nǐ māma shǒuxiān yīnggāi lái Zhōngguó.", "Estando tú en Pekín, tu mamá debería venir primero a China."], ["马丁", "我把我在中国照的照片都寄给她了，她很想早点儿来。", "Wǒ bǎ wǒ zài Zhōngguó zhào de zhàopiàn dōu jìgěi tā le, tā hěn xiǎng zǎo diǎnr lái.", "Ya le mandé todas las fotos que tomé en China, y quiere venir pronto."], ["李芳", "她想什么时候来？", "Tā xiǎng shénme shíhou lái?", "¿Cuándo quiere venir?"], ["马丁", "她想冬天来。", "Tā xiǎng dōngtiān lái.", "Quiere venir en invierno."], ["李芳", "北京只有秋天才是旅游的最好季节，那时不冷也不热，还很少下雨。", "Běijīng zhǐyǒu qiūtiān cái shì lǚyóu de zuì hǎo jìjié, nà shí bù lěng yě bú rè, hái hěn shǎo xià yǔ.", "En Pekín la mejor época para viajar es solo el otoño: no hace ni frío ni calor, y casi no llueve."], ["马丁", "我一定把你的建议告诉她，让她秋天来。", "Wǒ yídìng bǎ nǐ de jiànyì gàosu tā, ràng tā qiūtiān lái.", "Sin falta le paso tu consejo para que venga en otoño."], ["李芳", "到时候我跟你去接她，陪她好好游览一下北京的名胜古迹。", "Dào shíhou wǒ gēn nǐ qù jiē tā, péi tā hǎohāo yóulǎn yíxià Běijīng de míngshèng gǔjì.", "Cuando venga, te acompaño a recogerla y la llevamos a conocer bien los lugares famosos de Pekín."], ["马丁", "太好了，有你当导游，我就不用费劲了。", "Tài hǎo le, yǒu nǐ dāng dǎoyóu, wǒ jiù búyòng fèijìn le.", "¡Qué bien! Contigo de guía, yo ya no tengo que batallar."]]}}];
-const EXTRA={"你": "nǐ", "喜欢": "xǐhuan", "什么": "shénme", "运动": "yùndòng", "我": "wǒ", "会": "huì", "游泳": "yóuyǒng", "他": "tā", "足球": "zúqiú", "踢得": "tī de", "可好了": "kě hǎo le", "只": "zhǐ", "打": "dǎ", "网球": "wǎngqiú", "对": "duì", "健康": "jiànkāng", "很": "hěn", "好": "hǎo", "愿意": "yuànyì", "当": "dàng", "我的": "wǒ de", "教练": "jiàoliàn", "吗": "ma", "不会": "bú huì", "滑冰": "huábīng", "能": "néng", "教": "jiāo", "以后": "yǐhòu", "想": "xiǎng", "每天": "měi tiān", "游": "yóu", "一个小时": "yí ge xiǎoshí", "汉语": "Hànyǔ", "说得": "shuō de", "流利": "liúlì", "我们学校": "wǒmen xuéxiào", "有": "yǒu", "很多": "hěn duō", "活动": "huódòng", "打篮球": "dǎ lánqiú", "也": "yě", "打排球": "dǎ páiqiú", "游完泳": "yóu wán yǒng", "我们": "wǒmen", "一起": "yìqǐ", "去": "qù", "吃饭": "chīfàn", "吧": "ba", "乒乓球": "pīngpāngqiú", "打得": "dǎ de", "我们的": "wǒmen de", "下次": "xià cì", "见面": "jiànmiàn", "的时候": "de shíhou", "做体操的": "zuò tǐcāo de", "学生": "xuésheng", "衣服": "yīfu", "都": "dōu", "整齐": "zhěngqí", "了": "le", "的": "de", "得": "de", "吃过": "chīguo", "烤鸭": "kǎoyā", "以前": "yǐqián", "来过": "láiguo", "这儿": "zhèr", "今天": "jīntiān", "请客": "qǐngkè", "点菜": "diǎn cài", "来": "lái", "一瓶": "yì píng", "啤酒": "píjiǔ", "听说": "tīngshuō", "这家店": "zhè jiā diàn", "有名": "yǒumíng", "已经": "yǐjīng", "一百多年的": "yìbǎi duō nián de", "历史": "lìshǐ", "要": "yào", "提前": "tíqián", "预订": "yùdìng", "座位": "zuòwèi", "一杯": "yì bēi", "矿泉水": "kuàngquánshuǐ", "点": "diǎn", "一只": "yì zhī", "和": "hé", "几个": "jǐ ge", "青菜": "qīngcài", "没": "méi", "松鼠桂鱼": "sōngshǔ guìyú", "尝尝": "chángchang", "喝": "hē", "还是": "háishi", "葡萄酒": "pútáojiǔ", "全聚德的": "Quánjùdé de", "人": "rén", "太多了": "tài duō le", "没有": "méiyǒu", "不": "bù", "白酒": "báijiǔ", "给我": "gěi wǒ", "过": "guo", "瓶": "píng", "图书馆": "túshūguǎn", "看": "kàn", "报": "bào", "在": "zài", "找": "zhǎo", "这家公司": "zhè jiā gōngsī", "需要": "xūyào", "翻译": "fānyì", "听得懂": "tīng de dǒng", "广播": "guǎngbō", "准备": "zhǔnbèi", "考试": "kǎoshì", "报上": "bào shang", "一个": "yí ge", "招聘": "zhāopìn", "广告": "guǎnggào", "先": "xiān", "一份": "yí fèn", "简历": "jiǎnlì", "明天": "míngtiān", "经理": "jīnglǐ", "面试": "miànshì", "考了": "kǎo le", "两次": "liǎng cì", "笔试": "bǐshì", "他的": "tā de", "口试": "kǒushì", "成绩": "chéngjì", "很好": "hěn hǎo", "老师": "lǎoshī", "给我们": "gěi wǒmen", "辅导了": "fǔdǎo le", "一次": "yí cì", "再": "zài", "懂中文的": "dǒng Zhōngwén de", "在图书馆": "zài túshūguǎn", "杂志": "zázhì", "小说": "xiǎoshuō", "听广播": "tīng guǎngbō", "看电视": "kàn diànshì", "学中文": "xué Zhōngwén", "次": "cì", "个": "ge", "懂": "dǒng", "学了": "xué le", "多长时间": "duō cháng shíjiān", "大学": "dàxué", "毕业": "bìyè", "同意": "tóngyì", "你的": "nǐ de", "计划": "jìhuà", "是": "shì", "我们公司的": "wǒmen gōngsī de", "秘书": "mìshū", "用": "yòng", "计算机": "jìsuànjī", "学的": "xué de", "专业": "zhuānyè", "计算机专业": "jìsuànjī zhuānyè", "谈了": "tán le", "硬件": "yìngjiàn", "软件": "ruǎnjiàn", "通知": "tōngzhī", "在美国": "zài Měiguó", "三年": "sān nián", "经济": "jīngjì", "公司": "gōngsī", "签": "qiān", "合同": "hétong", "休息": "xiūxi", "一下": "yíxià", "接着": "jiēzhe", "谈": "tán", "这个问题": "zhège wèntí", "难": "nán", "解决": "jiějué", "多长": "duō cháng", "多少": "duōshao", "一个点": "yí ge diǎn", "信用卡": "xìnyòngkǎ", "钱包": "qiánbāo", "丢了": "diū le", "护照": "hùzhào", "里面": "lǐmiàn", "不肯": "bù kěn", "说": "shuō", "该": "gāi", "比较": "bǐjiào", "安全": "ānquán", "这里": "zhèlǐ", "大都": "dàdōu", "可以": "kěyǐ", "把": "bǎ", "名片": "míngpiàn", "给": "gěi", "找不到": "zhǎo bu dào", "急坏了": "jí huài le", "当时": "dāngshí", "着急": "zháojí", "不但": "búdàn", "方便": "fāngbiàn", "而且": "érqiě", "连": "lián", "茶": "chá", "不喝": "bù hē", "就": "jiù", "走了": "zǒu le", "在这儿": "zài zhèr", "还": "hái", "不太": "bú tài", "普遍": "pǔbiàn", "送来了": "sònglai le", "真": "zhēn", "好好": "hǎohāo", "谢谢": "xièxie", "所以": "suǒyǐ", "肯": "kěn", "做菜": "zuòcài", "中国菜": "Zhōngguócài", "讲究": "jiǎngjiu", "元宵": "yuánxiāo", "煮熟了": "zhǔshú le", "又": "yòu", "出洋相": "chū yángxiàng", "这个": "zhège", "方法": "fāngfǎ", "容易": "róngyì", "谈不上": "tánbushàng", "技术": "jìshù", "只是": "zhǐshì", "做": "zuò", "特地": "tèdì", "给你": "gěi nǐ", "做了": "zuò le", "红烧鱼": "hóngshāoyú", "弄": "nòng", "糊涂了": "hútu le", "后来": "hòulái", "学会了": "xuéhuì le", "煮": "zhǔ", "别人": "biérén", "笑": "xiào", "只要": "zhǐyào", "有时间": "yǒu shíjiān", "当成了": "dàngchéng le", "请": "qǐng", "虾": "xiā", "放到": "fàngdào", "锅里": "guō li", "做菜的": "zuòcài de", "教给": "jiāo gěi", "雪白雪白的": "xuěbái xuěbái de", "好看": "hǎokàn", "只有": "zhǐyǒu", "成": "chéng", "到": "dào", "音乐": "yīnyuè", "好听": "hǎotīng", "帮": "bāng", "妈妈": "māma", "退休了": "tuìxiū le", "秋天": "qiūtiān", "不冷": "bù lěng", "不热": "bú rè", "下雨": "xià yǔ", "照片": "zhàopiàn", "寄给": "jìgěi", "她": "tā", "首先": "shǒuxiān", "应该": "yīnggāi", "北京": "Běijīng", "东南亚": "Dōngnányà", "旅游": "lǚyóu", "有你": "yǒu nǐ", "导游": "dǎoyóu", "不用": "búyòng", "费劲了": "fèijìn le", "建议": "jiànyì", "才": "cái", "旅游的": "lǚyóu de", "最好": "zuì hǎo", "季节": "jìjié", "这张CD": "zhè zhāng CD", "寄回": "jìhuí", "西班牙": "Xībānyá", "多": "duō", "练习": "liànxí", "才能": "cái néng", "说好": "shuōhǎo", "中文": "Zhōngwén", "陪": "péi", "游览": "yóulǎn", "一定": "yídìng", "告诉": "gàosu", "被": "bèi"};
 const EXTRA2={};
+
+const LESSONS=[{"id": 1, "zh": "运动", "es": "Los deportes", "words": [["运动", "yùndòng", "deporte"], ["足球", "zúqiú", "fútbol; balompié"], ["踢", "tī", "jugar al balón; patear"], ["可", "kě", "muy (可…了 = ¡qué…!)"], ["多", "duō", "mucho"], ["网球", "wǎngqiú", "tenis"], ["游泳", "yóuyǒng", "nadar"], ["滑冰", "huábīng", "patinar"], ["以后", "yǐhòu", "en adelante"], ["会", "huì", "saber; poder"], ["只", "zhǐ", "solamente"], ["游", "yóu", "nadar"], ["愿意", "yuànyì", "querer; estar dispuesto"], ["当", "dāng", "ser; desempeñar"], ["教练", "jiàoliàn", "entrenador"], ["排球", "páiqiú", "voleibol"], ["篮球", "lánqiú", "baloncesto"], ["乒乓球", "pīngpāngqiú", "tenis de mesa; ping-pong"], ["体操", "tǐcāo", "gimnasia"], ["流利", "liúlì", "fluido"], ["整齐", "zhěngqí", "ordenado; arreglado"], ["旅行", "lǚxíng", "viajar"], ["见面", "jiànmiàn", "entrevistarse; reunirse"], ["健康", "jiànkāng", "sano; saludable"], ["活动", "huódòng", "actividad"]], "sent": [[{"b": ["你", "喜欢", "什么", "运动"], "p": "？", "es": "¿Qué deporte te gusta?"}, {"b": ["我", "会", "游泳"], "p": "。", "es": "Sé nadar."}, {"b": ["他", "足球", "踢得", "可好了"], "p": "！", "es": "¡Juega futbol buenísimo!"}, {"b": ["我", "只", "会", "打", "网球"], "p": "。", "es": "Solo sé jugar tenis."}, {"b": ["运动", "对", "健康", "很", "好"], "p": "。", "es": "El ejercicio es bueno para la salud."}], [{"b": ["你", "愿意", "当", "我的", "教练", "吗"], "p": "？", "es": "¿Quieres ser mi entrenador?"}, {"b": ["我", "不会", "滑冰", "你", "能", "教", "我", "吗"], "p": "？", "es": "No sé patinar, ¿me puedes enseñar?", "show": "我不会滑冰，你能教我吗？"}, {"b": ["以后", "我", "想", "每天", "游", "一个小时"], "p": "。", "es": "De ahora en adelante quiero nadar una hora diaria.", "alt": ["我以后想每天游一个小时"]}, {"b": ["他", "汉语", "说得", "很", "流利"], "p": "。", "es": "Habla chino con mucha fluidez."}, {"b": ["我们学校", "有", "很多", "运动", "活动"], "p": "。", "es": "En nuestra escuela hay muchas actividades deportivas."}], [{"b": ["我", "喜欢", "打篮球", "也", "喜欢", "打排球"], "p": "。", "es": "Me gusta jugar básquet y también voleibol.", "show": "我喜欢打篮球，也喜欢打排球。"}, {"b": ["游完泳", "以后", "我们", "一起", "去", "吃饭", "吧"], "p": "。", "es": "Después de nadar vamos a comer juntos."}, {"b": ["他", "乒乓球", "打得", "可好了", "愿意", "当", "我们的", "教练"], "p": "。", "es": "Juega ping-pong buenísimo y quiere ser nuestro entrenador.", "show": "他乒乓球打得可好了，愿意当我们的教练。"}, {"b": ["下次", "见面", "的时候", "我们", "一起", "去", "滑冰", "吧"], "p": "。", "es": "La próxima vez que nos veamos, vamos a patinar juntos.", "show": "下次见面的时候，我们一起去滑冰吧。"}, {"b": ["做体操的", "学生", "衣服", "都", "很", "整齐"], "p": "。", "es": "Los alumnos que hacen gimnasia van muy bien arreglados."}]], "tip": [{"t": "<b>会</b> + acción = saber hacer algo porque lo aprendiste (nadar, manejar, hablar un idioma). Si es una capacidad que depende de las circunstancias, se usa <b>能</b>.", "ex": ["我会游泳。", "wǒ huì yóuyǒng.", "Sé nadar."], "exs": [["他会说汉语。", "tā huì shuō Hànyǔ.", "Él sabe hablar chino."], ["你会滑冰吗？", "nǐ huì huábīng ma?", "¿Sabes patinar?"]], "ojo": "Para decir que no sabes: <b>不会</b>. 我不会游泳 = no sé nadar."}, {"t": "<b>可</b> + adjetivo + <b>了</b> sirve para exagerar, como “¡súper…!” o “¡bien…!”. Es muy de conversación.", "ex": ["他足球踢得可好了！", "tā zúqiú tī de kě hǎo le!", "¡Juega futbol buenísimo!"], "exs": [["今天可冷了！", "jīntiān kě lěng le!", "¡Hoy hace un frío tremendo!"], ["这个菜可好吃了！", "zhège cài kě hǎochī le!", "¡Esta comida está riquísima!"]], "ojo": "No olvides el <b>了</b> al final: 可好了, no 可好."}, {"t": "Para decir <b>cómo</b> se hace una acción: acción + <b>得</b> + cómo es. Si hay objeto, se repite la acción o se pone el objeto antes: 他汉语说得很好 / 他说汉语说得很好.", "ex": ["他汉语说得很流利。", "tā Hànyǔ shuō de hěn liúlì.", "Habla chino con mucha fluidez."], "exs": [["他跑得很快。", "tā pǎo de hěn kuài.", "Él corre muy rápido."], ["她唱歌唱得很好。", "tā chàng gē chàng de hěn hǎo.", "Ella canta muy bien."]], "ojo": "Se escribe <b>得</b> (de), no 的. 说得很流利, no 说的很流利."}]}, {"id": 2, "zh": "吃烤鸭", "es": "A comer pato laqueado", "words": [["以前", "yǐqián", "antes"], ["过", "guo", "alguna vez (partícula de experiencia)"], ["听说", "tīngshuō", "haber oído decir"], ["有名", "yǒumíng", "famoso"], ["烤鸭", "kǎoyā", "pato laqueado"], ["店", "diàn", "restaurante; tienda"], ["已经", "yǐjīng", "ya"], ["历史", "lìshǐ", "historia"], ["座位", "zuòwèi", "asiento"], ["提前", "tíqián", "previamente; con anticipación"], ["预订", "yùdìng", "reservar"], ["几", "jǐ", "varios; algunos"], ["今天", "jīntiān", "hoy"], ["请客", "qǐngkè", "invitar"], ["点菜", "diǎn cài", "pedir platos"], ["要", "yào", "querer"], ["啤酒", "píjiǔ", "cerveza"], ["杯", "bēi", "vaso; taza"], ["矿泉水", "kuàngquánshuǐ", "agua mineral"], ["只", "zhī", "clasificador para animales y ciertas cosas"], ["瓶", "píng", "botella"], ["全聚德", "Quánjùdé", "Quanjude (nombre propio)"], ["松鼠桂鱼", "sōngshǔ guìyú", "pescado-ardilla"], ["西兰花", "xīlánhuā", "brócoli"], ["葡萄酒", "pútáojiǔ", "vino"], ["白酒", "báijiǔ", "aguardiente; licor"], ["青菜", "qīngcài", "verduras"], ["荤菜", "hūncài", "platos de carne"]], "sent": [[{"b": ["你", "吃过", "烤鸭", "吗"], "p": "？", "es": "¿Has comido pato laqueado?"}, {"b": ["我", "以前", "来过", "这儿"], "p": "。", "es": "Ya había venido aquí antes."}, {"b": ["今天", "我", "请客"], "p": "。", "es": "Hoy invito yo."}, {"b": ["我们", "点菜", "吧"], "p": "。", "es": "Pidamos."}, {"b": ["来", "一瓶", "啤酒"], "p": "。", "es": "Tráiganos una cerveza."}], [{"b": ["听说", "这家店", "很", "有名"], "p": "。", "es": "Dicen que este lugar es muy famoso."}, {"b": ["这家店", "已经", "有", "一百多年的", "历史", "了"], "p": "。", "es": "Este lugar ya tiene más de cien años de historia."}, {"b": ["我们", "要", "提前", "预订", "座位"], "p": "。", "es": "Hay que reservar lugar con anticipación."}, {"b": ["我", "要", "一杯", "矿泉水"], "p": "。", "es": "Quiero un vaso de agua mineral."}, {"b": ["我们", "点", "一只", "烤鸭", "和", "几个", "青菜"], "p": "。", "es": "Pedimos un pato laqueado y unas verduras."}], [{"b": ["我", "没", "吃过", "松鼠桂鱼", "想", "尝尝"], "p": "。", "es": "Nunca he comido pescado-ardilla, quiero probarlo.", "show": "我没吃过松鼠桂鱼，想尝尝。"}, {"b": ["你", "喝", "啤酒", "还是", "葡萄酒"], "p": "？", "es": "¿Tomas cerveza o vino?"}, {"b": ["听说", "全聚德的", "烤鸭", "很", "有名", "我们", "去", "尝尝", "吧"], "p": "。", "es": "Dicen que el pato de Quanjude es muy famoso, vamos a probarlo.", "show": "听说全聚德的烤鸭很有名，我们去尝尝吧。"}, {"b": ["人", "太多了", "已经", "没有", "座位", "了"], "p": "。", "es": "Hay demasiada gente, ya no hay lugares.", "show": "人太多了，已经没有座位了。"}, {"b": ["我", "不", "喝", "白酒", "给我", "一杯", "矿泉水", "吧"], "p": "。", "es": "No tomo aguardiente, dame un vaso de agua mineral.", "show": "我不喝白酒，给我一杯矿泉水吧。"}]], "tip": [{"t": "Acción + <b>过</b> = lo has hecho alguna vez en tu vida. Sirve para hablar de experiencias.", "ex": ["你吃过烤鸭吗？", "nǐ chīguo kǎoyā ma?", "¿Has comido pato laqueado?"], "exs": [["我去过北京。", "wǒ qùguo Běijīng.", "He ido a Pekín."], ["你看过这个电影吗？", "nǐ kànguo zhège diànyǐng ma?", "¿Has visto esta película?"]], "ojo": "Para negar se usa <b>没</b>, nunca 不: 我没吃过烤鸭."}, {"t": "<b>已经</b> … <b>了</b> = ya. 已经 va antes de la acción y 了 al final.", "ex": ["这家店已经有一百多年的历史了。", "zhè jiā diàn yǐjīng yǒu yìbǎi duō nián de lìshǐ le.", "Este lugar ya tiene más de cien años de historia."], "exs": [["我已经吃饭了。", "wǒ yǐjīng chīfàn le.", "Ya comí."], ["他已经到北京了。", "tā yǐjīng dào Běijīng le.", "Él ya llegó a Pekín."]], "ojo": "Casi siempre van juntos: si pones 已经, pon también 了."}, {"t": "<b>听说</b> = “dicen que”, “oí que”. Va al inicio, antes de la noticia.", "ex": ["听说这家店很有名。", "tīngshuō zhè jiā diàn hěn yǒumíng.", "Dicen que este lugar es muy famoso."], "exs": [["听说他结婚了。", "tīngshuō tā jiéhūn le.", "Dicen que se casó."], ["我听说明天下雨。", "wǒ tīngshuō míngtiān xià yǔ.", "Oí que mañana llueve."]], "ojo": "Si dices quién lo dijo: 我听老师说… = oí al maestro decir…"}]}, {"id": 3, "zh": "找工作", "es": "Buscando trabajo", "words": [["图书馆", "túshūguǎn", "biblioteca"], ["找", "zhǎo", "buscar"], ["报", "bào", "periódico"], ["招聘", "zhāopìn", "solicitar aspirantes para un empleo"], ["广告", "guǎnggào", "anuncio"], ["公司", "gōngsī", "compañía"], ["需要", "xūyào", "necesitar"], ["懂", "dǒng", "entender"], ["听", "tīng", "escuchar; oír"], ["广播", "guǎngbō", "radiodifusión"], ["简历", "jiǎnlì", "currículum vitae"], ["准备", "zhǔnbèi", "preparar"], ["经理", "jīnglǐ", "gerente"], ["先", "xiān", "antes que nada"], ["面试", "miànshì", "hacer entrevistas"], ["一次", "yí cì", "una vez"], ["杂志", "zázhì", "revista"], ["小说", "xiǎoshuō", "novela"], ["画报", "huàbào", "revista ilustrada"], ["电视", "diànshì", "televisión"], ["笔试", "bǐshì", "examen escrito"], ["口试", "kǒushì", "examen oral"], ["考试", "kǎoshì", "examen; examinar"], ["考", "kǎo", "examinar"], ["成绩", "chéngjì", "éxito; resultado"], ["翻译", "fānyì", "traducir; traducción"], ["词典", "cídiǎn", "diccionario"], ["辅导", "fǔdǎo", "atender consultas; asesorar"], ["复习", "fùxí", "repasar"]], "sent": [[{"b": ["我", "去", "图书馆", "看", "报"], "p": "。", "es": "Voy a la biblioteca a leer el periódico."}, {"b": ["你", "在", "找", "什么"], "p": "？", "es": "¿Qué estás buscando?"}, {"b": ["这家公司", "需要", "翻译"], "p": "。", "es": "Esta empresa necesita traductores."}, {"b": ["你", "听得懂", "广播", "吗"], "p": "？", "es": "¿Entiendes la radio?"}, {"b": ["我", "在", "准备", "考试"], "p": "。", "es": "Estoy preparando el examen."}], [{"b": ["报上", "有", "一个", "招聘", "广告"], "p": "。", "es": "En el periódico hay un anuncio de empleo."}, {"b": ["你", "先", "准备", "一份", "简历"], "p": "。", "es": "Primero prepara un currículum."}, {"b": ["明天", "经理", "要", "面试", "你"], "p": "。", "es": "Mañana el gerente te va a entrevistar.", "alt": ["经理明天要面试你"]}, {"b": ["我", "考了", "两次", "笔试"], "p": "。", "es": "Presenté dos veces el examen escrito."}, {"b": ["他的", "口试", "成绩", "很好"], "p": "。", "es": "Le fue muy bien en el examen oral."}], [{"b": ["考试", "以前", "老师", "给我们", "辅导了", "一次"], "p": "。", "es": "Antes del examen, el maestro nos dio una asesoría.", "show": "考试以前，老师给我们辅导了一次。"}, {"b": ["你", "先", "准备", "笔试", "再", "准备", "口试"], "p": "。", "es": "Primero prepara el escrito y después el oral.", "show": "你先准备笔试，再准备口试。"}, {"b": ["这家公司", "需要", "一个", "懂中文的", "翻译"], "p": "。", "es": "Esta empresa necesita un traductor que sepa chino."}, {"b": ["我", "在图书馆", "看", "杂志", "和", "小说"], "p": "。", "es": "En la biblioteca leo revistas y novelas."}, {"b": ["他", "每天", "听广播", "看电视", "学中文"], "p": "。", "es": "Todos los días aprende chino oyendo la radio y viendo la tele.", "show": "他每天听广播、看电视学中文。"}]], "tip": [{"t": "<b>先</b> … <b>再</b> … = primero hago una cosa y después otra. Sirve para dar pasos o instrucciones.", "ex": ["你先准备笔试，再准备口试。", "nǐ xiān zhǔnbèi bǐshì, zài zhǔnbèi kǒushì.", "Primero prepara el escrito y después el oral."], "exs": [["我们先吃饭，再去看电影。", "wǒmen xiān chīfàn, zài qù kàn diànyǐng.", "Primero comemos y luego vamos al cine."], ["先写简历，再找工作。", "xiān xiě jiǎnlì, zài zhǎo gōngzuò.", "Primero haz tu currículum y luego busca trabajo."]], "ojo": "Aquí 再 no es “otra vez”, es “después”."}, {"t": "Para decir cuántas veces: acción + <b>了</b> + número + <b>次</b>. Lo que se hizo va al final.", "ex": ["我考了两次笔试。", "wǒ kǎo le liǎng cì bǐshì.", "Presenté dos veces el examen escrito."], "exs": [["我去了三次北京。", "wǒ qù le sān cì Běijīng.", "Fui tres veces a Pekín."], ["这本书我看了两次。", "zhè běn shū wǒ kàn le liǎng cì.", "Este libro lo leí dos veces."]], "ojo": "Con 2 se dice <b>两次</b>, no 二次."}, {"t": "Acción + <b>得懂</b> = sí se puede entender; acción + <b>不懂</b> = no se puede entender. Igual con 听得见, 看得清楚…", "ex": ["你听得懂广播吗？", "nǐ tīng de dǒng guǎngbō ma?", "¿Entiendes la radio?"], "exs": [["我看得懂中文报。", "wǒ kàn de dǒng Zhōngwén bào.", "Puedo entender el periódico en chino."], ["他说得太快，我听不懂。", "tā shuō de tài kuài, wǒ tīng bu dǒng.", "Habla muy rápido, no le entiendo."]], "ojo": "Para preguntar: 你听得懂吗？ o 你听得懂听不懂？"}]}, {"id": 4, "zh": "面试", "es": "La entrevista de trabajo", "words": [["多", "duō", "cuánto; cuán; más de"], ["长", "cháng", "largo"], ["谈话", "tánhuà", "conversar"], ["用", "yòng", "usar"], ["硬件", "yìngjiàn", "hardware"], ["软件", "ruǎnjiàn", "software"], ["大学", "dàxué", "universidad"], ["毕业", "bìyè", "graduarse"], ["计算机", "jìsuànjī", "computadora"], ["专业", "zhuānyè", "carrera; especialidad"], ["秘书", "mìshū", "secretario; secretaria"], ["合同", "hétong", "contrato"], ["同意", "tóngyì", "estar de acuerdo"], ["通知", "tōngzhī", "avisar; notificar"], ["职员", "zhíyuán", "empleado"], ["英文", "Yīngwén", "lengua inglesa"], ["美国", "Měiguó", "Estados Unidos de América"], ["小时", "xiǎoshí", "hora"], ["服务", "fúwù", "servir; servicio"], ["接着", "jiēzhe", "continuar; a continuación"], ["继续", "jìxù", "continuar; seguir"], ["技术", "jìshù", "técnica"], ["计划", "jìhuà", "plan"], ["教育", "jiàoyù", "educar; educación"], ["解决", "jiějué", "solucionar"], ["经济", "jīngjì", "economía"], ["科学", "kēxué", "ciencia"]], "sent": [[{"b": ["你", "学了", "多长时间", "汉语"], "p": "？", "es": "¿Cuánto tiempo has estudiado chino?"}, {"b": ["我", "大学", "毕业", "了"], "p": "。", "es": "Ya me gradué de la universidad."}, {"b": ["我", "同意", "你的", "计划"], "p": "。", "es": "Estoy de acuerdo con tu plan."}, {"b": ["他", "是", "我们公司的", "秘书"], "p": "。", "es": "Él es el secretario de nuestra empresa."}, {"b": ["我", "会", "用", "计算机"], "p": "。", "es": "Sé usar la computadora."}], [{"b": ["你", "学的", "是", "什么", "专业"], "p": "？", "es": "¿Qué carrera estudiaste?"}, {"b": ["我", "学的", "是", "计算机专业"], "p": "。", "es": "Estudié la carrera de computación."}, {"b": ["我们", "谈了", "一个小时"], "p": "。", "es": "Platicamos una hora."}, {"b": ["你", "懂", "硬件", "还是", "软件"], "p": "？", "es": "¿Sabes de hardware o de software?"}, {"b": ["我们", "明天", "通知", "你"], "p": "。", "es": "Mañana te avisamos."}], [{"b": ["你", "大学", "毕业", "多长时间", "了"], "p": "？", "es": "¿Cuánto tiempo hace que te graduaste?"}, {"b": ["我", "在美国", "学了", "三年", "经济"], "p": "。", "es": "Estudié economía tres años en Estados Unidos."}, {"b": ["公司", "通知", "我", "明天", "来", "签", "合同"], "p": "。", "es": "La empresa me avisó que venga mañana a firmar el contrato."}, {"b": ["休息", "一下", "我们", "接着", "谈"], "p": "。", "es": "Descansemos un momento y seguimos platicando.", "show": "休息一下，我们接着谈。"}, {"b": ["这个问题", "很", "难", "我们", "一起", "解决", "吧"], "p": "。", "es": "Este problema es difícil, resolvámoslo juntos.", "show": "这个问题很难，我们一起解决吧。"}]], "tip": [{"t": "<b>多</b> + adjetivo pregunta “¿qué tan…?”: 多长 (qué tan largo), 多大 (qué tan grande / qué edad), 多高 (qué tan alto). <b>多长时间</b> = ¿cuánto tiempo?", "ex": ["你学了多长时间汉语？", "nǐ xué le duō cháng shíjiān Hànyǔ?", "¿Cuánto tiempo has estudiado chino?"], "exs": [["你多大了？", "nǐ duō dà le?", "¿Cuántos años tienes?"], ["从这儿到学校要多长时间？", "cóng zhèr dào xuéxiào yào duō cháng shíjiān?", "¿Cuánto se hace de aquí a la escuela?"]], "ojo": "Para tiempo usa <b>多长时间</b>, no 多少时间."}, {"t": "Para decir <b>cuánto duró</b> algo, el tiempo va <b>después</b> de la acción: acción + 了 + tiempo.", "ex": ["我们谈了一个小时。", "wǒmen tán le yí ge xiǎoshí.", "Platicamos una hora."], "exs": [["我学了两年汉语。", "wǒ xué le liǎng nián Hànyǔ.", "Estudié chino dos años."], ["他睡了八个小时。", "tā shuì le bā ge xiǎoshí.", "Durmió ocho horas."]], "ojo": "El tiempo que dura va después de la acción; la hora en que pasa va antes: 我八点睡觉 / 我睡了八个小时."}, {"t": "<b>接着</b> + acción = seguir haciendo lo mismo, o hacer lo siguiente justo después.", "ex": ["休息一下，我们接着谈。", "xiūxi yíxià, wǒmen jiēzhe tán.", "Descansemos un momento y seguimos platicando."], "exs": [["你接着说吧。", "nǐ jiēzhe shuō ba.", "Sigue hablando."], ["吃完饭，他接着工作。", "chī wán fàn, tā jiēzhe gōngzuò.", "Terminando de comer, siguió trabajando."]], "ojo": "<b>继续</b> también es “seguir”, pero es más formal."}]}, {"id": 23, "zh": "他不肯说", "es": "No quiso decirlo", "words": [["信用卡", "xìnyòngkǎ", "tarjeta de crédito"], ["普遍", "pǔbiàn", "común, generalizado"], ["大都", "dàdōu", "en su mayoría"], ["而且", "érqiě", "además, sino también"], ["安全", "ānquán", "seguro"], ["连……都", "lián…dōu", "incluso, hasta"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["钱包", "qiánbāo", "cartera"], ["里面", "lǐmiàn", "adentro"], ["急", "jí", "preocupado, desesperado"], ["坏", "huài", "malo; (…坏了 = muchísimo)"], ["当时", "dāngshí", "en aquel momento"], ["着急", "zháojí", "preocupado, apurado"], ["名片", "míngpiàn", "tarjeta de presentación"], ["该", "gāi", "deber"], ["肯", "kěn", "estar dispuesto a, querer"]], "sent": [[{"b": ["能", "用", "信用卡", "吗"], "p": "？", "es": "¿Se puede pagar con tarjeta?"}, {"b": ["我的", "钱包", "丢了"], "p": "。", "es": "Se me perdió la cartera."}, {"b": ["护照", "在", "钱包", "里面"], "p": "。", "es": "El pasaporte está dentro de la cartera."}, {"b": ["他", "不肯", "说"], "p": "。", "es": "No quiere decirlo."}, {"b": ["你", "该", "休息", "了"], "p": "。", "es": "Ya deberías descansar."}], [{"b": ["用", "信用卡", "比较", "安全"], "p": "。", "es": "Pagar con tarjeta es más seguro."}, {"b": ["这里", "大都", "可以", "用", "信用卡"], "p": "。", "es": "Aquí casi en todos lados aceptan tarjeta."}, {"b": ["我", "把", "名片", "给", "他", "了"], "p": "。", "es": "Le di mi tarjeta de presentación."}, {"b": ["找不到", "护照", "我", "急坏了"], "p": "。", "es": "¡No encontraba el pasaporte, me preocupé muchísimo!", "show": "找不到护照，我急坏了。"}, {"b": ["当时", "我", "很", "着急"], "p": "。", "es": "En ese momento estaba muy preocupado."}], [{"b": ["信用卡", "不但", "方便", "而且", "很", "安全"], "p": "。", "es": "La tarjeta no solo es práctica, también es segura.", "show": "信用卡不但方便，而且很安全。"}, {"b": ["他", "连", "茶", "都", "不喝", "就", "走了"], "p": "。", "es": "Se fue sin tomarse ni un té."}, {"b": ["在这儿", "用", "信用卡", "还", "不太", "普遍"], "p": "。", "es": "Aquí todavía no es muy común pagar con tarjeta."}, {"b": ["他", "把", "钱包", "给我", "送来了"], "p": "。", "es": "Me trajo la cartera."}, {"b": ["你", "真", "该", "好好", "谢谢", "他"], "p": "。", "es": "De verdad deberías agradecerle bien."}]], "tip": [{"t": "<b>不但</b> … <b>而且</b> … = no solo… sino también… La segunda parte agrega algo más fuerte o importante.", "ex": ["信用卡不但方便，而且很安全。", "xìnyòngkǎ búdàn fāngbiàn, érqiě hěn ānquán.", "La tarjeta no solo es práctica, también es segura."], "exs": [["你买的水果不但质量好，而且便宜。", "nǐ mǎi de shuǐguǒ búdàn zhìliàng hǎo, érqiě piányi.", "La fruta que compraste no solo es buena, también es barata."], ["坐飞机不但快，而且也比较舒适。", "zuò fēijī búdàn kuài, érqiě yě bǐjiào shūshì.", "Ir en avión no solo es rápido, también es más cómodo."]], "ojo": "Si las dos partes tienen el mismo sujeto, 不但 va después del sujeto: 他不但…"}, {"t": "<b>连</b> … <b>都/也</b> … = “ni siquiera…” o “hasta…”. Sirve para dar fuerza: lo que está después de 连 es lo más sorprendente.", "ex": ["他连茶都不喝就走了。", "tā lián chá dōu bù hē jiù zǒu le.", "Se fue sin tomarse ni un té."], "exs": [["那么小的孩子连钢琴都会弹了。", "nàme xiǎo de háizi lián gāngqín dōu huì tán le.", "Un niño tan pequeño hasta sabe tocar el piano."], ["他累得连话也不想说。", "tā lèi de lián huà yě bù xiǎng shuō.", "Está tan cansado que ni ganas de hablar tiene."]], "ojo": "Siempre lleva <b>都</b> o <b>也</b> después: 连…都, 连…也."}, {"t": "Con <b>把</b>, la cosa va antes de la acción, y se dice qué le pasó: se perdió, se trajo, se puso en un lugar.", "ex": ["他把钱包给我送来了。", "tā bǎ qiánbāo gěi wǒ sònglai le.", "Me trajo la cartera."], "exs": [["我把钱包丢了。", "wǒ bǎ qiánbāo diū le.", "Perdí la cartera."], ["请把门关上。", "qǐng bǎ mén guānshang.", "Cierra la puerta, por favor."]], "ojo": "Después de 把 + acción siempre va algo más (了, un lugar, un resultado). 我把钱包丢, sola, no se dice."}], "sp": {"何塞": {"n": "何塞", "a": "何", "p": 0.8}, "马丁": {"n": "马丁", "a": "马", "p": 1.05}}, "dlgs": [{"title": "他不肯说 · Texto del libro", "lines": [["何塞", "北京能用信用卡吗？", "Běijīng néng yòng xìnyòngkǎ ma?", "¿En Pekín se puede usar tarjeta de crédito?"], ["马丁", "能，但是用得还不太普遍。", "Néng, dànshì yòng de hái bú tài pǔbiàn.", "Sí, pero todavía no se usa mucho."], ["何塞", "到饭店吃饭能用信用卡吗？", "Dào fàndiàn chī fàn néng yòng xìnyòngkǎ ma?", "¿Y para comer en un restaurante se puede pagar con tarjeta?"], ["马丁", "我听说大一点儿的饭店都可以。", "Wǒ tīngshuō dà yìdiǎnr de fàndiàn dōu kěyǐ.", "Oí que en los restaurantes un poco grandes sí se puede."], ["何塞", "商店呢？", "Shāngdiàn ne?", "¿Y en las tiendas?"], ["马丁", "大都可以。信用卡不但方便，而且也比较安全。", "Dàdōu kěyǐ. Xìnyòngkǎ búdàn fāngbiàn, érqiě yě bǐjiào ānquán.", "En la mayoría sí. La tarjeta no solo es práctica, también es más segura."], ["何塞", "那出去可以连钱都不带了。", "Nà chūqu kěyǐ lián qián dōu bú dài le.", "Entonces al salir ya ni siquiera hace falta llevar dinero."], ["马丁", "不带钱也不方便，少带一些比较好。", "Bú dài qián yě bù fāngbiàn, shǎo dài yìxiē bǐjiào hǎo.", "No llevar dinero tampoco es práctico; es mejor llevar un poco."], ["何塞", "有一次我把钱包丢了，信用卡和护照都在里面。", "Yǒu yí cì wǒ bǎ qiánbāo diū le, xìnyòngkǎ hé hùzhào dōu zài lǐmiàn.", "Una vez perdí la cartera, y la tarjeta y el pasaporte estaban adentro."], ["马丁", "急坏了吧？", "Jí huài le ba?", "¡Te habrás preocupado muchísimo!"], ["何塞", "当时挺着急，可是回到家，就有人把钱包给送来了。", "Dāngshí tǐng zháojí, kěshì huídào jiā, jiù yǒu rén bǎ qiánbāo gěi sònglai le.", "En ese momento sí me preocupé, pero al llegar a casa alguien me trajo la cartera."], ["马丁", "他怎么知道你家？", "Tā zěnme zhīdào nǐ jiā?", "¿Cómo supo dónde vivías?"], ["何塞", "我钱包里有一张名片。", "Wǒ qiánbāo li yǒu yì zhāng míngpiàn.", "En mi cartera había una tarjeta de presentación."], ["马丁", "真该好好谢谢他。", "Zhēn gāi hǎohāo xièxie tā.", "De verdad deberías agradecerle bien."], ["何塞", "没想到这位朋友把钱包放下，连茶也不喝就走了。", "Méi xiǎngdào zhè wèi péngyou bǎ qiánbāo fàngxià, lián chá yě bù hē jiù zǒu le.", "No me imaginé que ese amigo dejaría la cartera y se iría sin tomarse ni un té."], ["马丁", "你问他名字没有？", "Nǐ wèn tā míngzi méiyǒu?", "¿Le preguntaste su nombre?"], ["何塞", "问了，他不肯说。", "Wèn le, tā bù kěn shuō.", "Sí, pero no quiso decírmelo."]]}]}, {"id": 24, "zh": "怎么会出洋相呢？", "es": "¿Cómo que hiciste el ridículo?", "words": [["做菜", "zuòcài", "cocinar"], ["技术", "jìshù", "técnica"], ["谈不上", "tánbushàng", "no se puede hablar de"], ["讲究", "jiǎngjiu", "ser exigente; tener su arte"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"], ["虾", "xiā", "camarón, langostino"], ["煮", "zhǔ", "cocer, hervir"], ["元宵", "yuánxiāo", "yuanxiao (bolitas dulces de arroz)"], ["出洋相", "chū yángxiàng", "hacer el ridículo"], ["别人", "biérén", "los demás"], ["锅", "guō", "olla"], ["当", "dàng", "tomar por, confundir con"], ["雪白", "xuěbái", "blanco como la nieve"], ["弄", "nòng", "hacer, dejar (de cierta forma)"], ["糊涂", "hútu", "confundido"], ["后来", "hòulái", "después"], ["特地", "tèdì", "expresamente, a propósito"], ["方法", "fāngfǎ", "método, forma"], ["容易", "róngyì", "fácil"], ["熟", "shú", "cocido, hecho"]], "sent": [[{"b": ["我", "喜欢", "做菜"], "p": "。", "es": "Me gusta cocinar."}, {"b": ["中国菜", "很", "有", "讲究"], "p": "。", "es": "La comida china tiene mucho arte."}, {"b": ["元宵", "煮熟了"], "p": "。", "es": "Los yuanxiao ya se cocieron."}, {"b": ["我", "又", "出洋相", "了"], "p": "。", "es": "Otra vez hice el ridículo."}, {"b": ["这个", "方法", "很", "容易"], "p": "。", "es": "Este método es muy fácil."}], [{"b": ["谈不上", "技术", "只是", "喜欢", "做"], "p": "。", "es": "No es técnica, solo me gusta hacerlo.", "show": "谈不上技术，只是喜欢做。"}, {"b": ["我", "特地", "给你", "做了", "红烧鱼"], "p": "。", "es": "Te hice pescado estofado a propósito."}, {"b": ["他", "把", "我", "弄", "糊涂了"], "p": "。", "es": "Me dejó confundido."}, {"b": ["后来", "我", "学会了", "煮", "元宵"], "p": "。", "es": "Después aprendí a cocer yuanxiao."}, {"b": ["别人", "都", "笑", "我"], "p": "。", "es": "Los demás se rieron de mí."}], [{"b": ["只要", "你", "有时间", "我", "就", "给你", "做"], "p": "。", "es": "Con que tengas tiempo, te cocino.", "show": "只要你有时间，我就给你做。"}, {"b": ["他", "把", "元宵", "当成了", "乒乓球"], "p": "。", "es": "Confundió los yuanxiao con pelotas de ping-pong."}, {"b": ["请", "把", "虾", "放到", "锅里"], "p": "。", "es": "Pon los camarones en la olla, por favor."}, {"b": ["我", "想", "把", "做菜的", "方法", "教给", "你"], "p": "。", "es": "Te quiero enseñar cómo cocinar."}, {"b": ["雪白雪白的", "元宵", "真", "好看"], "p": "。", "es": "Los yuanxiao blanquísimos se ven muy bonitos."}]], "tip": [{"t": "<b>只要</b> … <b>就</b> … = con que…, ya… Basta con cumplir esa condición para que pase lo segundo.", "ex": ["只要你有时间，我就给你做。", "zhǐyào nǐ yǒu shíjiān, wǒ jiù gěi nǐ zuò.", "Con que tengas tiempo, te cocino."], "exs": [["只要是星期天，我就陪你去长城。", "zhǐyào shì xīngqītiān, wǒ jiù péi nǐ qù Chángchéng.", "Con que sea domingo, te acompaño a la Gran Muralla."], ["只要有足球比赛，他就想去看。", "zhǐyào yǒu zúqiú bǐsài, tā jiù xiǎng qù kàn.", "Con que haya partido de futbol, ya quiere ir a verlo."]], "ojo": "只要 va con <b>就</b>; 只有 va con <b>才</b>. No los mezcles."}, {"t": "Cuando después de la acción va <b>到, 在, 成</b> o <b>给</b> (a dónde, dónde queda, en qué se convierte, a quién), se usa la oración con <b>把</b>.", "ex": ["请把虾放到锅里。", "qǐng bǎ xiā fàngdào guō li.", "Pon los camarones en la olla, por favor."], "exs": [["他把书放在桌子上。", "tā bǎ shū fàng zài zhuōzi shang.", "Puso el libro sobre la mesa."], ["我想把这篇文章翻译成西班牙语。", "wǒ xiǎng bǎ zhè piān wénzhāng fānyì chéng Xībānyáyǔ.", "Quiero traducir este artículo al español."], ["马丁要把照片寄给女朋友。", "Mǎdīng yào bǎ zhàopiàn jì gěi nǚpéngyou.", "Martín va a mandarle las fotos a su novia."]], "ojo": "Con estas palabras, sin 把 la frase suena mal: 放书在桌子上 ✗ → 把书放在桌子上 ✓"}, {"t": "<b>把</b> A <b>当成</b> B = confundir A con B, o tomar A como si fuera B.", "ex": ["他把元宵当成了乒乓球。", "tā bǎ yuánxiāo dàngchéng le pīngpāngqiú.", "Confundió los yuanxiao con pelotas de ping-pong."], "exs": [["他把我当成了他哥哥。", "tā bǎ wǒ dàngchéng le tā gēge.", "Me confundió con su hermano."], ["我把盐当成了糖。", "wǒ bǎ yán dàngchéng le táng.", "Confundí la sal con el azúcar."]], "ojo": "Aquí 当 se lee <b>dàng</b>, no dāng."}], "sp": {"玛丽亚": {"n": "玛丽亚", "a": "玛", "p": 1.35}, "维克多": {"n": "维克多", "a": "维", "p": 0.8}}, "dlgs": [{"title": "怎么会出洋相呢？ · Texto del libro", "lines": [["玛丽亚", "听说你特别喜欢做菜，做菜的技术很高。", "Tīngshuō nǐ tèbié xǐhuan zuòcài, zuòcài de jìshù hěn gāo.", "Dicen que te encanta cocinar y que cocinas muy bien."], ["维克多", "谈不上什么技术，只是喜欢做。", "Tánbushàng shénme jìshù, zhǐshì xǐhuan zuò.", "No es para tanto, solo me gusta hacerlo."], ["玛丽亚", "你会做中国菜吗？中国菜很有讲究。", "Nǐ huì zuò Zhōngguócài ma? Zhōngguócài hěn yǒu jiǎngjiu.", "¿Sabes hacer comida china? La comida china tiene mucho arte."], ["维克多", "我学了一些，做得还可以。", "Wǒ xué le yìxiē, zuò de hái kěyǐ.", "Aprendí algo, me sale bastante bien."], ["玛丽亚", "什么时候请我品尝品尝你做的中国菜？", "Shénme shíhou qǐng wǒ pǐncháng pǐncháng nǐ zuò de Zhōngguócài?", "¿Cuándo me invitas a probar la comida china que haces?"], ["维克多", "只要你有时间，我就给你做。这个星期天怎么样？请你吃红烧鱼、炸大虾和煮元宵。", "Zhǐyào nǐ yǒu shíjiān, wǒ jiù gěi nǐ zuò. Zhège xīngqītiān zěnmeyàng? Qǐng nǐ chī hóngshāoyú, zhá dàxiā hé zhǔ yuánxiāo.", "Con que tengas tiempo, te cocino. ¿Qué tal este domingo? Te invito pescado estofado, camarones fritos y yuanxiao."], ["玛丽亚", "太好了，说起元宵我还出过一次洋相呢。", "Tài hǎo le, shuōqǐ yuánxiāo wǒ hái chūguo yí cì yángxiàng ne.", "¡Qué bien! Hablando de yuanxiao, una vez hice el ridículo."], ["维克多", "怎么会出洋相呢？", "Zěnme huì chū yángxiàng ne?", "¿Cómo que hiciste el ridículo?"], ["玛丽亚", "刚到北京的时候，在小吃店看见煮元宵，我就问别人，为什么把乒乓球放到锅里煮？", "Gāng dào Běijīng de shíhou, zài xiǎochīdiàn kànjiàn zhǔ yuánxiāo, wǒ jiù wèn biérén, wèi shénme bǎ pīngpāngqiú fàngdào guō li zhǔ?", "Recién llegada a Pekín, vi en un puesto que cocían yuanxiao y pregunté por qué metían pelotas de ping-pong a la olla."], ["维克多", "你真“老外”，把元宵当成乒乓球了。", "Nǐ zhēn “lǎowài”, bǎ yuánxiāo dàngchéng pīngpāngqiú le.", "¡Qué “extranjera”! Confundiste los yuanxiao con pelotas de ping-pong."], ["玛丽亚", "可不，雪白雪白的元宵跟乒乓球一样，把我弄糊涂了。后来我还特地去看他们怎么做元宵，他们还把做元宵的方法教给我了。", "Kěbù, xuěbái xuěbái de yuánxiāo gēn pīngpāngqiú yíyàng, bǎ wǒ nòng hútu le. Hòulái wǒ hái tèdì qù kàn tāmen zěnme zuò yuánxiāo, tāmen hái bǎ zuò yuánxiāo de fāngfǎ jiāo gěi wǒ le.", "¡Pues sí! Los yuanxiao blanquísimos eran igualitos a las pelotas y me confundieron. Después fui a propósito a ver cómo los hacían, y hasta me enseñaron la receta."], ["维克多", "你学会了吗？", "Nǐ xuéhuì le ma?", "¿Y aprendiste?"], ["玛丽亚", "没学会做，只学会了煮和吃。", "Méi xuéhuì zuò, zhǐ xuéhuì le zhǔ hé chī.", "No aprendí a hacerlos, solo a cocerlos y comerlos."], ["维克多", "那也不简单了，元宵是不太容易煮熟的。", "Nà yě bù jiǎndān le, yuánxiāo shì bú tài róngyì zhǔshú de.", "Eso ya tiene su chiste: los yuanxiao no son tan fáciles de cocer."]]}, {"title": "在维克多家 · El domingo en casa de Víctor", "lines": [["维克多", "玛丽亚，你来了！快进来，菜马上就好。", "Mǎlìyà, nǐ lái le! Kuài jìnlai, cài mǎshàng jiù hǎo.", "¡María, ya llegaste! Pásale, la comida ya casi está."], ["玛丽亚", "好香啊！这是红烧鱼吗？", "Hǎo xiāng a! Zhè shì hóngshāoyú ma?", "¡Qué rico huele! ¿Es pescado estofado?"], ["维克多", "对，我特地给你做的。你先尝尝，看看我的技术怎么样。", "Duì, wǒ tèdì gěi nǐ zuò de. Nǐ xiān chángchang, kànkan wǒ de jìshù zěnmeyàng.", "Sí, lo hice especialmente para ti. Pruébalo primero a ver qué tal me sale."], ["玛丽亚", "真好吃！你还说谈不上技术呢。", "Zhēn hǎochī! Nǐ hái shuō tánbushàng jìshù ne.", "¡Está buenísimo! Y todavía decías que no tenías técnica."], ["维克多", "只要你喜欢，我以后常给你做。", "Zhǐyào nǐ xǐhuan, wǒ yǐhòu cháng gěi nǐ zuò.", "Con que te guste, de ahora en adelante te cocino seguido."], ["玛丽亚", "那今天我来煮元宵吧，这次我一定不出洋相了。", "Nà jīntiān wǒ lái zhǔ yuánxiāo ba, zhè cì wǒ yídìng bù chūyángxiàng le.", "Entonces hoy yo cuezo los yuanxiao; esta vez seguro no hago el ridículo."]]}, {"title": "在厨房 · En la cocina", "lines": [["玛丽亚", "水开了，我把元宵放到锅里吧。", "Shuǐ kāi le, wǒ bǎ yuánxiāo fàngdào guō li ba.", "Ya hirvió el agua; voy a echar los yuanxiao a la olla."], ["维克多", "好，慢一点儿，别把水弄到外边。", "Hǎo, màn yìdiǎnr, bié bǎ shuǐ nòngdào wàibian.", "Va, despacito, no vayas a tirar el agua."], ["玛丽亚", "要煮多长时间？", "Yào zhǔ duō cháng shíjiān?", "¿Cuánto tiempo se cuecen?"], ["维克多", "只要煮十分钟，元宵就熟了。", "Zhǐyào zhǔ shí fēnzhōng, yuánxiāo jiù shú le.", "Con que los cuezas diez minutos, ya están."], ["玛丽亚", "你看，雪白雪白的，真好看！", "Nǐ kàn, xuěbái xuěbái de, zhēn hǎokàn!", "¡Mira, blanquísimos! ¡Qué bonitos!"], ["维克多", "这次别把它们当成乒乓球啊！", "Zhè cì bié bǎ tāmen dàngchéng pīngpāngqiú a!", "¡Esta vez no los vayas a confundir con pelotas de ping-pong!"], ["玛丽亚", "你又笑我！别人笑我，你也笑我。", "Nǐ yòu xiào wǒ! Biérén xiào wǒ, nǐ yě xiào wǒ.", "¡Otra vez te burlas de mí! Los demás se ríen de mí y tú también."]]}]}, {"id": 25, "zh": "你能帮我买一张吗？", "es": "¿Me puedes comprar uno?", "words": [["音乐", "yīnyuè", "música"], ["帮", "bāng", "ayudar"], ["寄", "jì", "enviar (por correo)"], ["退休", "tuìxiū", "jubilarse"], ["首先", "shǒuxiān", "primero, ante todo"], ["秋天", "qiūtiān", "otoño"], ["季节", "jìjié", "estación del año"], ["热", "rè", "caluroso"], ["下雨", "xià yǔ", "llover"], ["建议", "jiànyì", "sugerencia"], ["游览", "yóulǎn", "recorrer, visitar"], ["导游", "dǎoyóu", "guía de turistas"], ["费劲", "fèijìn", "costar trabajo"], ["东南亚", "Dōngnányà", "Sudeste Asiático"]], "sent": [[{"b": ["你的", "音乐", "真", "好听"], "p": "。", "es": "Tu música suena muy bonita."}, {"b": ["你", "能", "帮", "我", "吗"], "p": "？", "es": "¿Me puedes ayudar?"}, {"b": ["我", "妈妈", "退休了"], "p": "。", "es": "Mi mamá ya se jubiló."}, {"b": ["秋天", "不冷", "也", "不热"], "p": "。", "es": "En otoño no hace ni frío ni calor."}, {"b": ["今天", "下雨", "了"], "p": "。", "es": "Hoy llovió."}], [{"b": ["我", "把", "照片", "寄给", "她", "了"], "p": "。", "es": "Le mandé las fotos."}, {"b": ["首先", "你", "应该", "来", "北京"], "p": "。", "es": "Primero deberías venir a Pekín."}, {"b": ["我", "想", "去", "东南亚", "旅游"], "p": "。", "es": "Quiero viajar al Sudeste Asiático."}, {"b": ["有你", "当", "导游", "我", "就", "不用", "费劲了"], "p": "。", "es": "Contigo de guía, ya no tengo que batallar.", "show": "有你当导游，我就不用费劲了。"}, {"b": ["谢谢", "你的", "建议"], "p": "。", "es": "Gracias por tu sugerencia."}], [{"b": ["只有", "秋天", "才", "是", "旅游的", "最好", "季节"], "p": "。", "es": "Solo el otoño es la mejor época para viajar."}, {"b": ["我", "要", "把", "这张CD", "寄回", "西班牙"], "p": "。", "es": "Voy a mandar este CD a España."}, {"b": ["只有", "多", "练习", "才能", "说好", "中文"], "p": "。", "es": "Solo practicando mucho puedes hablar bien chino.", "show": "只有多练习，才能说好中文。"}, {"b": ["我们", "陪", "她", "游览", "一下", "北京"], "p": "。", "es": "La acompañamos a conocer Pekín."}, {"b": ["我", "一定", "把", "你的", "建议", "告诉", "她"], "p": "。", "es": "Sin falta le paso tu sugerencia."}]], "tip": [{"t": "Cuando quieres decir que una cosa <b>cambió de lugar o quedó de cierta forma</b> por una acción, usas <b>把</b>.", "ex": ["我把照片寄给她了。", "wǒ bǎ zhàopiàn jìgěi tā le.", "Le mandé las fotos."], "exs": [["他把汽车开进来了。", "tā bǎ qìchē kāi jìnlai le.", "Metió el coche (manejando)."], ["我把钱存在银行里。", "wǒ bǎ qián cún zài yínháng li.", "Guardé el dinero en el banco."]], "ojo": "La cosa de 把 ya es conocida: 把这张CD, 把你的建议, no 把一张CD."}, {"t": "<b>只有</b> … <b>才</b> … = solo si…, solo… Es la <b>única</b> condición para que pase lo segundo.", "ex": ["只有秋天才是旅游的最好季节。", "zhǐyǒu qiūtiān cái shì lǚyóu de zuì hǎo jìjié.", "Solo el otoño es la mejor época para viajar."], "exs": [["只有他才能解决这个问题。", "zhǐyǒu tā cái néng jiějué zhège wèntí.", "Solo él puede resolver este problema."], ["只有多听、多说，才能提高口语水平。", "zhǐyǒu duō tīng, duō shuō, cái néng tígāo kǒuyǔ shuǐpíng.", "Solo escuchando y hablando mucho puedes mejorar tu expresión oral."]], "ojo": "只有 va con <b>才</b>; 只要 va con <b>就</b>."}, {"t": "<b>首先</b> = primero, antes que nada. Se usa para ordenar ideas o pasos; después puede venir 然后 o 其次.", "ex": ["首先你应该来北京。", "shǒuxiān nǐ yīnggāi lái Běijīng.", "Primero deberías venir a Pekín."], "exs": [["首先，我们要了解情况。", "shǒuxiān, wǒmen yào liǎojiě qíngkuàng.", "Primero hay que conocer la situación."], ["首先学拼音，然后学汉字。", "shǒuxiān xué pīnyīn, ránhòu xué Hànzì.", "Primero se aprende el pinyin y luego los caracteres."]], "ojo": "首先 va al inicio de la frase o justo antes de la acción."}], "sp": {"马丁": {"n": "马丁", "a": "马", "p": 1.05}, "李芳": {"n": "李芳", "a": "芳", "p": 1.35}, "妈妈": {"n": "马丁的妈妈", "a": "妈", "p": 1.2}}, "dlgs": [{"title": "你能帮我买一张吗？ · Texto del libro", "lines": [["马丁", "你放的音乐真好听。", "Nǐ fàng de yīnyuè zhēn hǎotīng.", "La música que pusiste suena muy bonita."], ["李芳", "这张CD是我刚买到的，前几天还买不到呢。", "Zhè zhāng CD shì wǒ gāng mǎidào de, qián jǐ tiān hái mǎi bu dào ne.", "Este CD lo acabo de conseguir; hace unos días todavía no se encontraba."], ["马丁", "你能帮我买一张吗？", "Nǐ néng bāng wǒ mǎi yì zhāng ma?", "¿Me puedes comprar uno?"], ["李芳", "可以。", "Kěyǐ.", "Claro."], ["马丁", "我要把它寄回西班牙去，让我妈妈也听听，她也很喜欢中国音乐。", "Wǒ yào bǎ tā jìhuí Xībānyá qù, ràng wǒ māma yě tīngting, tā yě hěn xǐhuan Zhōngguó yīnyuè.", "Lo quiero mandar a España para que mi mamá también lo escuche; a ella también le gusta la música china."], ["李芳", "你妈妈来过中国吗？", "Nǐ māma láiguo Zhōngguó ma?", "¿Tu mamá ha venido a China?"], ["马丁", "她没来过中国。她以前是教历史的，现在退休了。她很想到东南亚各国旅游。", "Tā méi láiguo Zhōngguó. Tā yǐqián shì jiāo lìshǐ de, xiànzài tuìxiū le. Tā hěn xiǎng dào Dōngnányà gè guó lǚyóu.", "No ha venido. Antes daba clases de historia, ahora ya se jubiló. Tiene muchas ganas de viajar por los países del Sudeste Asiático."], ["李芳", "有你在北京，你妈妈首先应该来中国。", "Yǒu nǐ zài Běijīng, nǐ māma shǒuxiān yīnggāi lái Zhōngguó.", "Estando tú en Pekín, tu mamá debería venir primero a China."], ["马丁", "我把我在中国照的照片都寄给她了，她很想早点儿来。", "Wǒ bǎ wǒ zài Zhōngguó zhào de zhàopiàn dōu jìgěi tā le, tā hěn xiǎng zǎo diǎnr lái.", "Ya le mandé todas las fotos que tomé en China, y quiere venir pronto."], ["李芳", "她想什么时候来？", "Tā xiǎng shénme shíhou lái?", "¿Cuándo quiere venir?"], ["马丁", "她想冬天来。", "Tā xiǎng dōngtiān lái.", "Quiere venir en invierno."], ["李芳", "北京只有秋天才是旅游的最好季节，那时不冷也不热，还很少下雨。", "Běijīng zhǐyǒu qiūtiān cái shì lǚyóu de zuì hǎo jìjié, nà shí bù lěng yě bú rè, hái hěn shǎo xià yǔ.", "En Pekín la mejor época para viajar es solo el otoño: no hace ni frío ni calor, y casi no llueve."], ["马丁", "我一定把你的建议告诉她，让她秋天来。", "Wǒ yídìng bǎ nǐ de jiànyì gàosu tā, ràng tā qiūtiān lái.", "Sin falta le paso tu consejo para que venga en otoño."], ["李芳", "到时候我跟你去接她，陪她好好游览一下北京的名胜古迹。", "Dào shíhou wǒ gēn nǐ qù jiē tā, péi tā hǎohāo yóulǎn yíxià Běijīng de míngshèng gǔjì.", "Cuando venga, te acompaño a recogerla y la llevamos a conocer bien los lugares famosos de Pekín."], ["马丁", "太好了，有你当导游，我就不用费劲了。", "Tài hǎo le, yǒu nǐ dāng dǎoyóu, wǒ jiù búyòng fèijìn le.", "¡Qué bien! Contigo de guía, yo ya no tengo que batallar."]]}, {"title": "给妈妈打电话 · Llamada a España", "lines": [["马丁", "妈，我给你寄的CD收到了吗？", "Mā, wǒ gěi nǐ jì de CD shōudào le ma?", "Mamá, ¿ya te llegó el CD que te mandé?"], ["妈妈", "收到了，音乐真好听！谢谢你。", "Shōudào le, yīnyuè zhēn hǎotīng! Xièxie nǐ.", "Sí, ya llegó. ¡La música está bien bonita! Gracias."], ["马丁", "李芳说北京只有秋天才是旅游的最好季节，你秋天来吧。", "Lǐ Fāng shuō Běijīng zhǐyǒu qiūtiān cái shì lǚyóu de zuì hǎo jìjié, nǐ qiūtiān lái ba.", "Li Fang dice que en Pekín solo el otoño es la mejor época para viajar; ven en otoño."], ["妈妈", "秋天？我本来想冬天去。", "Qiūtiān? Wǒ běnlái xiǎng dōngtiān qù.", "¿En otoño? Yo pensaba ir en invierno."], ["马丁", "冬天太冷了，夏天又太热，还常常下雨。", "Dōngtiān tài lěng le, xiàtiān yòu tài rè, hái chángcháng xiàyǔ.", "En invierno hace mucho frío, y en verano demasiado calor y llueve seguido."], ["妈妈", "好，听你们的建议，我秋天去。", "Hǎo, tīng nǐmen de jiànyì, wǒ qiūtiān qù.", "Bueno, les hago caso, voy en otoño."]]}, {"title": "在机场 · En el aeropuerto", "lines": [["李芳", "马丁，你妈妈的飞机到了吗？", "Mǎdīng, nǐ māma de fēijī dào le ma?", "Martín, ¿ya llegó el avión de tu mamá?"], ["马丁", "到了，你看，她出来了！", "Dào le, nǐ kàn, tā chūlai le!", "Sí, ¡mira, ya salió!"], ["妈妈", "马丁！这位就是李芳吧？", "Mǎdīng! Zhè wèi jiù shì Lǐ Fāng ba?", "¡Martín! ¿Ella es Li Fang?"], ["李芳", "阿姨好！欢迎您来北京。这几天我给您当导游。", "Āyí hǎo! Huānyíng nín lái Běijīng. Zhè jǐ tiān wǒ gěi nín dāng dǎoyóu.", "¡Buenas, señora! Bienvenida a Pekín. Estos días yo seré su guía."], ["妈妈", "太谢谢你了。我首先想去长城，然后去故宫。", "Tài xièxie nǐ le. Wǒ shǒuxiān xiǎng qù Chángchéng, ránhòu qù Gùgōng.", "Muchas gracias. Primero quiero ir a la Gran Muralla y luego a la Ciudad Prohibida."], ["李芳", "没问题，我们陪您好好游览一下。", "Méi wèntí, wǒmen péi nín hǎohāo yóulǎn yíxià.", "Claro, la acompañamos a recorrer todo con calma."]]}]}];
+const CUAL={"1": [{"s": "他足球踢得可好__！", "a": "了", "o": ["了", "的"], "es": "¡Juega futbol buenísimo!", "why": "可…了 siempre cierra con 了."}, {"s": "我__会打网球，不会打篮球。", "a": "只", "o": ["只", "也"], "es": "Solo sé jugar tenis, no sé jugar básquet.", "why": "只 = solamente."}, {"s": "他汉语说__很流利。", "a": "得", "o": ["得", "的"], "es": "Habla chino con mucha fluidez.", "why": "Para decir cómo se hace algo: acción + 得."}], "2": [{"s": "我以前吃__烤鸭。", "a": "过", "o": ["过", "了"], "es": "Ya había comido pato laqueado antes.", "why": "Experiencia de antes: 过."}, {"s": "我没吃__松鼠桂鱼。", "a": "过", "o": ["过", "了"], "es": "Nunca he comido pescado-ardilla.", "why": "没…过 = nunca lo he hecho."}, {"s": "来一__啤酒。", "a": "瓶", "o": ["瓶", "只"], "es": "Tráiganos una botella de cerveza.", "why": "瓶 para botellas."}, {"s": "我们点一__烤鸭。", "a": "只", "o": ["只", "瓶"], "es": "Pedimos un pato.", "why": "只 para animales."}], "3": [{"s": "你__准备简历，再去面试。", "a": "先", "o": ["先", "再"], "es": "Primero prepara tu currículum y luego ve a la entrevista.", "why": "先…再… = primero… luego…"}, {"s": "我考了两__笔试。", "a": "次", "o": ["次", "个"], "es": "Presenté dos veces el examen escrito.", "why": "Número de veces: 次."}, {"s": "你听得__广播吗？", "a": "懂", "o": ["懂", "会"], "es": "¿Entiendes la radio?", "why": "听得懂 = poder entender lo que oyes."}], "4": [{"s": "你学了__时间汉语？", "a": "多长", "o": ["多长", "多少"], "es": "¿Cuánto tiempo has estudiado chino?", "why": "Para tiempo: 多长时间."}, {"s": "我们谈了__。", "a": "一个小时", "o": ["一个小时", "一个点"], "es": "Platicamos una hora.", "why": "Cuánto dura: 小时. 点 es la hora del reloj."}, {"s": "休息一下，我们__谈。", "a": "接着", "o": ["接着", "已经"], "es": "Descansemos y seguimos platicando.", "why": "接着 = seguir, a continuación."}], "23": [{"s": "信用卡不但方便，__也很安全。", "a": "而且", "o": ["而且", "所以"], "es": "La tarjeta no solo es práctica, también es segura.", "why": "不但 va con 而且."}, {"s": "他连茶__不喝就走了。", "a": "都", "o": ["都", "还"], "es": "Se fue sin tomarse ni un té.", "why": "连 va con 都 o 也."}, {"s": "我问他名字，他不__说。", "a": "肯", "o": ["肯", "该"], "es": "Le pregunté su nombre y no quiso decirlo.", "why": "肯 = estar dispuesto; 不肯 = no quiere."}, {"s": "你真__好好谢谢他。", "a": "该", "o": ["该", "肯"], "es": "De verdad deberías agradecerle bien.", "why": "该 = deber."}], "24": [{"s": "__你有时间，我就给你做。", "a": "只要", "o": ["只要", "只有"], "es": "Con que tengas tiempo, te cocino.", "why": "只要 va con 就; 只有 va con 才."}, {"s": "他把元宵当__了乒乓球。", "a": "成", "o": ["成", "到"], "es": "Confundió los yuanxiao con pelotas de ping-pong.", "why": "当成 = tomar una cosa por otra."}, {"s": "请把虾放__锅里。", "a": "到", "o": ["到", "成"], "es": "Pon los camarones en la olla.", "why": "Lugar a donde va: 到."}], "25": [{"s": "__秋天才是旅游的最好季节。", "a": "只有", "o": ["只有", "只要"], "es": "Solo el otoño es la mejor época para viajar.", "why": "只有 va con 才."}, {"s": "我把照片寄__她了。", "a": "给", "o": ["给", "到"], "es": "Le mandé las fotos.", "why": "A quién va la cosa: 给."}, {"s": "我一定__你的建议告诉她。", "a": "把", "o": ["把", "被"], "es": "Sin falta le paso tu sugerencia.", "why": "Tú haces la acción sobre la sugerencia: 把."}]};
+LESSONS.forEach(l=>{l.q=CUAL[l.id]||[]});
+const EXTRA={"你": "nǐ", "喜欢": "xǐhuan", "什么": "shénme", "运动": "yùndòng", "我": "wǒ", "会": "huì", "游泳": "yóuyǒng", "他": "tā", "足球": "zúqiú", "踢得": "tī de", "可好了": "kě hǎo le", "只": "zhǐ", "打": "dǎ", "网球": "wǎngqiú", "对": "duì", "健康": "jiànkāng", "很": "hěn", "好": "hǎo", "愿意": "yuànyì", "当": "dàng", "我的": "wǒ de", "教练": "jiàoliàn", "吗": "ma", "不会": "bú huì", "滑冰": "huábīng", "能": "néng", "教": "jiāo", "以后": "yǐhòu", "想": "xiǎng", "每天": "měi tiān", "游": "yóu", "一个小时": "yí ge xiǎoshí", "汉语": "Hànyǔ", "说得": "shuō de", "流利": "liúlì", "我们学校": "wǒmen xuéxiào", "有": "yǒu", "很多": "hěn duō", "活动": "huódòng", "打篮球": "dǎ lánqiú", "也": "yě", "打排球": "dǎ páiqiú", "游完泳": "yóu wán yǒng", "我们": "wǒmen", "一起": "yìqǐ", "去": "qù", "吃饭": "chīfàn", "吧": "ba", "乒乓球": "pīngpāngqiú", "打得": "dǎ de", "我们的": "wǒmen de", "下次": "xià cì", "见面": "jiànmiàn", "的时候": "de shíhou", "做体操的": "zuò tǐcāo de", "学生": "xuésheng", "衣服": "yīfu", "都": "dōu", "整齐": "zhěngqí", "了": "le", "的": "de", "得": "de", "吃过": "chīguo", "烤鸭": "kǎoyā", "以前": "yǐqián", "来过": "láiguo", "这儿": "zhèr", "今天": "jīntiān", "请客": "qǐngkè", "点菜": "diǎn cài", "来": "lái", "一瓶": "yì píng", "啤酒": "píjiǔ", "听说": "tīngshuō", "这家店": "zhè jiā diàn", "有名": "yǒumíng", "已经": "yǐjīng", "一百多年的": "yìbǎi duō nián de", "历史": "lìshǐ", "要": "yào", "提前": "tíqián", "预订": "yùdìng", "座位": "zuòwèi", "一杯": "yì bēi", "矿泉水": "kuàngquánshuǐ", "点": "diǎn", "一只": "yì zhī", "和": "hé", "几个": "jǐ ge", "青菜": "qīngcài", "没": "méi", "松鼠桂鱼": "sōngshǔ guìyú", "尝尝": "chángchang", "喝": "hē", "还是": "háishi", "葡萄酒": "pútáojiǔ", "全聚德的": "Quánjùdé de", "人": "rén", "太多了": "tài duō le", "没有": "méiyǒu", "不": "bù", "白酒": "báijiǔ", "给我": "gěi wǒ", "过": "guo", "瓶": "píng", "图书馆": "túshūguǎn", "看": "kàn", "报": "bào", "在": "zài", "找": "zhǎo", "这家公司": "zhè jiā gōngsī", "需要": "xūyào", "翻译": "fānyì", "听得懂": "tīng de dǒng", "广播": "guǎngbō", "准备": "zhǔnbèi", "考试": "kǎoshì", "报上": "bào shang", "一个": "yí ge", "招聘": "zhāopìn", "广告": "guǎnggào", "先": "xiān", "一份": "yí fèn", "简历": "jiǎnlì", "明天": "míngtiān", "经理": "jīnglǐ", "面试": "miànshì", "考了": "kǎo le", "两次": "liǎng cì", "笔试": "bǐshì", "他的": "tā de", "口试": "kǒushì", "成绩": "chéngjì", "很好": "hěn hǎo", "老师": "lǎoshī", "给我们": "gěi wǒmen", "辅导了": "fǔdǎo le", "一次": "yí cì", "再": "zài", "懂中文的": "dǒng Zhōngwén de", "在图书馆": "zài túshūguǎn", "杂志": "zázhì", "小说": "xiǎoshuō", "听广播": "tīng guǎngbō", "看电视": "kàn diànshì", "学中文": "xué Zhōngwén", "次": "cì", "个": "ge", "懂": "dǒng", "学了": "xué le", "多长时间": "duō cháng shíjiān", "大学": "dàxué", "毕业": "bìyè", "同意": "tóngyì", "你的": "nǐ de", "计划": "jìhuà", "是": "shì", "我们公司的": "wǒmen gōngsī de", "秘书": "mìshū", "用": "yòng", "计算机": "jìsuànjī", "学的": "xué de", "专业": "zhuānyè", "计算机专业": "jìsuànjī zhuānyè", "谈了": "tán le", "硬件": "yìngjiàn", "软件": "ruǎnjiàn", "通知": "tōngzhī", "在美国": "zài Měiguó", "三年": "sān nián", "经济": "jīngjì", "公司": "gōngsī", "签": "qiān", "合同": "hétong", "休息": "xiūxi", "一下": "yíxià", "接着": "jiēzhe", "谈": "tán", "这个问题": "zhège wèntí", "难": "nán", "解决": "jiějué", "多长": "duō cháng", "多少": "duōshao", "一个点": "yí ge diǎn", "信用卡": "xìnyòngkǎ", "钱包": "qiánbāo", "丢了": "diū le", "护照": "hùzhào", "里面": "lǐmiàn", "不肯": "bù kěn", "说": "shuō", "该": "gāi", "比较": "bǐjiào", "安全": "ānquán", "这里": "zhèlǐ", "大都": "dàdōu", "可以": "kěyǐ", "把": "bǎ", "名片": "míngpiàn", "给": "gěi", "找不到": "zhǎo bu dào", "急坏了": "jí huài le", "当时": "dāngshí", "着急": "zháojí", "不但": "búdàn", "方便": "fāngbiàn", "而且": "érqiě", "连": "lián", "茶": "chá", "不喝": "bù hē", "就": "jiù", "走了": "zǒu le", "在这儿": "zài zhèr", "还": "hái", "不太": "bú tài", "普遍": "pǔbiàn", "送来了": "sònglai le", "真": "zhēn", "好好": "hǎohāo", "谢谢": "xièxie", "所以": "suǒyǐ", "肯": "kěn", "做菜": "zuòcài", "中国菜": "Zhōngguócài", "讲究": "jiǎngjiu", "元宵": "yuánxiāo", "煮熟了": "zhǔshú le", "又": "yòu", "出洋相": "chū yángxiàng", "这个": "zhège", "方法": "fāngfǎ", "容易": "róngyì", "谈不上": "tánbushàng", "技术": "jìshù", "只是": "zhǐshì", "做": "zuò", "特地": "tèdì", "给你": "gěi nǐ", "做了": "zuò le", "红烧鱼": "hóngshāoyú", "弄": "nòng", "糊涂了": "hútu le", "后来": "hòulái", "学会了": "xuéhuì le", "煮": "zhǔ", "别人": "biérén", "笑": "xiào", "只要": "zhǐyào", "有时间": "yǒu shíjiān", "当成了": "dàngchéng le", "请": "qǐng", "虾": "xiā", "放到": "fàngdào", "锅里": "guō li", "做菜的": "zuòcài de", "教给": "jiāo gěi", "雪白雪白的": "xuěbái xuěbái de", "好看": "hǎokàn", "只有": "zhǐyǒu", "成": "chéng", "到": "dào", "音乐": "yīnyuè", "好听": "hǎotīng", "帮": "bāng", "妈妈": "māma", "退休了": "tuìxiū le", "秋天": "qiūtiān", "不冷": "bù lěng", "不热": "bú rè", "下雨": "xià yǔ", "照片": "zhàopiàn", "寄给": "jìgěi", "她": "tā", "首先": "shǒuxiān", "应该": "yīnggāi", "北京": "Běijīng", "东南亚": "Dōngnányà", "旅游": "lǚyóu", "有你": "yǒu nǐ", "导游": "dǎoyóu", "不用": "búyòng", "费劲了": "fèijìn le", "建议": "jiànyì", "才": "cái", "旅游的": "lǚyóu de", "最好": "zuì hǎo", "季节": "jìjié", "这张CD": "zhè zhāng CD", "寄回": "jìhuí", "西班牙": "Xībānyá", "多": "duō", "练习": "liànxí", "才能": "cái néng", "说好": "shuōhǎo", "中文": "Zhōngwén", "陪": "péi", "游览": "yóulǎn", "一定": "yídìng", "告诉": "gàosu", "被": "bèi"};
 const DICT={};[...REVIEW,...LESSONS.flatMap(l=>l.words)].forEach(w=>{DICT[w[0]]=w[1]});Object.assign(DICT,EXTRA2,EXTRA);
 const pyOf=t=>DICT[t]||[...t].map(c=>DICT[c]||'').join(' ');
 
-const GAMES=[{k:'d',ic:'话',name:'Diálogo',d:'Toca cada línea para escucharla'},{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Palabras parecidas'}];
+const GAMES=[{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'r',ic:'三',name:'Triángulo',d:'Carácter → pinyin → significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'d',ic:'话',name:'Diálogo',d:'Escucha cada línea con su voz'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Palabras parecidas'}];
 
 const prevWords=l=>{const p=LESSONS.slice(0,LESSONS.indexOf(l)).flatMap(x=>x.words);return p.length?p:REVIEW};
 const eLevelCount=l=>Math.ceil(l.words.length/8);
 const levelCount=(l,k)=>k==='e'?eLevelCount(l):k==='a'?l.sent.length:1;
-const lessonMax=l=>18+3*eLevelCount(l)+3*l.sent.length;
+const FULL=new Set([24,25]);
+const lessonMax=l=>(FULL.has(l.id)?21:18)+3*eLevelCount(l)+3*l.sent.length;
 
 /* ---------- guardado ---------- */
 let S={stars:{},lesson:1,py:true,rec:{},lbest:{},name:'',cmode:'py',lmode:'py'};
 try{const r=localStorage.getItem('chinoDivertidoCDH2');if(r)Object.assign(S,JSON.parse(r))}catch(e){}
 function save(){try{localStorage.setItem('chinoDivertidoCDH2',JSON.stringify(S))}catch(e){}}
-function st(id){const s=S.stars[id]||(S.stars[id]={});['t','m','c','l','z','q'].forEach(k=>{if(typeof s[k]!=='number')s[k]=0});['e','a'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s}
+function st(id){const s=S.stars[id]||(S.stars[id]={});['t','m','c','l','r','z','q'].forEach(k=>{if(typeof s[k]!=='number')s[k]=0});['e','a'].forEach(k=>{if(!Array.isArray(s[k]))s[k]=[]});return s}
 const sum=a=>a.reduce((x,y)=>x+(y||0),0);
-const lessonStars=id=>{const s=st(id);return s.t+s.m+s.c+s.l+s.z+s.q+sum(s.e)+sum(s.a)};
+const lessonStars=id=>{const s=st(id);return s.t+s.m+s.c+s.l+s.r+s.z+s.q+sum(s.e)+sum(s.a)};
 const lvStars=(k,i)=>st(cur.id)[k][i]||0;
 const lvOpen=(k,i)=>i===0||lvStars(k,i-1)>=2;
 function defaultLevel(k){const n=levelCount(cur,k);let last=0;for(let i=0;i<n;i++){if(!lvOpen(k,i))break;last=i;if(lvStars(k,i)<3)return i}return last}
@@ -303,7 +311,7 @@ function defaultLevel(k){const n=levelCount(cur,k);let last=0;for(let i=0;i<n;i+
 let zhVoice=null;
 function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();zhVoice=v.find(x=>/zh[-_]CN/i.test(x.lang))||v.find(x=>/^zh/i.test(x.lang))||null}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(t,pitch,onend){if(!('speechSynthesis' in window)){onend&&onend();return}try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;if(pitch)u.pitch=pitch;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)}catch(e){}}
+function say(t,pitch,onend){if(!('speechSynthesis' in window)){onend&&onend();return}try{speechSynthesis.cancel();t=String(t).replace(/…/g,'');const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';if(zhVoice)u.voice=zhVoice;u.rate=.8;if(pitch)u.pitch=pitch;if(onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u);if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}}
 
 /* ---------- ayuda de sonido ---------- */
 const IN_APP=/FBAN|FBAV|Instagram|WhatsApp|Line\/|MicroMessenger/i.test(navigator.userAgent||'');
@@ -359,9 +367,9 @@ function renderIntro(){
 }
 function renderGames(){
   const s=st(cur.id);
-  $('#games').innerHTML=GAMES.filter(g=>g.k!=='d'||cur.dlg).map(g=>{
+  $('#games').innerHTML=GAMES.filter(g=>(g.k!=='d'||cur.dlgs)&&(g.k!=='r'||FULL.has(cur.id))).map(g=>{
     const n=levelCount(cur,g.k);
-    const tail=(g.k==='e'||g.k==='a')?`<span class="tot"><span class="s">★</span> ${sum(s[g.k])} / ${n*3} · ${n} niveles</span>`:`<span class="st">${starsHtml(s[g.k])}</span>${g.k==='m'&&s.mt?`<span class="tot">${s.mt} ★ jugando</span>`:''}`;
+    const tail=g.k==='d'?`<span class="tot">${cur.dlgs.length} ${cur.dlgs.length===1?'texto':'textos'}</span>`:(g.k==='e'||g.k==='a')?`<span class="tot"><span class="s">★</span> ${sum(s[g.k])} / ${n*3} · ${n} niveles</span>`:`<span class="st">${starsHtml(s[g.k])}</span>${g.k==='m'&&s.mt?`<span class="tot">${s.mt} ★ jugando</span>`:''}`;
     return `<button class="game" aria-pressed="${g.k===game}" data-g="${g.k}"><span class="ic">${g.ic}</span><span><b>${g.name}</b><span class="d">${g.d}</span>${tail}</span></button>`}).join('');
 }
 function renderAll(){renderHeader();renderTabs();renderIntro();renderGames()}
@@ -419,9 +427,9 @@ function gTarjetas(){
   draw();
 }
 
-/* ---------- memorama 6×4 ---------- */
+/* ---------- memorama 4×4 ---------- */
 function gMemorama(){
-  const pick=pickUnique(cur.words,12);
+  const pick=pickUnique(cur.words,8);
   const P=pick.length;
   let cards=shuffle(pick.flatMap((w,i)=>[{p:i,type:'hz',w},{p:i,type:'es',w}]));
   let open=[],lock=false,errs=0,pairs=0;const seen=new Set();
@@ -698,7 +706,7 @@ function gCual(){
     const it=items[r];let done=false;const [pre,post]=it.s.split('__');
     stage.innerHTML=`<h3>¿Cuál va?</h3><p class="sub" style="margin:0">Palabras parecidas que el examen confunde a propósito.</p>
     <p class="sentence zh" id="sen">${esc(pre)}<span class="gap">?</span>${esc(post)}</p><p class="trans">${it.es}</p>
-    <div class="opts">${it.o.map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span>${S.py?`<span class="py">${pyOf(o)}</span>`:''}</button>`).join('')}</div>
+    <div class="opts">${shuffle(it.o).map(o=>`<button class="opt" data-o="${o}"><span class="hz" style="font-size:clamp(28px,6vw,40px)">${o}</span>${S.py?`<span class="py">${pyOf(o)}</span>`:''}</button>`).join('')}</div>
     <p class="feedback" id="fb"></p><div class="row"><span class="count">${r+1} / ${items.length}</span></div><div class="row" id="nx"></div>`;
     stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;done=true;const right=b.dataset.o===it.a;
       if(right){ok++;b.classList.add('ok');celebrate()}else{b.classList.add('no');[...stage.querySelectorAll('.opt')].find(x=>x.dataset.o===it.a).classList.add('ok')}
@@ -715,50 +723,73 @@ function finishOne(k,ratio,detail){
   <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
 }
 
+/* ---------- triángulo: carácter → pinyin → significado ---------- */
+function gTriangulo(){
+  const base=shuffle(cur.words).slice(0,10);let list=base.slice(),r=0,ok=0,review=false;const fails=[];
+  const all=cur.words.concat(REVIEW);
+  function others(w,f){const out=[];for(const x of shuffle(cur.words).concat(shuffle(REVIEW))){if(out.length>=2)break;
+    if(x[0]===w[0]||norm(x[f])===norm(w[f])||out.some(o=>norm(o[f])===norm(x[f])))continue;out.push(x)}return out}
+  function draw(){
+    if(r>=list.length){
+      if(!review&&fails.length){review=true;list=list.concat(fails);}
+      else return finishOne('r',ok/base.length,`${ok} de ${base.length} perfectas (pinyin y significado al primer intento).`);
+    }
+    const w=list[r];let step=0,perfect=true;const myId=RID;
+    function paint(){
+      const f=step===0?1:2,opts=shuffle([w,...others(w,f)]);let done=false;
+      stage.innerHTML=`<h3>Triángulo</h3><p class="sub" style="margin:0">${step===0?'¿Cómo se lee? Toca 🔊 para escuchar cada pinyin.':'Ahora: ¿qué significa?'} Ganas el punto si aciertas los dos.</p>${voiceNote()}
+      ${review&&r>=base.length?'<span class="note">Repaso de las que fallaste</span>':''}
+      <div class="steps"><span class="ok">汉字</span><span class="${step===0?'on':'ok'}">pinyin</span><span class="${step===1?'on':''}">significado</span></div>
+      <div class="bigzh">${w[0]}</div>${step===1?`<div class="row" style="margin-top:-8px"><b style="color:var(--sky);font-size:22px">${w[1]}</b><button class="btn" id="sp" aria-label="Escuchar">${SPK}</button></div>`:''}
+      <div class="opts one">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${f===1?`<span class="spk" data-s="${i}" role="button" aria-label="Escuchar">${SPK}</span>`:''}<span>${esc(o[f])}</span></button>`).join('')}</div>
+      <div class="row"><span class="count">${Math.min(r+1,list.length)} / ${list.length}</span><span class="count">Perfectas: ${ok}</span></div><div class="row" id="nx"></div>`;
+      if($('#sp'))$('#sp').onclick=()=>say(w[0]);
+      stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();say(opts[+b.dataset.s][0])});
+      stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(done)return;done=true;const o=opts[+b.dataset.i],right=o===w;
+        stage.querySelectorAll('.opt').forEach((x,i)=>{if(opts[i]===w)x.classList.add('ok')});
+        if(!right){b.classList.add('no');perfect=false}
+        say(w[0]);
+        setTimeout(()=>{if(myId!==RID)return;if(step===0){step=1;paint();return}
+          if(perfect){if(r<base.length)ok++;celebrate()}else if(r<base.length)fails.push(w);
+          r++;draw()},right?750:1500);
+      });
+    }
+    paint();
+  }
+  draw();
+}
+
+/* ---------- diálogo del libro, con voz por personaje ---------- */
+let dScene=0;
 function gDialogo(){
-  const d=cur.dlg,names=Object.keys(d.sp);let showPy=S.py,showEs=true,playing=false;
-  stage.innerHTML=`<h3>Diálogo · <span class="zh">${d.title}</span></h3><p class="sub" style="margin:0">Toca cualquier línea para escucharla. Cada personaje tiene su voz.</p>${voiceNote()}
+  const SP=cur.sp||{};const P={A:.85,B:1.3,C:1.05};Object.keys(SP).forEach(k=>P[k]=SP[k].p);
+  if(dScene>=cur.dlgs.length)dScene=0;
+  const d=cur.dlgs[dScene];let showPy=S.py,showEs=true,playing=false;
+  const names=[...new Set(d.lines.map(l=>l[0]))];
+  stage.innerHTML=`<h3>Diálogo</h3><div class="scn">${cur.dlgs.map((x,i)=>`<button data-sc="${i}" aria-pressed="${i===dScene}">Texto ${i+1}</button>`).join('')}</div>
+  <p class="sub" style="margin:0"><span class="zh">${esc(d.title)}</span>${Object.keys(SP).length?' · '+[...new Set(d.lines.map(l=>l[0]))].map(k=>SP[k]?`<b class="zh">${SP[k].a}</b> = ${SP[k].n}`:'').join(', '):''} · Toca cualquier línea para escucharla. Cada personaje tiene su voz.</p>${voiceNote()}
   <div class="dtools"><button class="btn primary" id="dall">${SPK} Escuchar todo</button><button class="btn" id="dstop">Detener</button><button class="btn ${showPy?'on':''}" id="dpy">Pinyin</button><button class="btn on" id="des">Español</button></div>
-  <div class="dlg ${showPy?'':'hidepy'}" id="dlg">${d.lines.map((l,i)=>`<div class="dl ${names.indexOf(l[0])===1?'r':''}"><div class="dav">${l[0][0]}</div><button class="dbub" data-i="${i}"><span class="who">${l[0]}</span><span class="zh">${l[1]}</span><span class="py">${l[2]}</span><span class="es">${l[3]}</span></button></div>`).join('')}</div>`;
+  <div class="dlg ${showPy?'':'hidepy'}" id="dlg">${d.lines.map((l,i)=>`<div class="dl ${names.indexOf(l[0])%2===1?'r':''}"><div class="dav" title="${SP[l[0]]?SP[l[0]].n:''}" ${l[0]==='C'||l[0]==='S'?'style="background:var(--jade)"':''}>${SP[l[0]]?SP[l[0]].a:l[0]}</div><button class="dbub" data-i="${i}"><span class="zh">${l[1]}</span><span class="py">${l[2]}</span><span class="es">${l[3]}</span></button></div>`).join('')}</div>
+  <div class="row"><button class="btn go" id="dnext">${dScene+1<cur.dlgs.length?'Siguiente texto →':'Volver al texto 1'}</button></div>`;
   const bubs=[...stage.querySelectorAll('.dbub')];
   function mark(i){bubs.forEach((b,k)=>b.classList.toggle('play',k===i))}
-  function playLine(i,next){const l=d.lines[i];mark(i);bubs[i].scrollIntoView({block:'nearest',behavior:'smooth'});say(l[1],d.sp[l[0]],()=>{mark(-1);next&&next()})}
+  function playLine(i,next){const l=d.lines[i];mark(i);try{bubs[i].scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}say(l[1],P[l[0]]||1,()=>{mark(-1);next&&next()})}
   bubs.forEach((b,i)=>b.onclick=()=>{playing=false;playLine(i)});
   $('#dall').onclick=()=>{playing=true;let i=0;const go=()=>{if(!playing||i>=d.lines.length){playing=false;mark(-1);return}playLine(i++,()=>setTimeout(go,350))};go()};
   $('#dstop').onclick=()=>{playing=false;try{speechSynthesis.cancel()}catch(e){}mark(-1)};
   $('#dpy').onclick=()=>{showPy=!showPy;$('#dpy').classList.toggle('on',showPy);$('#dlg').classList.toggle('hidepy',!showPy)};
   $('#des').onclick=()=>{showEs=!showEs;$('#des').classList.toggle('on',showEs);$('#dlg').classList.toggle('hidees',!showEs)};
+  stage.querySelectorAll('[data-sc]').forEach(b=>b.onclick=()=>{stopActive();dScene=+b.dataset.sc;gDialogo()});
+  $('#dnext').onclick=()=>{stopActive();dScene=(dScene+1)%cur.dlgs.length;gDialogo()};
   cleanup=()=>{playing=false;try{speechSynthesis.cancel()}catch(e){}};
 }
-const RUN={d:gDialogo,t:gTarjetas,m:gMemorama,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
-function start(k,lv){stopActive();game=k;level=(k==='e'||k==='a')?(lv??defaultLevel(k)):0;renderGames();RUN[k]()}
+const RUN={d:gDialogo,t:gTarjetas,m:gMemorama,r:gTriangulo,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
+let RID=0;
+function start(k,lv){stopActive();RID++;game=k;level=(k==='e'||k==='a')?(lv??defaultLevel(k)):0;renderGames();RUN[k]()}
 
-
-/* ---------- guardar / cargar avance ---------- */
-const PREFIX='ALS1:';
-function makeCode(){return PREFIX+btoa(unescape(encodeURIComponent(JSON.stringify(S))))}
-function readCode(c){c=(c||'').trim().replace(/\s+/g,'');if(c.startsWith(PREFIX))c=c.slice(PREFIX.length);return JSON.parse(decodeURIComponent(escape(atob(c))))}
-$('#saveBtn').onclick=()=>{
-  const box=document.createElement('div');box.className='savebox';
-  box.innerHTML=`<div class="savecard" role="dialog" aria-label="Mi avance"><h3>Mi avance</h3>
-  <p><b>Guardar:</b> copia este código y guárdalo (por ejemplo, mándatelo por WhatsApp).</p>
-  <textarea id="svOut" readonly>${makeCode()}</textarea>
-  <div class="row"><button class="btn primary" id="svCopy">Copiar código</button></div>
-  <p><b>Recuperar:</b> pega aquí un código que guardaste antes, en este u otro aparato.</p>
-  <textarea id="svIn" placeholder="Pega tu código aquí"></textarea>
-  <p class="feedback" id="svMsg"></p>
-  <div class="row"><button class="btn go" id="svLoad">Recuperar avance</button><button class="btn" id="svClose">Cerrar</button></div></div>`;
-  document.body.appendChild(box);
-  const out=box.querySelector('#svOut'),msg=box.querySelector('#svMsg');
-  box.querySelector('#svCopy').onclick=()=>{const done=()=>{msg.className='feedback ok';msg.textContent='Código copiado.'};
-    try{navigator.clipboard.writeText(out.value).then(done,()=>{out.select();msg.className='feedback';msg.textContent='Ya está seleccionado: cópialo con “Copiar”.'})}catch(e){out.select()}};
-  box.querySelector('#svLoad').onclick=()=>{try{const d=readCode(box.querySelector('#svIn').value);if(!d||typeof d!=='object'||!d.stars)throw 0;
-      S=Object.assign(S,d);save();cur=LESSONS.find(l=>l.id===S.lesson)||LESSONS[0];renderAll();start(cur.dlg?'d':'t');msg.className='feedback ok';msg.textContent='¡Listo! Recuperaste tu avance.';out.value=makeCode()}
-    catch(e){msg.className='feedback no';msg.textContent='Ese código no sirve. Revisa que lo hayas copiado completo.'}};
-  const close=()=>box.remove();box.querySelector('#svClose').onclick=close;box.onclick=e=>{if(e.target===box)close()};
-};
 /* ---------- eventos ---------- */
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=LESSONS.find(l=>l.id===+b.dataset.l);S.lesson=cur.id;save();renderAll();start(cur.dlg?'d':'t')});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;cur=LESSONS.find(l=>l.id===+b.dataset.l);S.lesson=cur.id;dScene=0;save();renderAll();start('t')});
 $('#games').addEventListener('click',e=>{const b=e.target.closest('.game');if(!b)return;start(b.dataset.g);try{stage.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}catch(x){}});
 $('#sndBtn').onclick=soundHelp;
 $('#pyToggle').onclick=()=>{S.py=!S.py;save();renderHeader();renderIntro();start(game,level)};
@@ -767,13 +798,388 @@ document.addEventListener('click',e=>{
   const lv=e.target.closest('.lv');if(lv&&!lv.disabled){start(game,+lv.dataset.lv);return}
   if(e.target.closest('[data-again]'))start(game,level);
   if(e.target.closest('[data-nextlv]'))start(game,level+1);
-  if(e.target.closest('[data-next]')){const G=GAMES.filter(g=>g.k!=='d'||cur.dlg);const i=G.findIndex(g=>g.k===game);start(G[(i+1)%G.length].k)}
+  if(e.target.closest('[data-next]')){const G=GAMES.filter(g=>g.k!=='d'||cur.dlgs);const i=G.findIndex(g=>g.k===game);start(G[(i+1)%G.length].k)}
 });
 
-renderAll();start(cur.dlg?'d':'t');
+renderAll();start('t');
 </script>
 
 
+<style>
+/* ---------- Puente del panda ---------- */
+.pz{max-width:760px;margin:0 auto;text-align:center}
+.pz .levels{margin-bottom:10px}
+.pz-scene{position:relative;height:200px;border-radius:18px;overflow:hidden;margin:4px 0 8px;
+  background:linear-gradient(#cdeeff 0,#e9f7ff 36%,#62b6e8 36%,#2f86c4 100%);box-shadow:inset 0 -6px 0 #2373ad}
+.pz-water{position:absolute;left:0;right:0;top:36%;bottom:0;opacity:.35;
+  background:repeating-radial-gradient(circle at 0 100%,transparent 0 14px,#fff 15px 16px,transparent 17px 30px);
+  background-size:60px 30px;animation:pzw 6s linear infinite}
+@keyframes pzw{to{background-position:240px 0}}
+.pz-bank{position:absolute;top:30%;bottom:0;width:9%;background:linear-gradient(#8fd16f,#5aa548);}
+.pz-bank.l{left:0;border-radius:0 14px 0 0}.pz-bank.r{right:0;border-radius:14px 0 0 0}
+.pz-bamboo{position:absolute;right:1%;top:4%;font-size:34px}
+.pz-bridge{position:absolute;left:9%;right:9%;top:34%;display:flex;gap:3px;padding:0 2px}
+.pz-plank{flex:1;height:20px;border-radius:4px;background:#c58b4c;border:2px solid #8a5a2b;opacity:.28;transition:opacity .3s}
+.pz-plank.ok{opacity:1}
+.pz-plank.next{opacity:.6;outline:3px dashed #fff3;outline-offset:2px}
+.pz-plank.broke{opacity:0;transform:translateY(60px) rotate(25deg);transition:all .6s}
+.pz-rope{position:absolute;left:9%;right:9%;top:calc(34% - 26px);height:2px;background:#8a5a2b55}
+.pz-panda{position:absolute;top:calc(34% - 46px);font-size:42px;line-height:1;transform:translateX(-50%);transition:left .45s ease;z-index:2}
+.pz-panda.hop{animation:pzhop .45s ease}
+@keyframes pzhop{50%{margin-top:-28px}}
+.pz-panda.fall{animation:pzfall 1.1s ease-in forwards}
+@keyframes pzfall{30%{margin-top:-14px}100%{margin-top:150px;transform:translateX(-50%) rotate(200deg);opacity:0}}
+.pz-panda.win{animation:pzwin .5s ease 3}
+@keyframes pzwin{50%{margin-top:-22px}}
+.pz-splash{position:absolute;bottom:14%;font-size:40px;transform:translateX(-50%);animation:pzsp 1s ease-out forwards;z-index:3}
+@keyframes pzsp{0%{opacity:0;transform:translateX(-50%) scale(.3)}30%{opacity:1}100%{opacity:0;transform:translateX(-50%) scale(1.6)}}
+.pz-count{position:absolute;left:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#5a3a1a}
+.pz-falls{position:absolute;right:12%;bottom:8px;background:#fff9;border-radius:10px;padding:2px 10px;font-size:14px;font-weight:700;color:#2373ad}
+.pz-msg{min-height:26px;font-size:17px;margin:6px 0}
+.pz-opts{display:grid;gap:10px;margin:8px 0}
+.pz-opt{font:inherit;cursor:pointer;color:#3a1a1a;border:3px solid #8a5a2b;border-radius:12px;padding:12px 10px;
+  background:repeating-linear-gradient(90deg,#e2b47c 0 22px,#d9a76c 22px 26px);box-shadow:0 4px 0 #8a5a2b;transition:transform .1s}
+.pz-opt:active{transform:translateY(3px);box-shadow:0 1px 0 #8a5a2b}
+.pz-opt .zh{display:block;font-size:30px;font-weight:700;line-height:1.25}
+.pz-opt .py{display:block;font-size:15px;opacity:.8}
+.pz-opts.sen .pz-opt .zh{font-size:22px}
+.pz-opt.good{background:#9bdc8f;border-color:#3f8a33;box-shadow:0 4px 0 #3f8a33}
+.pz-opt.bad{background:#f1a0a0;border-color:#a33;box-shadow:0 4px 0 #a33;animation:pzsh .4s}
+@keyframes pzsh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pz-big{font-size:20px;padding:12px 26px}
+@media (prefers-reduced-motion: reduce){.pz-water{animation:none}}
+</style>
+<script>
+/* ---------- Puente del panda: escucha y cruza el río ---------- */
+(function(){
+  var PANDA_LESSONS=[24,25];
+  var PG={k:'p',ic:'桥',name:'Puente del panda',d:'Escucha y cruza el río'};
+  var STEPS=8, LVN=['Palabras','Oraciones','Oración completa'];
+  var has=function(){return !!cur&&PANDA_LESSONS.indexOf(cur.id)>=0};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var pick1=function(a){return a[Math.floor(Math.random()*a.length)]};
+  var stxt=function(x){return x.show||(x.b.join('')+(x.p||''))};
+
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.p))s.p=[];return s};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='p')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s.p[lv]||0))s.p[lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    box.insertAdjacentHTML('beforeend','<button class="game" aria-pressed="'+(game==='p')+'" data-g="p"><span class="ic">'+PG.ic+'</span><span><b>'+PG.name+'</b><span class="d">'+PG.d+'</span><span class="tot"><span class="s">★</span> '+psum(s.p)+' / 9 · 3 niveles</span></span></button>')};
+  var _start=start; start=function(k,lv,go){
+    if(k!=='p')return _start.apply(this,arguments);
+    if(!has())return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game='p';level=0;renderGames();gPanda(lv,go)};
+
+  function gPanda(lv,go){
+    var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s.p[i]||0)<3)break}}
+    if(!open(lv))lv=0;
+    function barHtml(){var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+    var bar=barHtml();
+    var planks='';for(var j=0;j<STEPS;j++)planks+='<div class="pz-plank"></div>';
+    stage.innerHTML='<div class="pz">'+bar+
+      '<div class="pz-scene"><div class="pz-water"></div><div class="pz-bank l"></div><div class="pz-bank r"></div><div class="pz-bamboo">🎋</div>'+
+      '<div class="pz-rope"></div><div class="pz-bridge">'+planks+'</div><div class="pz-panda">🐼</div>'+
+      '<div class="pz-count">0 / '+STEPS+'</div><div class="pz-falls">💦 0</div></div>'+
+      '<p class="pz-msg"></p><div class="pz-opts"></div>'+
+      '<p><button class="btn pz-hear" hidden>🔊 Escuchar otra vez</button></p></div>';
+    var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda'),pl=root.querySelectorAll('.pz-plank'),
+        msg=root.querySelector('.pz-msg'),opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
+        cnt=root.querySelector('.pz-count'),fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene');
+    function bindBar(){root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}})}
+    bindBar();
+    var T=[],alive=true;
+    cleanup=function(){alive=false;T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
+    var later=function(f,ms){T.push(setTimeout(function(){if(alive)f()},ms))};
+    var xOf=function(p){return p<=0?4.5:p>STEPS?95.5:9+(p-.5)*(82/STEPS)};
+    var place=function(p){panda.style.left='clamp(22px, '+xOf(p)+'%, calc(100% - 22px))'};
+    place(0);
+
+    var help=['Escucha la palabra y elige la correcta en los botones de abajo.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
+    if(!go){
+      msg.innerHTML=help+'<br>Si te equivocas, ¡el panda se cae al río y vuelve a empezar! Cruza sin caerte para ganar ★★★.';
+      opts.innerHTML='<div><button class="btn go pz-big">¡Empezar! 🐼</button></div>';
+      opts.querySelector('button').onclick=function(){start('p',lv,true)};
+      return;
+    }
+
+    // ----- preguntas -----
+    var words=cur.words.filter(function(w){return w&&w[0]});
+    var sents=[].concat.apply([],cur.sent||[]).filter(function(x){return x&&x.b&&x.b.length});
+    var allW=[].concat.apply([],LESSONS.map(function(l){return l.words}));
+    var deck=[];
+    function draw(src){if(!deck.length)deck=shuffle(src);return deck.pop()}
+    function q(){
+      if(lv===0){
+        var w=draw(words),okD=function(x){return x[0]!==w[0]},os=shuffle(words.filter(okD)).slice(0,2);if(os.length<2)os=os.concat(shuffle(allW.filter(function(x){return okD(x)&&!os.some(function(y){return y[0]===x[0]})})).slice(0,2-os.length));
+        return {say:w[0],cls:'',opts:shuffle([w].concat(os)).map(function(x){return {zh:x[0],py:x[1],ok:x[0]===w[0]}})};
+      }
+      var x=draw(sents),t=stxt(x);
+      if(lv===1){
+        var inL=x.b.filter(function(b){return words.some(function(w){return w[0]===b})});
+        var a=pick1(inL.length?inL:(x.b.filter(function(b){return b.length>1}).length?x.b.filter(function(b){return b.length>1}):x.b));
+        var bad=function(w){return t.indexOf(w[0])<0&&w[0].indexOf(a)<0};
+        var ds=shuffle(words.filter(bad));if(ds.length<2)ds=ds.concat(shuffle(allW.filter(bad)));
+        var seen={};ds=ds.filter(function(w){if(seen[w[0]])return false;seen[w[0]]=1;return true}).slice(0,2);
+        return {say:x.b.join(''),cls:'',opts:shuffle([{zh:a,ok:true}].concat(ds.map(function(w){return {zh:w[0],ok:false}})))};
+      }
+      var others=sents.filter(function(y){return stxt(y)!==t}).map(function(y){
+        return {y:y,n:y.b.filter(function(b){return x.b.indexOf(b)>=0}).length+Math.random()}}).sort(function(p,r){return r.n-p.n}).slice(0,4);
+      var two=shuffle(others).slice(0,2).map(function(o){return {zh:stxt(o.y),ok:false}});
+      return {say:x.b.join(''),cls:'sen',opts:shuffle([{zh:t,ok:true}].concat(two))};
+    }
+
+    var pos=0,falls=0,busy=false,cq=null;
+    var speak=function(){if(cq)say(cq.say)};
+    hear.hidden=false;hear.onclick=speak;
+    var ask=['¿Qué palabra oíste? 👂','¿Qué palabra está en la oración? 👂','¿Qué oración oíste? 👂'][lv];
+    function paint(){
+      pl.forEach(function(e,i){e.className='pz-plank'+(i<pos?' ok':i===pos?' next':'')});
+      cnt.textContent=pos+' / '+STEPS;fl.textContent='💦 '+falls;
+    }
+    function next(){
+      cq=q();busy=false;paint();msg.innerHTML=ask;
+      opts.className='pz-opts '+cq.cls;
+      opts.style.gridTemplateColumns=cq.cls==='sen'?'1fr':'repeat('+cq.opts.length+',1fr)';
+      opts.innerHTML=cq.opts.map(function(o,i){return '<button class="pz-opt" data-i="'+i+'"><span class="zh">'+o.zh+'</span>'+(o.py?'<span class="py">'+o.py+'</span>':'')+'</button>'}).join('');
+      later(speak,350);
+    }
+    opts.onclick=function(e){
+      var b=e.target.closest('.pz-opt');if(!b||busy||!cq)return;busy=true;
+      var o=cq.opts[+b.dataset.i];
+      if(o.ok){
+        b.classList.add('good');pos++;place(pos);panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('hop');paint();
+        if(pos>=STEPS){later(function(){place(STEPS+1);later(win,600)},450)}else later(next,650);
+      }else{
+        b.classList.add('bad');
+        opts.querySelectorAll('.pz-opt').forEach(function(e,i){if(cq.opts[i].ok)e.classList.add('good')});
+        falls++;fl.textContent='💦 '+falls;
+        if(pl[pos])pl[pos].classList.add('broke');
+        panda.classList.remove('hop');void panda.offsetWidth;panda.classList.add('fall');
+        later(function(){var sp=document.createElement('div');sp.className='pz-splash';sp.textContent='💦';sp.style.left=xOf(Math.max(pos,1))+'%';scene.appendChild(sp);later(function(){sp.remove()},1000)},500);
+        msg.innerHTML='¡Splash! 🐼💦 Era <b>'+cq.opts.filter(function(x){return x.ok})[0].zh+'</b>. ¡Vuelve a empezar!';
+        later(function(){say(cq.say)},300);
+        later(function(){pos=0;panda.style.transition='none';panda.classList.remove('fall');place(0);void panda.offsetWidth;panda.style.transition='';next()},2400);
+      }
+    };
+    function win(){
+      panda.classList.add('win');
+      var n=falls===0?3:falls<=2?2:1;
+      award('p',n,lv);celebrate();
+      var lb=root.querySelector('.levels');if(lb){var tmp=document.createElement('div');tmp.innerHTML=barHtml();lb.replaceWith(tmp.firstChild);bindBar()}
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.p[lv]||0)>=2;
+      var hint=n===3?'¡Cruzaste sin caerte!':'Cruza sin caerte para ganar ★★★.';
+      opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;
+      msg.innerHTML='';
+      opts.innerHTML='<div class="result"><div class="stars">'+starsHtml(n)+'</div><p class="msg">'+msgFor(n)+'</p><p>¡El panda llegó al bambú! 🎋 Ganaste <b>'+n+' ★</b> en el nivel '+(lv+1)+' ('+falls+' '+(falls===1?'caída':'caídas')+'). '+hint+'</p>'+
+        '<div class="row" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" data-again>Otra vez</button>'+(nextOpen?'<button class="btn go" data-nx>Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      var a=opts.querySelector('[data-again]');a.onclick=function(){start('p',lv,true)};
+      var nx=opts.querySelector('[data-nx]');if(nx)nx.onclick=function(){start('p',lv+1,true)};
+    }
+    next();
+  }
+  renderGames();
+})();
+</script>
+
+<style>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+.qd,.mcx{max-width:760px;margin:0 auto}
+.qd-ear,.mc-qh{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.qd-err{font-size:14px;opacity:.75}
+.qd-ops{display:grid;gap:10px;margin:8px 0}
+.qd-op{font:inherit;font-size:17px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid rgba(0,0,0,.12);background:var(--surface,#fff);color:inherit;cursor:pointer;min-height:48px}
+.qd-op:hover{border-color:#c0392b}
+.qd-op.good{border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.qd-op.bad{border-color:#c0392b;background:rgba(192,57,43,.12)}
+.qd-fb{min-height:1.4em;text-align:center;font-size:17px}
+.mc-box{background:rgba(255,248,230,.75);border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:14px 18px;margin:8px 0;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mc-title{font-size:24px;font-weight:700;text-align:center;margin:0 0 8px}
+.mc-line{font-size:22px;line-height:1.9;margin:0 0 4px}
+.mc-w{cursor:pointer;border-radius:4px;touch-action:manipulation}
+.mc-w:hover{background:rgba(192,57,43,.12)}
+.mc-help{font-size:14px}
+.mc-q{border:2px solid rgba(192,57,43,.25);border-radius:16px;padding:12px 16px;margin:10px 0;-webkit-user-select:none;user-select:none}
+.mc-qt{font-size:23px;margin:4px 0}
+.mc-boxes{display:flex;gap:6px;margin:4px 0}
+.mc-boxes i{width:34px;height:34px;border:2px dashed rgba(0,0,0,.35);border-radius:6px;display:inline-block}
+.mc-boxes i.on{border-style:solid;border-color:#2e9d57;background:rgba(46,157,87,.12)}
+.mc-form{display:flex;gap:8px;flex-wrap:wrap}
+.mc-in{flex:1;min-width:160px;font-size:22px;padding:10px 12px;border-radius:12px;border:2px solid rgba(0,0,0,.2);-webkit-user-select:text;user-select:text}
+.mc-dif{margin:10px 0;font-size:15px}.mc-dif summary{cursor:pointer;font-weight:600;padding:8px 0}
+.mc-dif li{margin:4px 0}
+.mc-pop{position:fixed;z-index:998;background:var(--surface,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
+.mc-pop .zh{font-size:32px}.mc-pop .py{font-size:18px;color:#c0392b}.mc-pop .es{font-size:16px}.mc-pop small{opacity:.6;font-size:12px}
+</style>
+<script>
+/* ---------- ¿Qué dijo? y Mini cuento ---------- */
+(function(){
+  var NEW={"24": {"qd": [[{"hz": "元宵煮熟了。", "ok": "Los yuanxiao ya están cocidos.", "bad": ["Los yuanxiao todavía están crudos.", "Los yuanxiao ya se enfriaron."]}, {"hz": "我喜欢做菜。", "ok": "Me gusta cocinar.", "bad": ["Me gusta comer.", "No me gusta cocinar."]}, {"hz": "别人都笑我。", "ok": "Los demás se ríen de mí.", "bad": ["Nadie se ríe de mí.", "Yo me río de los demás."]}], [{"hz": "这个方法很容易。", "ok": "Este método es muy fácil.", "bad": ["Este método es muy difícil.", "Este platillo es muy fácil."]}, {"hz": "中国菜很有讲究。", "ok": "La comida china tiene mucho arte.", "bad": ["La comida china es muy sencilla.", "La comida china es muy cara."]}, {"hz": "他把我弄糊涂了。", "ok": "Me dejó confundido.", "bad": ["Me dejó cansado.", "Yo lo dejé confundido."]}, {"hz": "我特地给你做了红烧鱼。", "ok": "Te hice pescado estofado especialmente para ti.", "bad": ["Te compré pescado estofado.", "Por error te hice pescado estofado."]}, {"hz": "请把虾放到锅里。", "ok": "Pon los camarones en la olla, por favor.", "bad": ["Saca los camarones de la olla, por favor.", "Pon el pescado en la olla, por favor."]}], [{"hz": "只要你有时间，我就给你做。", "ok": "Con que tengas tiempo, te cocino.", "bad": ["Solo si yo tengo tiempo, te cocino.", "Aunque no tengas tiempo, te cocino."]}, {"hz": "他把元宵当成了乒乓球。", "ok": "Confundió los yuanxiao con pelotas de ping-pong.", "bad": ["Confundió las pelotas de ping-pong con yuanxiao.", "Coció los yuanxiao con pelotas de ping-pong."]}, {"hz": "后来我学会了煮元宵。", "ok": "Después aprendí a cocer yuanxiao.", "bad": ["Después aprendí a hacer yuanxiao.", "Antes ya sabía cocer yuanxiao."]}, {"hz": "谈不上技术，只是喜欢做。", "ok": "No es para tanto, solo me gusta hacerlo.", "bad": ["Tengo mucha técnica y me gusta hacerlo.", "No me gusta hacerlo, pero tengo técnica."]}, {"hz": "刚到北京的时候，我出过一次洋相。", "ok": "Recién llegada a Pekín, una vez hice el ridículo.", "bad": ["Antes de llegar a Pekín, hice el ridículo varias veces.", "Recién llegada a Pekín, nunca hice el ridículo."]}, {"hz": "元宵是不太容易煮熟的。", "ok": "Los yuanxiao no son tan fáciles de cocer.", "bad": ["Los yuanxiao se cuecen muy fácil.", "Los yuanxiao no son tan fáciles de hacer."]}, {"hz": "我想把做菜的方法教给你。", "ok": "Quiero enseñarte cómo cocinar.", "bad": ["Quiero que me enseñes a cocinar.", "Quiero enseñarte a comer con palillos."]}]], "mc": {"t": [["安娜", "Ānnà", "Ana"], ["的", "de", "de"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"]], "lines": [[["上", "shàng", "pasado (上个月)"], ["个", "ge", "(medida general)"], ["月", "yuè", "mes"], ["，"], ["我", "wǒ", "yo"], ["的", "de", "de"], ["朋友", "péngyou", "amigo(a)"], ["安娜", "Ānnà", "Ana"], ["特地", "tèdì", "expresamente, a propósito"], ["给", "gěi", "dar; para"], ["我", "wǒ", "yo"], ["做", "zuò", "hacer"], ["了", "le", "(ya / cambio)"], ["一", "yí", "uno"], ["顿", "dùn", "(medida para comidas)"], ["中国", "Zhōngguó", "China"], ["饭", "fàn", "comida"], ["。"]], [["她", "tā", "ella"], ["说", "shuō", "decir"], ["她", "tā", "ella"], ["的", "de", "de"], ["技术", "jìshù", "técnica"], ["谈不上", "tánbushàng", "no se puede hablar de"], ["好", "hǎo", "bueno, bien"], ["，"], ["只是", "zhǐshì", "solo"], ["喜欢", "xǐhuan", "gustar"], ["做菜", "zuòcài", "cocinar"], ["。"]], [["她", "tā", "ella"], ["做", "zuò", "hacer"], ["了", "le", "(ya / cambio)"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"], ["，"], ["还", "hái", "además, también"], ["煮", "zhǔ", "cocer, hervir"], ["了", "le", "(ya / cambio)"], ["虾", "xiā", "camarón, langostino"], ["。"]], [["做", "zuò", "hacer"], ["鱼", "yú", "pescado"], ["的", "de", "de"], ["时候", "shíhou", "momento, cuando"], ["，"], ["她", "tā", "ella"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["糖", "táng", "azúcar"], ["当成", "dàngchéng", "confundir con, tomar por"], ["了", "le", "(ya / cambio)"], ["盐", "yán", "sal"], ["，"], ["鱼", "yú", "pescado"], ["变得", "biàn de", "volverse"], ["很", "hěn", "muy"], ["甜", "tián", "dulce"], ["。"]], [["我们", "wǒmen", "nosotros"], ["都", "dōu", "todos"], ["笑", "xiào", "reír(se)"], ["了", "le", "(ya / cambio)"], ["，"], ["她", "tā", "ella"], ["说", "shuō", "decir"], ["自己", "zìjǐ", "uno mismo"], ["又", "yòu", "otra vez"], ["出洋相", "chūyángxiàng", "hacer el ridículo"], ["了", "le", "(ya / cambio)"], ["。"]], [["后来", "hòulái", "después"], ["，"], ["她", "tā", "ella"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["做", "zuò", "hacer"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"], ["的", "de", "de"], ["方法", "fāngfǎ", "método, forma"], ["教给", "jiāogěi", "enseñar a"], ["了", "le", "(ya / cambio)"], ["我", "wǒ", "yo"], ["。"]], [["现在", "xiànzài", "ahora"], ["我", "wǒ", "yo"], ["也", "yě", "también"], ["会", "huì", "saber; poder"], ["做", "zuò", "hacer"], ["，"], ["其实", "qíshí", "en realidad"], ["不", "bú", "no"], ["太", "tài", "muy, demasiado"], ["难", "nán", "difícil"], ["。"]]], "q": [{"tk": [["谁", "shéi", "quién"], ["给", "gěi", "dar; para"], ["我", "wǒ", "yo"], ["做", "zuò", "hacer"], ["了", "le", "(ya / cambio)"], ["中国", "Zhōngguó", "China"], ["饭", "fàn", "comida"], ["？"]], "a": "安娜", "alt": ["我的朋友", "朋友"]}, {"tk": [["安娜", "Ānnà", "Ana"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["给", "gěi", "dar; para"], ["我", "wǒ", "yo"], ["做", "zuò", "hacer"], ["饭", "fàn", "comida"], ["？"]], "a": "上个月", "alt": []}, {"tk": [["安娜", "Ānnà", "Ana"], ["说", "shuō", "decir"], ["她", "tā", "ella"], ["的", "de", "de"], ["技术", "jìshù", "técnica"], ["怎么样", "zěnmeyàng", "cómo"], ["？"]], "a": "谈不上好", "alt": ["不好", "不太好"]}, {"tk": [["安娜", "Ānnà", "Ana"], ["做", "zuò", "hacer"], ["了", "le", "(ya / cambio)"], ["什么", "shénme", "qué"], ["鱼", "yú", "pescado"], ["？"]], "a": "红烧鱼", "alt": []}, {"tk": [["除了", "chúle", "además de"], ["鱼", "yú", "pescado"], ["，"], ["她", "tā", "ella"], ["还", "hái", "además, también"], ["煮", "zhǔ", "cocer, hervir"], ["了", "le", "(ya / cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "虾", "alt": []}, {"tk": [["做", "zuò", "hacer"], ["鱼", "yú", "pescado"], ["的", "de", "de"], ["时候", "shíhou", "momento, cuando"], ["，"], ["她", "tā", "ella"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["糖", "táng", "azúcar"], ["当成", "dàngchéng", "confundir con, tomar por"], ["了", "le", "(ya / cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "盐", "alt": []}, {"tk": [["鱼", "yú", "pescado"], ["变得", "biàn de", "volverse"], ["怎么样", "zěnmeyàng", "cómo"], ["？"]], "a": "很甜", "alt": ["甜"]}, {"tk": [["我们", "wǒmen", "nosotros"], ["都", "dōu", "todos"], ["怎么", "zěnme", "cómo, qué"], ["了", "le", "(ya / cambio)"], ["？"]], "a": "笑了", "alt": ["笑", "都笑了"]}, {"tk": [["安娜", "Ānnà", "Ana"], ["说", "shuō", "decir"], ["自己", "zìjǐ", "uno mismo"], ["又", "yòu", "otra vez"], ["怎么", "zěnme", "cómo, qué"], ["了", "le", "(ya / cambio)"], ["？"]], "a": "出洋相了", "alt": ["出洋相"]}, {"tk": [["后来", "hòulái", "después"], ["安娜", "Ānnà", "Ana"], ["教给", "jiāogěi", "enseñar a"], ["我", "wǒ", "yo"], ["什么", "shénme", "qué"], ["？"]], "a": "方法", "alt": ["做红烧鱼的方法"]}, {"tk": [["现在", "xiànzài", "ahora"], ["我", "wǒ", "yo"], ["会", "huì", "saber; poder"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["？"]], "a": "红烧鱼", "alt": ["做红烧鱼"]}, {"tk": [["做", "zuò", "hacer"], ["红烧鱼", "hóngshāoyú", "pescado estofado en salsa"], ["难", "nán", "difícil"], ["不", "bù", "no"], ["难", "nán", "difícil"], ["？"]], "a": "不太难", "alt": ["不难"]}], "n": [4, 8, 12]}}, "25": {"qd": [[{"hz": "今天下雨了。", "ok": "Hoy llovió.", "bad": ["Hoy hizo calor.", "Hoy no llovió."]}, {"hz": "我妈妈退休了。", "ok": "Mi mamá ya se jubiló.", "bad": ["Mi mamá todavía trabaja.", "Mi papá ya se jubiló."]}, {"hz": "谢谢你的建议。", "ok": "Gracias por tu sugerencia.", "bad": ["Gracias por tu ayuda.", "Gracias por tu regalo."]}], [{"hz": "你能帮我买一张吗？", "ok": "¿Me puedes comprar uno?", "bad": ["¿Te compro uno?", "¿Me puedes prestar uno?"]}, {"hz": "秋天不冷也不热。", "ok": "En otoño no hace ni frío ni calor.", "bad": ["En otoño hace frío y calor.", "En invierno no hace ni frío ni calor."]}, {"hz": "我想去东南亚旅游。", "ok": "Quiero viajar al Sudeste Asiático.", "bad": ["Quiero viajar a Europa.", "Ya viajé al Sudeste Asiático."]}, {"hz": "我把照片寄给她了。", "ok": "Ya le mandé las fotos.", "bad": ["Ella me mandó las fotos.", "Le voy a mandar las fotos."]}, {"hz": "首先你应该来北京。", "ok": "Antes que nada deberías venir a Pekín.", "bad": ["Al final deberías venir a Pekín.", "Antes que nada deberías ir a Shanghái."]}], [{"hz": "有你当导游，我就不用费劲了。", "ok": "Contigo de guía, yo ya no tengo que batallar.", "bad": ["Contigo de guía, me cuesta más trabajo.", "Conmigo de guía, tú no tienes que batallar."]}, {"hz": "只有秋天才是旅游的最好季节。", "ok": "Solo el otoño es la mejor época para viajar.", "bad": ["El otoño es la peor época para viajar.", "Solo en invierno se puede viajar."]}, {"hz": "我要把这张CD寄回西班牙去。", "ok": "Quiero mandar este CD de regreso a España.", "bad": ["Quiero comprar este CD en España.", "Mi mamá me mandó este CD desde España."]}, {"hz": "只有多练习才能说好中文。", "ok": "Solo practicando mucho puedes hablar bien chino.", "bad": ["Aunque no practiques, hablarás bien chino.", "Con practicar un poco ya hablas bien chino."]}, {"hz": "我们陪她游览一下北京。", "ok": "La acompañamos a recorrer Pekín.", "bad": ["Ella nos acompaña a recorrer Pekín.", "La acompañamos al aeropuerto de Pekín."]}, {"hz": "我一定把你的建议告诉她。", "ok": "Sin falta le paso tu sugerencia.", "bad": ["Sin falta te paso su sugerencia.", "Tal vez le pase tu sugerencia."]}, {"hz": "她以前是教历史的。", "ok": "Antes daba clases de historia.", "bad": ["Antes estudiaba historia.", "Antes daba clases de música."]}]], "mc": {"t": [["妈妈", "māma", "mamá"], ["的", "de", "de"], ["旅游", "lǚyóu", "viajar"]], "lines": [[["马丁", "Mǎdīng", "Martín"], ["的", "de", "de"], ["妈妈", "māma", "mamá"], ["以前", "yǐqián", "antes"], ["是", "shì", "ser"], ["历史", "lìshǐ", "historia"], ["老师", "lǎoshī", "maestro(a)"], ["，"], ["现在", "xiànzài", "ahora"], ["退休", "tuìxiū", "jubilarse"], ["了", "le", "(ya / cambio)"], ["。"]], [["她", "tā", "ella"], ["很", "hěn", "muy"], ["喜欢", "xǐhuan", "gustar"], ["音乐", "yīnyuè", "música"], ["，"], ["也", "yě", "también"], ["很", "hěn", "muy"], ["想", "xiǎng", "querer"], ["去", "qù", "ir"], ["旅游", "lǚyóu", "viajar"], ["。"]], [["马丁", "Mǎdīng", "Martín"], ["把", "bǎ", "(pone el objeto antes del verbo)"], ["一", "yì", "uno"], ["张", "zhāng", "(medida para objetos planos)"], ["中国", "Zhōngguó", "China"], ["音乐", "yīnyuè", "música"], ["的", "de", "de"], ["CD", "CD", "CD"], ["寄给", "jìgěi", "mandar a"], ["了", "le", "(ya / cambio)"], ["她", "tā", "ella"], ["。"]], [["她", "tā", "ella"], ["本来", "běnlái", "en un principio"], ["想", "xiǎng", "querer"], ["冬天", "dōngtiān", "invierno"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["，"], ["可是", "kěshì", "pero"], ["马丁", "Mǎdīng", "Martín"], ["说", "shuō", "decir"], ["冬天", "dōngtiān", "invierno"], ["太", "tài", "muy, demasiado"], ["冷", "lěng", "frío"], ["。"]], [["李芳", "Lǐ Fāng", "Li Fang"], ["建议", "jiànyì", "sugerencia"], ["她", "tā", "ella"], ["秋天", "qiūtiān", "otoño"], ["去", "qù", "ir"], ["，"], ["因为", "yīnwèi", "porque"], ["秋天", "qiūtiān", "otoño"], ["不", "bù", "no"], ["冷", "lěng", "frío"], ["也", "yě", "también"], ["不", "bú", "no"], ["热", "rè", "caluroso"], ["。"]], [["今年", "jīnnián", "este año"], ["秋天", "qiūtiān", "otoño"], ["，"], ["她", "tā", "ella"], ["来到", "láidào", "llegar a"], ["了", "le", "(ya / cambio)"], ["北京", "Běijīng", "Pekín"], ["，"], ["李芳", "Lǐ Fāng", "Li Fang"], ["给", "gěi", "dar; para"], ["她", "tā", "ella"], ["当", "dāng", "ser; desempeñar"], ["导游", "dǎoyóu", "guía de turistas"], ["。"]], [["她", "tā", "ella"], ["说", "shuō", "decir"], ["："], ["“"], ["有", "yǒu", "tener"], ["你们", "nǐmen", "ustedes"], ["帮", "bāng", "ayudar"], ["我", "wǒ", "yo"], ["，"], ["旅游", "lǚyóu", "viajar"], ["一点儿", "yìdiǎnr", "un poco"], ["也", "yě", "también"], ["不", "bú", "no"], ["费劲", "fèijìn", "costar trabajo"], ["。"], ["”"]]], "q": [{"tk": [["马丁", "Mǎdīng", "Martín"], ["的", "de", "de"], ["妈妈", "māma", "mamá"], ["以前", "yǐqián", "antes"], ["是", "shì", "ser"], ["做", "zuò", "hacer"], ["什么", "shénme", "qué"], ["的", "de", "de"], ["？"]], "a": "历史老师", "alt": ["老师"]}, {"tk": [["她", "tā", "ella"], ["现在", "xiànzài", "ahora"], ["还", "hái", "además, también"], ["工作", "gōngzuò", "trabajar"], ["吗", "ma", "(pregunta)"], ["？"]], "a": "退休了", "alt": ["不工作了", "她退休了", "不工作"]}, {"tk": [["她", "tā", "ella"], ["很", "hěn", "muy"], ["喜欢", "xǐhuan", "gustar"], ["什么", "shénme", "qué"], ["？"]], "a": "音乐", "alt": ["旅游"]}, {"tk": [["马丁", "Mǎdīng", "Martín"], ["给", "gěi", "dar; para"], ["妈妈", "māma", "mamá"], ["寄", "jì", "enviar (por correo)"], ["了", "le", "(ya / cambio)"], ["什么", "shénme", "qué"], ["？"]], "a": "CD", "alt": ["一张CD", "一张中国音乐的CD"]}, {"tk": [["她", "tā", "ella"], ["本来", "běnlái", "en un principio"], ["想", "xiǎng", "querer"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["去", "qù", "ir"], ["北京", "Běijīng", "Pekín"], ["？"]], "a": "冬天", "alt": []}, {"tk": [["马丁", "Mǎdīng", "Martín"], ["说", "shuō", "decir"], ["冬天", "dōngtiān", "invierno"], ["怎么样", "zěnmeyàng", "cómo"], ["？"]], "a": "太冷", "alt": ["很冷", "冷"]}, {"tk": [["谁", "shéi", "quién"], ["建议", "jiànyì", "sugerencia"], ["她", "tā", "ella"], ["秋天", "qiūtiān", "otoño"], ["去", "qù", "ir"], ["？"]], "a": "李芳", "alt": []}, {"tk": [["秋天", "qiūtiān", "otoño"], ["为什么", "wèishénme", "por qué"], ["好", "hǎo", "bueno, bien"], ["？"]], "a": "不冷也不热", "alt": ["不冷不热"]}, {"tk": [["她", "tā", "ella"], ["什么", "shénme", "qué"], ["时候", "shíhou", "momento, cuando"], ["来到", "láidào", "llegar a"], ["了", "le", "(ya / cambio)"], ["北京", "Běijīng", "Pekín"], ["？"]], "a": "今年秋天", "alt": ["秋天"]}, {"tk": [["谁", "shéi", "quién"], ["给", "gěi", "dar; para"], ["她", "tā", "ella"], ["当", "dāng", "ser; desempeñar"], ["导游", "dǎoyóu", "guía de turistas"], ["？"]], "a": "李芳", "alt": []}, {"tk": [["她", "tā", "ella"], ["觉得", "juéde", "sentir, parecer"], ["旅游", "lǚyóu", "viajar"], ["费劲", "fèijìn", "costar trabajo"], ["吗", "ma", "(pregunta)"], ["？"]], "a": "不费劲", "alt": ["一点儿也不费劲", "不"]}, {"tk": [["马丁", "Mǎdīng", "Martín"], ["的", "de", "de"], ["妈妈", "māma", "mamá"], ["去", "qù", "ir"], ["哪儿", "nǎr", "dónde"], ["旅游", "lǚyóu", "viajar"], ["了", "le", "(ya / cambio)"], ["？"]], "a": "北京", "alt": ["中国"]}], "n": [4, 8, 12]}}};
+  var GW={k:'w',ic:'耳',name:'¿Qué dijo?',d:'Escucha y elige la traducción'};
+  var GX={k:'x',ic:'读',name:'Mini cuento',d:'Lee y contesta en chino'};
+  var has=function(k){var n=cur&&NEW[cur.id];return !!n&&(k!=='w'||!!n.qd)};
+  var psum=function(a){return a.reduce(function(x,y){return x+(y||0)},0)};
+  var e2=function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var _st=st; st=function(id){var s=_st(id);if(!Array.isArray(s.w))s.w=[];if(!Array.isArray(s.x))s.x=[];return s};
+  if(!S.dif)S.dif={};
+  var _aw=award; award=function(k,n,lv){
+    if(k!=='w'&&k!=='x')return _aw.apply(this,arguments);
+    var s=st(cur.id);if(n>(s[k][lv]||0))s[k][lv]=n;save();
+    try{renderHeader();renderTabs();renderIntro()}catch(e){}renderGames()};
+  var btn=function(g,s){return '<button class="game" aria-pressed="'+(game===g.k)+'" data-g="'+g.k+'"><span class="ic">'+g.ic+'</span><span><b>'+g.name+'</b><span class="d">'+g.d+'</span><span class="tot"><span class="s">★</span> '+psum(s[g.k])+' / 9 · 3 niveles</span></span></button>'};
+  var _rg=renderGames; renderGames=function(){
+    _rg.apply(this,arguments);if(!has())return;
+    var s=st(cur.id),box=document.getElementById('games');if(!box)return;
+    var d=box.querySelector('[data-g="d"]');
+    if(has('w')){if(d)d.insertAdjacentHTML('afterend',btn(GW,s));else box.insertAdjacentHTML('beforeend',btn(GW,s));}
+    box.insertAdjacentHTML('beforeend',btn(GX,s));   // el Mini cuento siempre al final
+  };
+  var _start=start; start=function(k,lv,go){
+    if(k!=='w'&&k!=='x')return _start.apply(this,arguments);
+    if(!has(k))return _start.call(this,'t');
+    stopActive();if(typeof RID!=='undefined')RID++;game=k;level=0;renderGames();
+    if(k==='w')gQueDijo(lv);else gCuento(lv,go)};
+  function pickLv(k,lv){var s=st(cur.id),open=function(i){return i===0||(s[k][i-1]||0)>=2};
+    if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s[k][i]||0)<3)break}}
+    if(!open(lv))lv=0;return {lv:lv,open:open,s:s}}
+  function bar(k,lv,open,s,names){return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-'+k+'lv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+names[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s[k][i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+  function starsFor(err){return err===0?3:err<=2?2:1}
+
+  /* ===== ¿Qué dijo? ===== */
+  function gQueDijo(lv0){
+    var P=pickLv('w',lv0),lv=P.lv,items=NEW[cur.id].qd[lv];
+    var names=items.map?['3 frases','5 frases','7 frases']:[];
+    names=NEW[cur.id].qd.map(function(x){return x.length+' frases'});
+    var deck=shuffle(items),i=0,err=0,busy=false,alive=true;
+    cleanup=function(){alive=false;try{speechSynthesis.cancel()}catch(e){}};
+    function draw(){
+      if(!alive)return;
+      if(i>=deck.length)return fin();
+      var it=deck[i],ops=shuffle([{t:it.ok,ok:true}].concat(it.bad.map(function(b){return {t:b,ok:false}})));
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,P.s,names)+
+        '<h3>¿Qué dijo?</h3><p class="sub">Escucha la frase y elige lo que significa. Las otras dos opciones tienen un error muy pequeño: escucha con atención.</p>'+voiceNote()+
+        '<div class="qd-ear"><button class="btn primary qd-say">🔊 Escuchar</button><span class="count">'+(i+1)+' / '+deck.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<div class="qd-ops">'+ops.map(function(o,j){return '<button class="qd-op" data-j="'+j+'">'+e2(o.t)+'</button>'}).join('')+'</div><p class="qd-fb" aria-live="polite"></p></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var sayIt=function(){say(it.hz)};
+      stage.querySelector('.qd-say').onclick=sayIt;setTimeout(function(){if(alive)sayIt()},300);
+      busy=false;
+      stage.querySelector('.qd-ops').onclick=function(e){
+        var b=e.target.closest('.qd-op');if(!b||busy)return;busy=true;
+        var o=ops[+b.dataset.j],fb=stage.querySelector('.qd-fb');
+        stage.querySelectorAll('.qd-op').forEach(function(x,j){if(ops[j].ok)x.classList.add('good')});
+        if(o.ok){fb.innerHTML='✅ ¡Bien! <span class="zh">'+e2(it.hz)+'</span>'}
+        else{err++;b.classList.add('bad');fb.innerHTML='❌ Dijo: <span class="zh">'+e2(it.hz)+'</span> = '+e2(it.ok);say(it.hz)}
+        fb.insertAdjacentHTML('beforeend','<div class="row"><button class="btn go qd-next">Siguiente →</button></div>');
+        stage.querySelector('.qd-next').onclick=function(){i++;draw()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('w',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.w[lv]||0)>=2;
+      stage.innerHTML='<div class="qd">'+bar('w',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Sin errores!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+
+        '<div class="row"><button class="btn" data-wa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-wn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      stage.querySelectorAll('[data-wlv]').forEach(function(b){b.onclick=function(){start('w',+b.dataset.wlv)}});
+      var a=stage.querySelector('[data-wa]');if(a)a.onclick=function(){start('w',lv)};
+      var nx=stage.querySelector('[data-wn]');if(nx)nx.onclick=function(){start('w',lv+1)};
+    }
+    draw();
+  }
+
+  /* ===== Mini cuento ===== */
+  function difList(){var d=S.dif[cur.id]||(S.dif[cur.id]=[]);return d}
+  function tokHtml(tks){return tks.map(function(t){
+    if(t.length===1)return e2(t[0]);
+    return '<span class="mc-w" data-w="'+e2(t[0])+'" data-py="'+e2(t[1])+'" data-es="'+e2(t[2])+'">'+e2(t[0])+'</span>'}).join('')}
+  function clean(s){return String(s).replace(/[\s　，。！？、；：“”‘’（）《》…,.!?;:'"()\-—_]/g,'')}
+  function gCuento(lv0,go){
+    var P=pickLv('x',lv0),lv=P.lv,M=NEW[cur.id].mc,N=M.n[lv];
+    var names=M.n.map(function(n){return n+' preguntas'});
+    var alive=true,pop=null;
+    cleanup=function(){alive=false;document.removeEventListener('copy',noCopy,true);document.removeEventListener('cut',noCopy,true);try{speechSynthesis.cancel()}catch(e){}if(pop)pop.remove()};
+    function noCopy(e){if(stage.contains(e.target)||e.target===document||e.target===document.body){e.preventDefault()}}
+    document.addEventListener('copy',noCopy,true);document.addEventListener('cut',noCopy,true);
+    var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
+    var head='<div class="mc">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
+    var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
+      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+    function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
+    if(!go){
+      stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
+        '<div class="row"><button class="btn go mc-go">Ya lo leí: empezar preguntas ✍️</button></div></div>';
+      bind();stage.querySelector('.mc-go').onclick=function(){start('x',lv,true)};return;
+    }
+    function ask(){
+      if(!alive)return;
+      if(i>=qs.length)return fin();
+      var q=qs[i];tries=0;
+      stage.innerHTML=head+story+'<div class="mc-q"><div class="mc-qh"><span class="count">Pregunta '+(i+1)+' / '+qs.length+'</span><span class="qd-err">Errores: '+err+'</span></div>'+
+        '<p class="zh mc-qt">'+tokHtml(q.tk)+'</p><div class="mc-boxes" aria-hidden="true">'+q.a.split('').map(function(){return '<i></i>'}).join('')+'</div>'+
+        '<p class="sub" style="margin:2px 0 6px">La respuesta lleva '+q.a.length+' carácter'+(q.a.length>1?'es':'')+'.</p>'+
+        '<form class="mc-form" autocomplete="off"><input class="mc-in zh" lang="zh" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Escribe tu respuesta en chino"><button class="btn go" type="submit">Revisar</button></form>'+
+        '<p class="qd-fb" aria-live="polite"></p></div>'+difHtml()+'</div>';
+      bind();
+      var inp=stage.querySelector('.mc-in'),fb=stage.querySelector('.qd-fb');
+      ['paste','drop','dragover'].forEach(function(ev){inp.addEventListener(ev,function(e){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'})});
+      inp.addEventListener('beforeinput',function(e){if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop'||e.inputType==='insertReplacementText'&&e.data&&e.data.length>3){e.preventDefault();fb.innerHTML='🚫 Aquí no se puede pegar. Escríbelo con tu teclado.'}});
+      inp.addEventListener('input',function(){var v=clean(inp.value).length,b=stage.querySelectorAll('.mc-boxes i');b.forEach(function(x,j){x.classList.toggle('on',j<v)})});
+      try{inp.focus({preventScroll:true})}catch(e){}
+      stage.querySelector('.mc-form').onsubmit=function(e){
+        e.preventDefault();var v=clean(inp.value);if(!v)return;
+        if(/[a-zA-Z]/.test(v)){fb.innerHTML='✍️ Escribe con <b>caracteres chinos</b>, no con letras. Activa el teclado chino (pinyin) de tu dispositivo.';return}
+        var okList=[q.a].concat(q.alt||[]).map(clean);
+        if(okList.indexOf(v)>=0){
+          fb.innerHTML='✅ ¡Correcto! <span class="zh">'+e2(q.a)+'</span><div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+          inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};return;
+        }
+        err++;tries++;stage.querySelector('.qd-err').textContent='Errores: '+err;
+        if(tries<2){fb.innerHTML='❌ No es correcto. Lee otra vez el cuento e inténtalo otra vez.';inp.select();return}
+        fb.innerHTML='❌ La respuesta era <span class="zh">'+e2(q.a)+'</span>.<div class="row"><button class="btn go mc-next" type="button">Siguiente →</button></div>';
+        inp.disabled=true;stage.querySelector('.mc-next').onclick=function(){i++;ask()};
+      };
+    }
+    function fin(){
+      var n=starsFor(err);award('x',n,lv);if(n===3)celebrate();
+      var s2=st(cur.id),nextOpen=lv<2&&(s2.x[lv]||0)>=2;
+      stage.innerHTML='<div class="mc">'+bar('x',lv,P.open,s2,names)+'<div class="banner">'+starsHtml(n)+'<br>'+(err===0?'¡Todas bien a la primera!':'Errores: '+err+(n<3?' · Sin errores ganas ★★★':''))+'</div>'+difHtml()+
+        '<div class="row"><button class="btn" data-xa="1">Otra vez</button>'+(nextOpen?'<button class="btn go" data-xn="1">Nivel '+(lv+2)+' →</button>':'')+'</div></div>';
+      bind();
+      var a=stage.querySelector('[data-xa]');if(a)a.onclick=function(){start('x',lv)};
+      var nx=stage.querySelector('[data-xn]');if(nx)nx.onclick=function(){start('x',lv+1)};
+    }
+    function bind(){
+      stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
+      var last={t:0,el:null};
+      stage.querySelectorAll('.mc-w').forEach(function(w){
+        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
+        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+      });
+    }
+    function show(w){
+      if(pop)pop.remove();
+      var hz=w.dataset.w,py=w.dataset.py,es=w.dataset.es,d=difList();
+      if(!d.some(function(x){return x[0]===hz})){d.push([hz,py,es]);save()}
+      pop=document.createElement('div');pop.className='mc-pop';pop.setAttribute('role','dialog');
+      pop.innerHTML='<span class="zh">'+e2(hz)+'</span><span class="py">'+e2(py)+'</span><span class="es">'+e2(es)+'</span><div class="row"><button class="btn mc-ps">🔊</button><button class="btn mc-pc">Cerrar</button></div><small>Guardada en Mis palabras difíciles</small>';
+      document.body.appendChild(pop);
+      var r=w.getBoundingClientRect(),pw=Math.min(260,innerWidth-24);pop.style.width=pw+'px';
+      pop.style.left=Math.max(12,Math.min(innerWidth-pw-12,r.left+r.width/2-pw/2))+'px';
+      pop.style.top=(r.bottom+8+pop.offsetHeight>innerHeight?Math.max(8,r.top-pop.offsetHeight-8):r.bottom+8)+'px';
+      pop.querySelector('.mc-ps').onclick=function(){say(hz)};
+      pop.querySelector('.mc-pc').onclick=function(){pop.remove();pop=null};
+      say(hz);
+      var sm=stage.querySelector('.mc-dif summary');if(sm)sm.textContent='📒 Mis palabras difíciles ('+d.length+')';
+    }
+    ask();
+  }
+})();
+
+</script>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="../aula.js"></script>
@@ -786,7 +1192,7 @@ renderAll();start(cur.dlg?'d':'t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento',y:'¿Qué contestarías?',g:'Corrige el error',u:'Conecta mitades',o:'Escucha y ordena'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
@@ -804,6 +1210,279 @@ renderAll();start(cur.dlg?'d':'t');
     } else if(srv===null && local){ subir(); }
     Aula.mandarPendientes();
   });
+})();
+</script>
+
+<style id="extra-4-games-css">
+/* ===== Estilos modernos 2D para las 4 actividades nuevas ===== */
+.game[data-g="y"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.x-bubble{
+  width:100%;max-width:660px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid var(--line);border-radius:24px;padding:16px 20px;
+  box-shadow:0 6px 0 var(--line);text-align:left;
+}
+.x-bubble .zh{font-family:var(--f-zh);font-size:clamp(26px,4.5vw,36px);font-weight:700;line-height:1.3}
+.x-bubble .py{color:var(--sky);font-weight:800;font-size:15px}
+.x-bubble .es{color:var(--muted);font-weight:700;font-size:14px}
+
+.x-opts{display:grid;gap:12px;width:100%;max-width:660px}
+.x-opt{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(20px,3.6vw,26px);font-weight:700;
+  text-align:left;padding:16px 20px;border-radius:20px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.x-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-opt.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-opt.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-fix-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:680px}
+.x-tok{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:74px;padding:12px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-tok:hover{transform:translateY(-2px);border-color:var(--sky)}
+.x-tok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-tok .zh{font-family:var(--f-zh);font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.x-tok .py{font-size:13px;font-weight:800;color:var(--sky);margin-top:2px}
+.x-tok.err{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-tok.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:720px}
+@media (max-width:600px){.x-conn{grid-template-columns:1fr}}
+.x-col{display:flex;flex-direction:column;gap:10px}
+.x-half{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(18px,3.2vw,23px);font-weight:700;
+  text-align:left;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-half:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sky)}
+.x-half:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-half.sel{border-color:var(--sky-dark);background:var(--sky-soft);box-shadow:0 5px 0 var(--sky-dark);transform:scale(1.02)}
+.x-half.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark);opacity:.9;cursor:default}
+.x-half.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+</style>
+
+<style>.stage.no-py .py{display:none!important}</style>
+
+<script id="extra-4-games-js">
+/* ===== 4 actividades modernas El Chino de Hoy 2 — Lecciones 24 y 25:
+   y = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta mitades (Une oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'y',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
+  ];
+
+  var DATA={"24": {"reply": [{"p": "你做菜的技术怎么样？", "es": "¿Qué tal cocinas?", "opts": ["谈不上技术，只是喜欢做。", "元宵是不太容易煮熟的。", "我把虾放到锅里了。"], "ok": 0, "why": "Preguntan por tu técnica: con modestia se dice 谈不上技术.", "py": "Nǐ zuòcài de jìshù zěnmeyàng?"}, {"p": "你什么时候给我做中国菜？", "es": "¿Cuándo me cocinas comida china?", "opts": ["只要你有时间，我就给你做。", "我把元宵当成乒乓球了。", "雪白雪白的，真好看。"], "ok": 0, "why": "只要…就… responde cuándo: con que tengas tiempo.", "py": "Nǐ shénme shíhou gěi wǒ zuò Zhōngguó cài?"}, {"p": "你怎么出洋相了？", "es": "¿Cómo hiciste el ridículo?", "opts": ["我把元宵当成乒乓球了。", "中国菜很有讲究。", "我特地去看了。"], "ok": 0, "why": "Se explica qué pasó: confundió los yuanxiao con pelotas.", "py": "Nǐ zěnme chūyángxiàng le?"}, {"p": "元宵煮熟了吗？", "es": "¿Ya se cocieron los yuanxiao?", "opts": ["还没有，再煮五分钟。", "我想把方法教给你。", "我喜欢吃红烧鱼。"], "ok": 0, "why": "Preguntan si ya están: todavía no, cinco minutos más.", "py": "Yuánxiāo zhǔshú le ma?"}], "fix": [{"bad": ["我", "放书", "在桌子上"], "err": 1, "fix": "把书放", "full": "我把书放在桌子上。", "why": "Si después del verbo va 在 (dónde queda), se usa 把: 把书放在…", "py": ["wǒ", "fàng shū", "zài zhuōzi shang"]}, {"bad": ["只要", "你", "有时间", "我", "才", "给你做"], "err": 4, "fix": "就", "full": "只要你有时间，我就给你做。", "why": "只要 va con 就; 才 va con 只有.", "py": ["zhǐyào", "nǐ", "yǒu shíjiān", "wǒ", "cái", "gěi nǐ zuò"]}, {"bad": ["我", "特地", "地", "给你", "做了", "红烧鱼"], "err": 2, "fix": "(quitar)", "full": "我特地给你做了红烧鱼。", "why": "特地 ya funciona solo antes del verbo; no lleva 地.", "py": ["wǒ", "tèdì", "de", "gěi nǐ", "zuò le", "hóngshāoyú"]}, {"bad": ["元宵", "还", "没", "煮熟", "了"], "err": 4, "fix": "(quitar)", "full": "元宵还没煮熟。", "why": "Con 没 (todavía no) no se pone 了.", "py": ["yuánxiāo", "hái", "méi", "zhǔshú", "le"]}], "match": [["只要你有时间，", "我就给你做红烧鱼。", "Con que tengas tiempo, te hago pescado estofado."], ["雪白雪白的元宵", "跟乒乓球一样。", "Los yuanxiao blanquísimos son igualitos a pelotas de ping-pong."], ["请把虾", "放到锅里。", "Pon los camarones en la olla, por favor."], ["他把元宵当成了乒乓球，", "真是出洋相了。", "Confundió los yuanxiao con pelotas; de veras hizo el ridículo."]]}, "25": {"reply": [{"p": "你能帮我买一张CD吗？", "es": "¿Me puedes comprar un CD?", "opts": ["可以，我明天帮你买。", "北京秋天不冷也不热。", "她已经退休了。"], "ok": 0, "why": "Te piden un favor: se acepta y se dice cuándo.", "py": "Nǐ néng bāng wǒ mǎi yì zhāng CD ma?"}, {"p": "什么季节去北京旅游最好？", "es": "¿En qué estación es mejor viajar a Pekín?", "opts": ["只有秋天才是最好的季节。", "我把照片寄给她了。", "有你当导游，我就不费劲了。"], "ok": 0, "why": "Preguntan la estación: 只有秋天才是…", "py": "Shénme jìjié qù Běijīng lǚyóu zuì hǎo?"}, {"p": "你妈妈还工作吗？", "es": "¿Tu mamá todavía trabaja?", "opts": ["不工作了，她已经退休了。", "她很喜欢中国音乐。", "首先应该来中国。"], "ok": 0, "why": "Si ya no trabaja: 退休了.", "py": "Nǐ māma hái gōngzuò ma?"}, {"p": "到北京以后，我们首先去哪儿？", "es": "Al llegar a Pekín, ¿a dónde vamos primero?", "opts": ["首先去长城，然后去故宫。", "我想冬天去。", "今天下雨了。"], "ok": 0, "why": "首先…然后… ordena los lugares.", "py": "Dào Běijīng yǐhòu, wǒmen shǒuxiān qù nǎr?"}], "fix": [{"bad": ["只有", "秋天", "就", "是", "最好的", "季节"], "err": 2, "fix": "才", "full": "只有秋天才是最好的季节。", "why": "只有 va con 才 (única condición).", "py": ["zhǐyǒu", "qiūtiān", "jiù", "shì", "zuì hǎo de", "jìjié"]}, {"bad": ["我", "寄照片", "给她", "了"], "err": 1, "fix": "把照片寄", "full": "我把照片寄给她了。", "why": "Si después del verbo va 给 + persona, se usa 把: 把照片寄给她.", "py": ["wǒ", "jì zhàopiān", "gěi tā", "le"]}, {"bad": ["北京", "秋天", "不冷", "也", "热"], "err": 4, "fix": "不热", "full": "北京秋天不冷也不热。", "why": "«Ni… ni…» es 不…也不…", "py": ["Běijīng", "qiūtiān", "bù lěng", "yě", "rè"]}, {"bad": ["有你", "当导游", "我", "就", "很费劲"], "err": 4, "fix": "不用费劲", "full": "有你当导游，我就不用费劲了。", "why": "Con un guía ya no cuesta trabajo: 不用费劲.", "py": ["yǒu nǐ", "dāng dǎoyóu", "wǒ", "jiù", "hěn fèijìn"]}], "match": [["你放的音乐", "真好听。", "La música que pusiste suena muy bonita."], ["我要把这张CD", "寄回西班牙去。", "Quiero mandar este CD de regreso a España."], ["北京只有秋天", "才是旅游的最好季节。", "En Pekín solo el otoño es la mejor época para viajar."], ["有你当导游，", "我就不用费劲了。", "Contigo de guía, ya no tengo que batallar."]]}};
+
+  /* Asegurar que la clase no-py se aplique en Arma la frase, Completa el hueco, ¿Cuál va? y extras */
+  var NO_PY_SET=new Set(['a','z','q','w','y','o']);
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['y','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    return s;
+  };
+
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var box=document.getElementById('games');
+    if(!box || !DATA[cur.id]) return;
+    var s=st(cur.id);
+    EXTRA_GAMES.forEach(function(eg){
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===eg.k)+'" data-g="'+eg.k+'">'+
+        '<span class="ic">'+eg.ic+'</span>'+
+        '<span><b>'+eg.name+'</b><span class="d">'+eg.d+'</span>'+
+        '<span class="st">'+starsHtml(s[eg.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+
+  var _start=start;
+  start=function(k,lv,go){
+    if(stage) stage.classList.toggle('no-py', NO_PY_SET.has(k));
+    if(k==='y'||k==='g'||k==='u'||k==='o'){
+      if(!DATA[cur.id]) return _start.call(this,'t');
+      stopActive(); if(typeof RID!=='undefined') RID++;
+      game=k; level=0; renderGames();
+      if(k==='y') gReply();
+      else if(k==='g') gFix();
+      else if(k==='u') gConnect();
+      else if(k==='o') gBlindOrder();
+      return;
+    }
+    return _start.apply(this,arguments);
+  };
+
+  function gReply(){
+    var items=shuffle(DATA[cur.id].reply.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], opts=shuffle(it.opts.map(function(txt,i){return {txt:txt, ok:i===it.ok};})), done=false;
+      stage.innerHTML=
+        '<h3>¿Qué contestarías?</h3>'+
+        '<p class="sub" style="margin:0">Escucha lo que te dicen y elige la mejor respuesta.</p>'+
+        '<div class="x-bubble">'+
+          '<button class="btn" id="rSay" style="padding:8px 12px;min-height:44px" aria-label="Escuchar">'+SPK+'</button>'+
+          '<div><div class="zh">'+esc(it.p)+'</div><div class="es">'+esc(it.es)+'</div></div>'+
+        '</div>'+
+        '<div class="x-opts">'+opts.map(function(o,i){return '<button class="x-opt" data-i="'+i+'">'+esc(o.txt)+'</button>';}).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      $('#rSay').onclick=function(){say(it.p);};
+      setTimeout(function(){say(it.p);},250);
+      stage.querySelectorAll('.x-opt').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var o=opts[+b.dataset.i];
+          if(o.ok){ ok++; b.classList.add('ok'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-opt').forEach(function(x,i){if(opts[i].ok) x.classList.add('ok');}); }
+          say(it.opts[it.ok]);
+          $('#fb').className='feedback '+(o.ok?'ok':'no');
+          $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('y', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gFix(){
+    var items=shuffle(DATA[cur.id].fix.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], done=false;
+      stage.innerHTML=
+        '<h3>Corrige el error</h3>'+
+        '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
+        '<div class="x-fix-row">'+it.bad.map(function(w,i){
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span></button>';
+        }).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      stage.querySelectorAll('.x-tok').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var idx=+b.dataset.i, right=(idx===it.err);
+          if(right){ ok++; b.classList.add('err'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-tok')[it.err].classList.add('err'); }
+          $('#fb').className='feedback '+(right?'ok':'no');
+          $('#fb').innerHTML=(right?'¡Bien visto! ':'El error era <span class="zh">'+esc(it.bad[it.err])+'</span>. ')+
+            'Correcta: <span class="zh">'+esc(it.full)+'</span><br><small style="color:var(--muted)">'+esc(it.why)+'</small>';
+          say(it.full);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('g', ok/items.length, 'Atrapaste '+ok+' de '+items.length+' errores.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gConnect(){
+    var pairs=DATA[cur.id].match.slice();
+    var leftOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[0], es:p[2]};}));
+    var rightOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[1]};}));
+    var selL=null, done=new Set(), errs=0;
+    function draw(){
+      stage.innerHTML=
+        '<h3>Conecta las dos mitades</h3>'+
+        '<p class="sub" style="margin:0">Toca primero una mitad izquierda y luego su pareja de la derecha.</p>'+
+        '<div class="x-conn">'+
+          '<div class="x-col">'+leftOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':selL===x.i?' sel':'');
+            return '<button class="'+cls+'" data-l="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+(done.has(x.i)?'<small style="display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);margin-top:2px">'+esc(x.es)+'</small>':'')+'</button>';
+          }).join('')+'</div>'+
+          '<div class="x-col">'+rightOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':'');
+            return '<button class="'+cls+'" data-r="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+'</button>';
+          }).join('')+'</div>'+
+        '</div>'+
+        '<div class="row"><span class="count">Parejas: '+done.size+' / '+pairs.length+'</span><span class="count">Errores: '+errs+'</span></div>';
+      stage.querySelectorAll('[data-l]').forEach(function(b){
+        b.onclick=function(){ var id=+b.dataset.l; if(done.has(id)) return; selL=(selL===id?null:id); say(pairs[id][0]); draw(); };
+      });
+      stage.querySelectorAll('[data-r]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.r; if(done.has(id)) return;
+          if(selL===null){ say(pairs[id][1]); return; }
+          if(selL===id){
+            done.add(id); selL=null; say(pairs[id][0]+pairs[id][1]); celebrate();
+            if(done.size===pairs.length) setTimeout(function(){ finishOne('u', Math.max(0.5, (pairs.length-errs)/pairs.length), 'Conectaste todas con '+errs+' '+(errs===1?'error':'errores')+'.'); }, 600);
+            else draw();
+          } else { errs++; b.classList.add('no'); setTimeout(function(){ b.classList.remove('no'); draw(); }, 450); }
+        };
+      });
+    }
+    draw();
+  }
+
+  function gBlindOrder(){
+    var allS=(cur.sent||[]).reduce(function(a,b){return a.concat(b);},[]);
+    var rounds=shuffle(allS).slice(0,5), r=0, firstOk=0;
+    function draw(){
+      var s=rounds[r], target=s.b.join(''), accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i};});
+      do{ pool=shuffle(pool); } while(pool.length>1 && accept.indexOf(pool.map(function(x){return x.t;}).join(''))>=0);
+      var ans=[], tries=0, solved=false, shown=s.show||(target+(s.p||''));
+      stage.innerHTML=
+        '<h3>Escucha y ordena</h3>'+
+        '<p class="sub" style="margin:0">Escucha la frase <b>sin ver el español</b> y arma el orden correcto.</p>'+
+        '<button class="play" id="bPlay" aria-label="Escuchar frase" style="width:92px;height:92px">'+SPK+'</button>'+
+        '<div class="answer" id="ans"></div><div class="pool" id="pool"></div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span></button>';}
+      function paint(){
+        $('#ans').innerHTML=ans.map(blk).join(''); $('#pool').innerHTML=pool.map(blk).join('');
+        $('#chk').disabled=solved||pool.length>0;
+        $('#ans').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=ans.find(function(y){return y.i===k;}); ans=ans.filter(function(y){return y!==x;}); pool.push(x); paint(); }; });
+        $('#pool').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=pool.find(function(y){return y.i===k;}); pool=pool.filter(function(y){return y!==x;}); ans.push(x); say(x.t); paint(); }; });
+      }
+      $('#bPlay').onclick=function(){say(target);}; setTimeout(function(){say(target);},300);
+      $('#chk').onclick=function(){
+        var got=ans.map(function(x){return x.t;}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true; if(tries===0) firstOk++;
+          $('#ans').classList.add('ok'); $('#fb').className='feedback ok';
+          $('#fb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><small style="color:var(--muted)">'+esc(s.es)+'</small>';
+          say(got); celebrate(); paint();
+          $('#ctl').innerHTML='<button class="btn go" id="go">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<rounds.length) draw(); else finishOne('o', firstOk/rounds.length, firstOk+' de '+rounds.length+' frases al primer intento.'); };
+        } else {
+          tries++; $('#ans').classList.remove('no'); void $('#ans').offsetWidth; $('#ans').classList.add('no');
+          $('#fb').className='feedback no';
+          $('#fb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span>':'Escucha de nuevo y cambia el orden.';
+          say(target);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  renderAll();
 })();
 </script>
 </body></html>
