@@ -1501,7 +1501,7 @@ renderAll();start('t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento',y:'¿Qué contestarías?',g:'Corrige el error',u:'Conecta mitades',o:'Escucha y ordena'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
@@ -1879,7 +1879,7 @@ body{
    o = Escucha y ordena (Arma la frase a ciegas) ===== */
 (function(){
   var EXTRA_GAMES=[
-    {k:'w',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'y',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
     {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
     {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
     {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
@@ -1929,11 +1929,11 @@ body{
   };
 
   /* Asegurar que la clase no-py se aplique en Arma la frase, Completa el hueco, ¿Cuál va? y extras */
-  var NO_PY_SET=new Set(['a','z','q','w','o']);
+  var NO_PY_SET=new Set(['a','z','q','w','y','o']);
   var _st=st;
   st=function(id){
     var s=_st(id);
-    ['w','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    ['y','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
     return s;
   };
 
@@ -1956,11 +1956,11 @@ body{
   var _start=start;
   start=function(k,lv,go){
     if(stage) stage.classList.toggle('no-py', NO_PY_SET.has(k));
-    if(k==='w'||k==='g'||k==='u'||k==='o'){
+    if(k==='y'||k==='g'||k==='u'||k==='o'){
       if(!DATA[cur.id]) return _start.call(this,'t');
       stopActive(); if(typeof RID!=='undefined') RID++;
       game=k; level=0; renderGames();
-      if(k==='w') gReply();
+      if(k==='y') gReply();
       else if(k==='g') gFix();
       else if(k==='u') gConnect();
       else if(k==='o') gBlindOrder();
@@ -1996,7 +1996,7 @@ body{
           $('#fb').className='feedback '+(o.ok?'ok':'no');
           $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
           $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
-          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('w', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('y', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
         };
       });
     }
