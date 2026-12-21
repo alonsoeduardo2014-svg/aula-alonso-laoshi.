@@ -877,7 +877,8 @@ renderAll();start('t');
     var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};
     if(lv==null){lv=0;for(var i=0;i<3;i++){if(!open(i))break;lv=i;if((s.p[i]||0)<3)break}}
     if(!open(lv))lv=0;
-    var bar='<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>';
+    function barHtml(){var s=st(cur.id),open=function(i){return i===0||(s.p[i-1]||0)>=2};return '<div class="levels">'+[0,1,2].map(function(i){return '<button class="lv" data-plv="'+i+'" aria-pressed="'+(i===lv)+'" '+(open(i)?'':'disabled')+'><b>Nivel '+(i+1)+'</b><span class="d" style="display:block;font-size:12px">'+LVN[i]+'</span>'+(open(i)?'<span class="st">'+starsHtml(s.p[i]||0)+'</span>':'<span class="lock">Bloqueado</span>')+'</button>'}).join('')+'</div>'}
+    var bar=barHtml();
     var planks='';for(var j=0;j<STEPS;j++)planks+='<div class="pz-plank"></div>';
     stage.innerHTML='<div class="pz">'+bar+
       '<div class="pz-scene"><div class="pz-water"></div><div class="pz-bank l"></div><div class="pz-bank r"></div><div class="pz-bamboo">🎋</div>'+
@@ -888,7 +889,8 @@ renderAll();start('t');
     var root=stage.querySelector('.pz'),panda=root.querySelector('.pz-panda'),pl=root.querySelectorAll('.pz-plank'),
         msg=root.querySelector('.pz-msg'),opts=root.querySelector('.pz-opts'),hear=root.querySelector('.pz-hear'),
         cnt=root.querySelector('.pz-count'),fl=root.querySelector('.pz-falls'),scene=root.querySelector('.pz-scene');
-    root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}});
+    function bindBar(){root.querySelectorAll('[data-plv]').forEach(function(b){b.onclick=function(){start('p',+b.dataset.plv)}})}
+    bindBar();
     var T=[],alive=true;
     cleanup=function(){alive=false;T.forEach(clearTimeout);try{speechSynthesis.cancel()}catch(e){}};
     var later=function(f,ms){T.push(setTimeout(function(){if(alive)f()},ms))};
@@ -896,7 +898,7 @@ renderAll();start('t');
     var place=function(p){panda.style.left='clamp(22px, '+xOf(p)+'%, calc(100% - 22px))'};
     place(0);
 
-    var help=['Escucha la palabra y toca la tabla correcta.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
+    var help=['Escucha la palabra y elige la correcta en los botones de abajo.','Escucha la oración y toca la palabra que <b>sí</b> está en ella.','Escucha la oración y toca la oración que oíste.'][lv];
     if(!go){
       msg.innerHTML=help+'<br>Si te equivocas, ¡el panda se cae al río y vuelve a empezar! Cruza sin caerte para ganar ★★★.';
       opts.innerHTML='<div><button class="btn go pz-big">¡Empezar! 🐼</button></div>';
@@ -912,8 +914,8 @@ renderAll();start('t');
     function draw(src){if(!deck.length)deck=shuffle(src);return deck.pop()}
     function q(){
       if(lv===0){
-        var w=draw(words),o=shuffle(words.filter(function(x){return x[0]!==w[0]}))[0]||pick1(allW.filter(function(x){return x[0]!==w[0]}));
-        return {say:w[0],cls:'',opts:shuffle([w,o]).map(function(x){return {zh:x[0],py:x[1],ok:x[0]===w[0]}})};
+        var w=draw(words),okD=function(x){return x[0]!==w[0]},os=shuffle(words.filter(okD)).slice(0,2);if(os.length<2)os=os.concat(shuffle(allW.filter(function(x){return okD(x)&&!os.some(function(y){return y[0]===x[0]})})).slice(0,2-os.length));
+        return {say:w[0],cls:'',opts:shuffle([w].concat(os)).map(function(x){return {zh:x[0],py:x[1],ok:x[0]===w[0]}})};
       }
       var x=draw(sents),t=stxt(x);
       if(lv===1){
@@ -967,6 +969,7 @@ renderAll();start('t');
       panda.classList.add('win');
       var n=falls===0?3:falls<=2?2:1;
       award('p',n,lv);celebrate();
+      var lb=root.querySelector('.levels');if(lb){var tmp=document.createElement('div');tmp.innerHTML=barHtml();lb.replaceWith(tmp.firstChild);bindBar()}
       var s2=st(cur.id),nextOpen=lv<2&&(s2.p[lv]||0)>=2;
       var hint=n===3?'¡Cruzaste sin caerte!':'Cruza sin caerte para ganar ★★★.';
       opts.className='pz-opts';opts.style.gridTemplateColumns='1fr';hear.hidden=true;
@@ -1188,7 +1191,7 @@ renderAll();start('t');
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento',y:'¿Qué contestarías?',g:'Corrige el error',u:'Conecta mitades',o:'Escucha y ordena'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
@@ -1206,6 +1209,279 @@ renderAll();start('t');
     } else if(srv===null && local){ subir(); }
     Aula.mandarPendientes();
   });
+})();
+</script>
+
+<style id="extra-4-games-css">
+/* ===== Estilos modernos 2D para las 4 actividades nuevas ===== */
+.game[data-g="y"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.x-bubble{
+  width:100%;max-width:660px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid var(--line);border-radius:24px;padding:16px 20px;
+  box-shadow:0 6px 0 var(--line);text-align:left;
+}
+.x-bubble .zh{font-family:var(--f-zh);font-size:clamp(26px,4.5vw,36px);font-weight:700;line-height:1.3}
+.x-bubble .py{color:var(--sky);font-weight:800;font-size:15px}
+.x-bubble .es{color:var(--muted);font-weight:700;font-size:14px}
+
+.x-opts{display:grid;gap:12px;width:100%;max-width:660px}
+.x-opt{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(20px,3.6vw,26px);font-weight:700;
+  text-align:left;padding:16px 20px;border-radius:20px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.x-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-opt.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-opt.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-fix-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:680px}
+.x-tok{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:74px;padding:12px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-tok:hover{transform:translateY(-2px);border-color:var(--sky)}
+.x-tok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-tok .zh{font-family:var(--f-zh);font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.x-tok .py{font-size:13px;font-weight:800;color:var(--sky);margin-top:2px}
+.x-tok.err{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-tok.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:720px}
+@media (max-width:600px){.x-conn{grid-template-columns:1fr}}
+.x-col{display:flex;flex-direction:column;gap:10px}
+.x-half{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(18px,3.2vw,23px);font-weight:700;
+  text-align:left;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-half:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sky)}
+.x-half:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-half.sel{border-color:var(--sky-dark);background:var(--sky-soft);box-shadow:0 5px 0 var(--sky-dark);transform:scale(1.02)}
+.x-half.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark);opacity:.9;cursor:default}
+.x-half.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+</style>
+
+<style>.stage.no-py .py{display:none!important}</style>
+
+<script id="extra-4-games-js">
+/* ===== 4 actividades modernas HSK 3 (3.0) — Lecciones 1 a 3:
+   y = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta mitades (Une oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'y',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
+  ];
+
+  var DATA={"1": {"reply": [{"p": "你的行李箱是什么样的？", "py": "Nǐ de xínglixiāng shì shénme yàng de?", "es": "¿Cómo es tu maleta?", "opts": ["是一个黑色的箱子。", "他身高有一米八。", "我去机场接他们。"], "ok": 0, "why": "Preguntan cómo es (什么样的): se describe la maleta."}, {"p": "他们哪天到北京？", "py": "Tāmen nǎ tiān dào Běijīng?", "es": "¿Qué día llegan a Pekín?", "opts": ["下个星期到。", "他们看上去有点儿像。", "在服务台。"], "ok": 0, "why": "哪天 pregunta el día."}, {"p": "我的行李是不是丢了？", "py": "Wǒ de xíngli shì bu shì diū le?", "es": "¿Se habrá perdido mi equipaje?", "opts": ["别着急，我们去服务台问问吧。", "他比同乐高。", "我还以为是同乐呢。"], "ok": 0, "why": "Ante un problema se tranquiliza con 别着急 y se propone una solución."}, {"p": "你看那个高个子的人是李文吗？", "py": "Nǐ kàn nàge gāo gèzi de rén shì Lǐ Wén ma?", "es": "Mira, ¿ese alto es Li Wen?", "opts": ["对，那个人就是李文！", "我好像在哪儿看到过这个箱子。", "箱子里有不少重要的东西。"], "ok": 0, "why": "Pregunta con 吗: se confirma con 对."}], "fix": [{"bad": ["我", "好像", "在", "什么", "看到过", "这个", "箱子"], "py": ["wǒ", "hǎoxiàng", "zài", "shénme", "kàndàoguo", "zhège", "xiāngzi"], "err": 3, "fix": "哪儿", "full": "我好像在哪儿看到过这个箱子。", "why": "«En algún lugar» se dice con 哪儿, no con 什么."}, {"bad": ["你", "吃点儿", "谁", "再走吧"], "py": ["nǐ", "chī diǎnr", "shéi", "zài zǒu ba"], "err": 2, "fix": "什么", "full": "你吃点儿什么再走吧。", "why": "«Algo» se dice con 什么; 谁 es «alguien»."}, {"bad": ["她", "看起来", "比", "照片上", "很", "年轻"], "py": ["tā", "kàn qǐlai", "bǐ", "zhàopiàn shang", "hěn", "niánqīng"], "err": 4, "fix": "(quitar)", "full": "她看起来比照片上年轻。", "why": "Con 比 no se pone 很 antes del adjetivo."}, {"bad": ["我", "还", "以为", "是", "同乐", "吗"], "py": ["wǒ", "hái", "yǐwéi", "shì", "Tónglè", "ma"], "err": 5, "fix": "呢", "full": "我还以为是同乐呢。", "why": "以为…呢 dice lo que uno creía (y no era así); no es pregunta, no lleva 吗."}], "match": [["他们看上去", "有点儿像。", "Se ve que se parecen un poco."], ["箱子上面写着", "我的名字和电话号码。", "La maleta tiene escrito mi nombre y mi teléfono."], ["别着急，", "我们去服务台问问吧。", "No te preocupes, preguntemos en el mostrador."], ["我好像在哪儿", "看到过这个箱子。", "Creo que vi esa maleta en algún lado."]]}, "2": {"reply": [{"p": "你们喝什么饮料？", "py": "Nǐmen hē shénme yǐnliào?", "es": "¿Qué van a tomar?", "opts": ["我想喝绿茶。", "我马上去拿。", "这里的菜又便宜又好吃。"], "ok": 0, "why": "Preguntan qué bebida quieren."}, {"p": "你们想吃点儿什么？", "py": "Nǐmen xiǎng chī diǎnr shénme?", "es": "¿Qué quieren comer?", "opts": ["我都可以，你们点吧。", "那真是太方便了！", "请慢用。"], "ok": 0, "why": "Si no importa, se dice 我都可以."}, {"p": "他们家还能送外卖？", "py": "Tāmen jiā hái néng sòng wàimài?", "es": "¿También llevan a domicilio?", "opts": ["对，想吃什么就点什么。", "我又饿又渴。", "再给我们拿一双筷子。"], "ok": 0, "why": "Se confirma con 对 y se explica."}, {"p": "这些菜你喜欢吗？", "py": "Zhèxiē cài nǐ xǐhuan ma?", "es": "¿Te gustan estos platillos?", "opts": ["哪个菜都好吃。", "我马上去拿。", "不用拿菜单。"], "ok": 0, "why": "哪个…都 = todos: todos están ricos."}], "fix": [{"bad": ["我", "现在", "又", "饿", "也", "渴"], "py": ["wǒ", "xiànzài", "yòu", "è", "yě", "kě"], "err": 4, "fix": "又", "full": "我现在又饿又渴。", "why": "La estructura es 又…又…: las dos veces 又."}, {"bad": ["哪个", "菜", "很", "好吃"], "py": ["nǎge", "cài", "hěn", "hǎochī"], "err": 2, "fix": "都", "full": "哪个菜都好吃。", "why": "哪个 + 都 = todos, cualquiera."}, {"bad": ["你们", "想", "吃", "什么", "就", "点", "哪个"], "py": ["nǐmen", "xiǎng", "chī", "shénme", "jiù", "diǎn", "nǎge"], "err": 6, "fix": "什么", "full": "你们想吃什么就点什么。", "why": "Se repite la misma palabra de pregunta: 什么…就…什么."}, {"bad": ["你", "看看", "上次", "还", "吃点儿", "什么"], "py": ["nǐ", "kànkan", "shàng cì", "hái", "chī diǎnr", "shénme"], "err": 2, "fix": "下次", "full": "你看看下次还吃点儿什么。", "why": "下次 = la próxima vez; 上次 = la vez pasada."}], "match": [["这里的饭菜", "又便宜又好吃。", "Aquí la comida es barata y rica."], ["服务员，", "再给我们拿一双筷子。", "Joven, tráiganos otro par de palillos."], ["你觉得哪个好看", "就买哪个。", "Compra el que te parezca más bonito."], ["好久没喝中国茶，", "也好久没吃饺子了。", "Hace mucho que no tomo té chino ni como jiaozi."]]}, "3": {"reply": [{"p": "你觉得这个小区怎么样？", "py": "Nǐ juéde zhège xiǎoqū zěnmeyàng?", "es": "¿Qué te parece este fraccionamiento?", "opts": ["环境挺好的，离地铁站还不远。", "我下午要去医院。", "冰箱不能用。"], "ok": 0, "why": "Preguntan la opinión: se contesta con 挺…的."}, {"p": "咱们什么时候去银行？", "py": "Zánmen shénme shíhou qù yínháng?", "es": "¿Cuándo vamos al banco?", "opts": ["今天下午？", "我不喜欢住一层。", "卫生间没打扫好。"], "ok": 0, "why": "什么时候 pregunta cuándo."}, {"p": "洗衣机也坏了吗？", "py": "Xǐyījī yě huài le ma?", "es": "¿La lavadora también se descompuso?", "opts": ["没坏，但是还不能洗衣服。", "我这几天忙坏了。", "咱们换一个房子吧。"], "ok": 0, "why": "Aquí 坏了 = descompuesto; se contesta 没坏."}, {"p": "中国银行远吗？", "py": "Zhōngguó Yínháng yuǎn ma?", "es": "¿El Banco de China queda lejos?", "opts": ["很近，走路几分钟就能到。", "我很晚才能回来。", "这个月花了不少钱。"], "ok": 0, "why": "就 indica que se llega rápido."}], "fix": [{"bad": ["这个", "小区", "挺", "好", "了"], "py": ["zhège", "xiǎoqū", "tǐng", "hǎo", "le"], "err": 4, "fix": "的", "full": "这个小区挺好的。", "why": "La estructura es 挺 + adj. + 的."}, {"bad": ["我", "很", "晚", "就", "能", "回来"], "py": ["wǒ", "hěn", "wǎn", "jiù", "néng", "huílai"], "err": 3, "fix": "才", "full": "我很晚才能回来。", "why": "Si es tarde o difícil se usa 才, no 就."}, {"bad": ["走路", "几", "分钟", "才", "能", "到"], "py": ["zǒu lù", "jǐ", "fēnzhōng", "cái", "néng", "dào"], "err": 3, "fix": "就", "full": "走路几分钟就能到。", "why": "Si es rápido o cerca se usa 就."}, {"bad": ["我", "这", "几", "天", "忙", "好", "了"], "py": ["wǒ", "zhè", "jǐ", "tiān", "máng", "hǎo", "le"], "err": 5, "fix": "坏", "full": "我这几天忙坏了。", "why": "adj. + 坏了 = muchísimo."}], "match": [["小雪的初中离家有点儿远，", "咱们换一个近点儿的房子吧。", "La secundaria queda lejos; cambiémonos a una casa más cerca."], ["冰箱是新买的，", "我来看看。", "El refri es nuevo, déjame ver."], ["咱们办张信用卡吧，", "花的钱可以慢慢还。", "Saquemos una tarjeta para pagar poco a poco."], ["我今天早上来的时候，", "灯还开着。", "Cuando llegué hoy en la mañana, la luz seguía prendida."]]}};
+
+  /* Asegurar que la clase no-py se aplique en Arma la frase, Completa el hueco, ¿Cuál va? y extras */
+  var NO_PY_SET=new Set(['a','z','q','w','y','o']);
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['y','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    return s;
+  };
+
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var box=document.getElementById('games');
+    if(!box || !DATA[cur.id]) return;
+    var s=st(cur.id);
+    EXTRA_GAMES.forEach(function(eg){
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===eg.k)+'" data-g="'+eg.k+'">'+
+        '<span class="ic">'+eg.ic+'</span>'+
+        '<span><b>'+eg.name+'</b><span class="d">'+eg.d+'</span>'+
+        '<span class="st">'+starsHtml(s[eg.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+
+  var _start=start;
+  start=function(k,lv,go){
+    if(stage) stage.classList.toggle('no-py', NO_PY_SET.has(k));
+    if(k==='y'||k==='g'||k==='u'||k==='o'){
+      if(!DATA[cur.id]) return _start.call(this,'t');
+      stopActive(); if(typeof RID!=='undefined') RID++;
+      game=k; level=0; renderGames();
+      if(k==='y') gReply();
+      else if(k==='g') gFix();
+      else if(k==='u') gConnect();
+      else if(k==='o') gBlindOrder();
+      return;
+    }
+    return _start.apply(this,arguments);
+  };
+
+  function gReply(){
+    var items=shuffle(DATA[cur.id].reply.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], opts=shuffle(it.opts.map(function(txt,i){return {txt:txt, ok:i===it.ok};})), done=false;
+      stage.innerHTML=
+        '<h3>¿Qué contestarías?</h3>'+
+        '<p class="sub" style="margin:0">Escucha lo que te dicen y elige la mejor respuesta.</p>'+
+        '<div class="x-bubble">'+
+          '<button class="btn" id="rSay" style="padding:8px 12px;min-height:44px" aria-label="Escuchar">'+SPK+'</button>'+
+          '<div><div class="zh">'+esc(it.p)+'</div><div class="es">'+esc(it.es)+'</div></div>'+
+        '</div>'+
+        '<div class="x-opts">'+opts.map(function(o,i){return '<button class="x-opt" data-i="'+i+'">'+esc(o.txt)+'</button>';}).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      $('#rSay').onclick=function(){say(it.p);};
+      setTimeout(function(){say(it.p);},250);
+      stage.querySelectorAll('.x-opt').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var o=opts[+b.dataset.i];
+          if(o.ok){ ok++; b.classList.add('ok'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-opt').forEach(function(x,i){if(opts[i].ok) x.classList.add('ok');}); }
+          say(it.opts[it.ok]);
+          $('#fb').className='feedback '+(o.ok?'ok':'no');
+          $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('y', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gFix(){
+    var items=shuffle(DATA[cur.id].fix.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], done=false;
+      stage.innerHTML=
+        '<h3>Corrige el error</h3>'+
+        '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
+        '<div class="x-fix-row">'+it.bad.map(function(w,i){
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span></button>';
+        }).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      stage.querySelectorAll('.x-tok').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var idx=+b.dataset.i, right=(idx===it.err);
+          if(right){ ok++; b.classList.add('err'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-tok')[it.err].classList.add('err'); }
+          $('#fb').className='feedback '+(right?'ok':'no');
+          $('#fb').innerHTML=(right?'¡Bien visto! ':'El error era <span class="zh">'+esc(it.bad[it.err])+'</span>. ')+
+            'Correcta: <span class="zh">'+esc(it.full)+'</span><br><small style="color:var(--muted)">'+esc(it.why)+'</small>';
+          say(it.full);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('g', ok/items.length, 'Atrapaste '+ok+' de '+items.length+' errores.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gConnect(){
+    var pairs=DATA[cur.id].match.slice();
+    var leftOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[0], es:p[2]};}));
+    var rightOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[1]};}));
+    var selL=null, done=new Set(), errs=0;
+    function draw(){
+      stage.innerHTML=
+        '<h3>Conecta las dos mitades</h3>'+
+        '<p class="sub" style="margin:0">Toca primero una mitad izquierda y luego su pareja de la derecha.</p>'+
+        '<div class="x-conn">'+
+          '<div class="x-col">'+leftOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':selL===x.i?' sel':'');
+            return '<button class="'+cls+'" data-l="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+(done.has(x.i)?'<small style="display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);margin-top:2px">'+esc(x.es)+'</small>':'')+'</button>';
+          }).join('')+'</div>'+
+          '<div class="x-col">'+rightOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':'');
+            return '<button class="'+cls+'" data-r="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+'</button>';
+          }).join('')+'</div>'+
+        '</div>'+
+        '<div class="row"><span class="count">Parejas: '+done.size+' / '+pairs.length+'</span><span class="count">Errores: '+errs+'</span></div>';
+      stage.querySelectorAll('[data-l]').forEach(function(b){
+        b.onclick=function(){ var id=+b.dataset.l; if(done.has(id)) return; selL=(selL===id?null:id); say(pairs[id][0]); draw(); };
+      });
+      stage.querySelectorAll('[data-r]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.r; if(done.has(id)) return;
+          if(selL===null){ say(pairs[id][1]); return; }
+          if(selL===id){
+            done.add(id); selL=null; say(pairs[id][0]+pairs[id][1]); celebrate();
+            if(done.size===pairs.length) setTimeout(function(){ finishOne('u', Math.max(0.5, (pairs.length-errs)/pairs.length), 'Conectaste todas con '+errs+' '+(errs===1?'error':'errores')+'.'); }, 600);
+            else draw();
+          } else { errs++; b.classList.add('no'); setTimeout(function(){ b.classList.remove('no'); draw(); }, 450); }
+        };
+      });
+    }
+    draw();
+  }
+
+  function gBlindOrder(){
+    var allS=(cur.sent||[]).reduce(function(a,b){return a.concat(b);},[]);
+    var rounds=shuffle(allS).slice(0,5), r=0, firstOk=0;
+    function draw(){
+      var s=rounds[r], target=s.b.join(''), accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i};});
+      do{ pool=shuffle(pool); } while(pool.length>1 && accept.indexOf(pool.map(function(x){return x.t;}).join(''))>=0);
+      var ans=[], tries=0, solved=false, shown=s.show||(target+(s.p||''));
+      stage.innerHTML=
+        '<h3>Escucha y ordena</h3>'+
+        '<p class="sub" style="margin:0">Escucha la frase <b>sin ver el español</b> y arma el orden correcto.</p>'+
+        '<button class="play" id="bPlay" aria-label="Escuchar frase" style="width:92px;height:92px">'+SPK+'</button>'+
+        '<div class="answer" id="ans"></div><div class="pool" id="pool"></div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span></button>';}
+      function paint(){
+        $('#ans').innerHTML=ans.map(blk).join(''); $('#pool').innerHTML=pool.map(blk).join('');
+        $('#chk').disabled=solved||pool.length>0;
+        $('#ans').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=ans.find(function(y){return y.i===k;}); ans=ans.filter(function(y){return y!==x;}); pool.push(x); paint(); }; });
+        $('#pool').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=pool.find(function(y){return y.i===k;}); pool=pool.filter(function(y){return y!==x;}); ans.push(x); say(x.t); paint(); }; });
+      }
+      $('#bPlay').onclick=function(){say(target);}; setTimeout(function(){say(target);},300);
+      $('#chk').onclick=function(){
+        var got=ans.map(function(x){return x.t;}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true; if(tries===0) firstOk++;
+          $('#ans').classList.add('ok'); $('#fb').className='feedback ok';
+          $('#fb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><small style="color:var(--muted)">'+esc(s.es)+'</small>';
+          say(got); celebrate(); paint();
+          $('#ctl').innerHTML='<button class="btn go" id="go">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<rounds.length) draw(); else finishOne('o', firstOk/rounds.length, firstOk+' de '+rounds.length+' frases al primer intento.'); };
+        } else {
+          tries++; $('#ans').classList.remove('no'); void $('#ans').offsetWidth; $('#ans').classList.add('no');
+          $('#fb').className='feedback no';
+          $('#fb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span>':'Escucha de nuevo y cambia el orden.';
+          say(target);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  renderAll();
 })();
 </script>
 </body></html>
