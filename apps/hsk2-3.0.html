@@ -259,7 +259,7 @@ const EXTRA2={};
 const DICT={};[...REVIEW,...LESSONS.flatMap(l=>l.words)].forEach(w=>{DICT[w[0]]=w[1]});Object.assign(DICT,EXTRA2,EXTRA);
 const pyOf=t=>DICT[t]||[...t].map(c=>DICT[c]||'').join(' ');
 
-const GAMES=[{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Palabras parecidas'}];
+const GAMES=[{k:'t',ic:'卡',name:'Tarjetas',d:'Mira, voltea y escucha'},{k:'m',ic:'对',name:'Memorama',d:'Une carácter y significado'},{k:'r',ic:'三',name:'Triángulo',d:'Carácter → pinyin → significado'},{k:'e',ic:'听',name:'Escucha y elige',d:'¿Qué palabra oíste?'},{k:'a',ic:'句',name:'Arma la frase',d:'Ordena los bloques'},{k:'c',ic:'快',name:'Contra reloj',d:'Une parejas lo más rápido'},{k:'l',ic:'雨',name:'Lluvia de caracteres',d:'Atrápalo antes del suelo'},{k:'z',ic:'空',name:'Completa el hueco',d:'Como la lectura del examen'},{k:'q',ic:'辨',name:'¿Cuál va?',d:'Palabras parecidas'}];
 
 const prevWords=l=>{const p=LESSONS.slice(0,LESSONS.indexOf(l)).flatMap(x=>x.words);return p.length?p:REVIEW};
 const eLevelCount=l=>Math.ceil(l.words.length/8);
@@ -692,7 +692,46 @@ function finishOne(k,ratio,detail){
   <div class="row"><button class="btn primary" data-again>Jugar otra vez</button><button class="btn" data-next>Siguiente juego →</button></div></div>`;
 }
 
-const RUN={t:gTarjetas,m:gMemorama,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
+let RID=0;
+/* ---------- triángulo: carácter → pinyin → significado ---------- */
+function gTriangulo(){
+  const base=shuffle(cur.words).slice(0,10);let list=base.slice(),r=0,ok=0,review=false;const fails=[];
+  const all=cur.words.concat(REVIEW);
+  function others(w,f){const out=[];for(const x of shuffle(cur.words).concat(shuffle(REVIEW))){if(out.length>=2)break;
+    if(x[0]===w[0]||norm(x[f])===norm(w[f])||out.some(o=>norm(o[f])===norm(x[f])))continue;out.push(x)}return out}
+  function draw(){
+    if(r>=list.length){
+      if(!review&&fails.length){review=true;list=list.concat(fails);}
+      else return finishOne('r',ok/base.length,`${ok} de ${base.length} perfectas (pinyin y significado al primer intento).`);
+    }
+    const w=list[r];let step=0,perfect=true;const myId=RID;
+    function paint(){
+      const f=step===0?1:2,opts=shuffle([w,...others(w,f)]);let done=false;
+      stage.innerHTML=`<h3>Triángulo</h3><p class="sub" style="margin:0">${step===0?'¿Cómo se lee? Toca 🔊 para escuchar cada pinyin.':'Ahora: ¿qué significa?'} Ganas el punto si aciertas los dos.</p>${voiceNote()}
+      ${review&&r>=base.length?'<span class="note">Repaso de las que fallaste</span>':''}
+      <div class="steps"><span class="ok">汉字</span><span class="${step===0?'on':'ok'}">pinyin</span><span class="${step===1?'on':''}">significado</span></div>
+      <div class="bigzh">${w[0]}</div>${step===1?`<div class="row" style="margin-top:-8px"><b style="color:var(--sky);font-size:22px">${w[1]}</b><button class="btn" id="sp" aria-label="Escuchar">${SPK}</button></div>`:''}
+      <div class="opts one">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${f===1?`<span class="spk" data-s="${i}" role="button" aria-label="Escuchar">${SPK}</span>`:''}<span>${esc(o[f])}</span></button>`).join('')}</div>
+      <div class="row"><span class="count">${Math.min(r+1,list.length)} / ${list.length}</span><span class="count">Perfectas: ${ok}</span></div><div class="row" id="nx"></div>`;
+      if($('#sp'))$('#sp').onclick=()=>say(w[0]);
+      stage.querySelectorAll('[data-s]').forEach(b=>b.onclick=e=>{e.stopPropagation();say(opts[+b.dataset.s][0])});
+      stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+        if(done)return;done=true;const o=opts[+b.dataset.i],right=o===w;
+        stage.querySelectorAll('.opt').forEach((x,i)=>{if(opts[i]===w)x.classList.add('ok')});
+        if(!right){b.classList.add('no');perfect=false}
+        say(w[0]);
+        setTimeout(()=>{if(myId!==RID)return;if(step===0){step=1;paint();return}
+          if(perfect){if(r<base.length)ok++;celebrate()}else if(r<base.length)fails.push(w);
+          r++;draw()},right?750:1500);
+      });
+    }
+    paint();
+  }
+  draw();
+}
+
+const RUN={t:gTarjetas,m:gMemorama,r:gTriangulo,e:gEscucha,a:gArma,c:gReloj,l:gLluvia,z:gHueco,q:gCual};
+{const _s0=start;start=function(){RID++;return _s0.apply(this,arguments)};}
 function start(k,lv){stopActive();game=k;level=(k==='e'||k==='a')?(lv??defaultLevel(k)):0;renderGames();RUN[k]()}
 
 /* ---------- eventos ---------- */
@@ -1083,6 +1122,279 @@ renderAll();start('t');
 })();
 
 </script>
+<style id="extra-4-games-css">
+/* ===== Estilos modernos 2D para las 4 actividades nuevas ===== */
+.game[data-g="y"] .ic{background:#E0E7FF;color:#3730A3}
+.game[data-g="g"] .ic{background:#FEE2E2;color:#B91C1C}
+.game[data-g="u"] .ic{background:#D1FAE5;color:#047857}
+.game[data-g="o"] .ic{background:#FEF3C7;color:#B45309}
+
+.x-bubble{
+  width:100%;max-width:660px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(160deg,var(--surface),var(--surface2));
+  border:3px solid var(--line);border-radius:24px;padding:16px 20px;
+  box-shadow:0 6px 0 var(--line);text-align:left;
+}
+.x-bubble .zh{font-family:var(--f-zh);font-size:clamp(26px,4.5vw,36px);font-weight:700;line-height:1.3}
+.x-bubble .py{color:var(--sky);font-weight:800;font-size:15px}
+.x-bubble .es{color:var(--muted);font-weight:700;font-size:14px}
+
+.x-opts{display:grid;gap:12px;width:100%;max-width:660px}
+.x-opt{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(20px,3.6vw,26px);font-weight:700;
+  text-align:left;padding:16px 20px;border-radius:20px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-opt:hover{transform:translateY(-2px);border-color:var(--sky);box-shadow:0 7px 0 var(--sky-soft)}
+.x-opt:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-opt.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-opt.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-fix-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:680px}
+.x-tok{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:74px;padding:12px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-tok:hover{transform:translateY(-2px);border-color:var(--sky)}
+.x-tok:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-tok .zh{font-family:var(--f-zh);font-size:clamp(24px,4.5vw,34px);font-weight:700;line-height:1.2}
+.x-tok .py{font-size:13px;font-weight:800;color:var(--sky);margin-top:2px}
+.x-tok.err{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 5px 0 var(--jade-dark)}
+.x-tok.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+
+.x-conn{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:720px}
+@media (max-width:600px){.x-conn{grid-template-columns:1fr}}
+.x-col{display:flex;flex-direction:column;gap:10px}
+.x-half{
+  font:inherit;font-family:var(--f-zh);font-size:clamp(18px,3.2vw,23px);font-weight:700;
+  text-align:left;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:var(--surface);color:var(--ink);
+  box-shadow:0 5px 0 var(--line);cursor:pointer;
+  transition:transform .12s,border-color .15s,box-shadow .12s;
+}
+.x-half:hover:not(:disabled){transform:translateY(-2px);border-color:var(--sky)}
+.x-half:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.x-half.sel{border-color:var(--sky-dark);background:var(--sky-soft);box-shadow:0 5px 0 var(--sky-dark);transform:scale(1.02)}
+.x-half.ok{border-color:var(--jade-dark);background:var(--jade-soft);box-shadow:0 4px 0 var(--jade-dark);opacity:.9;cursor:default}
+.x-half.no{border-color:var(--red-dark);background:var(--red-soft);box-shadow:0 5px 0 var(--red-dark);animation:shake .4s}
+</style>
+
+<style>.stage.no-py .py{display:none!important}</style>
+
+<script id="extra-4-games-js">
+/* ===== 4 actividades modernas HSK 2 (3.0) — Lecciones 1 a 5:
+   y = ¿Qué contestarías? (Reacción en diálogo)
+   g = Corrige el error (Caza-errores de gramática)
+   u = Conecta mitades (Une oraciones compuestas)
+   o = Escucha y ordena (Arma la frase a ciegas) ===== */
+(function(){
+  var EXTRA_GAMES=[
+    {k:'y',ic:'答',name:'¿Qué contestarías?',d:'Reacción en diálogo'},
+    {k:'g',ic:'改',name:'Corrige el error',d:'Caza-errores de gramática'},
+    {k:'u',ic:'连',name:'Conecta mitades',d:'Une oraciones compuestas'},
+    {k:'o',ic:'盲',name:'Escucha y ordena',d:'Arma la frase a ciegas'}
+  ];
+
+  var DATA={"1": {"reply": [{"p": "请问，您是王一飞老师的姐姐吗？", "py": "qǐng wèn ， nín shì wáng yī fēi lǎo shī de jiě jiě ma ？", "es": "Disculpe, ¿usted es la hermana de la maestra Wang Yifei?", "opts": ["是的，你们就是她的学生吧？", "不客气。", "我已经到北京了。"], "ok": 0, "why": "Te preguntan si es ella: contesta 是的 y sigue la plática."}, {"p": "谢谢您。", "py": "xiè xiè nín 。", "es": "Gracias.", "opts": ["不客气。", "好，再见！", "我是今天早上到的。"], "ok": 0, "why": "A 谢谢 se contesta 不客气."}, {"p": "你们是第一次来北京吗？", "py": "nǐ men shì dì yī cì lái běi jīng ma ？", "es": "¿Es la primera vez que vienen a Pekín?", "opts": ["是的，我们都是第一次来。", "我这几天都不忙。", "他还在学校呢。"], "ok": 0, "why": "Te preguntan si es la primera vez: contesta con 第一次."}, {"p": "你是什么时候到的？", "py": "nǐ shì shén me shí hòu dào de ？", "es": "¿Cuándo llegaste?", "opts": ["我是今天早上到的。", "我们是来旅游的。", "好的，那我给他打个电话。"], "ok": 0, "why": "Con 是…的 preguntan cuándo: contesta 是 + tiempo + 的."}], "fix": [{"bad": ["我们", "是", "来", "旅游", "了"], "py": ["wǒ men", "shì", "lái", "lǚ yóu", "le"], "err": 4, "fix": "的", "full": "我们是来旅游的。", "why": "是…的 termina con 的, no con 了."}, {"bad": ["我", "是", "今天早上", "到", "吗"], "py": ["wǒ", "shì", "jīn tiān zǎo shàng", "dào", "ma"], "err": 4, "fix": "的", "full": "我是今天早上到的。", "why": "Para decir cuándo pasó algo se usa 是…的."}, {"bad": ["我", "这几天", "都", "没", "忙"], "py": ["wǒ", "zhè jǐ tiān", "dōu", "méi", "máng"], "err": 3, "fix": "不", "full": "我这几天都不忙。", "why": "Para un estado (no una acción pasada) se usa 不."}, {"bad": ["我", "已经", "到", "北京", "呢"], "py": ["wǒ", "yǐ jīng", "dào", "běi jīng", "ne"], "err": 4, "fix": "了", "full": "我已经到北京了。", "why": "Con 已经 la frase termina con 了."}], "match": [["一飞给我打电话了，", "让我来接你们。", "Yifei me llamó y me pidió que viniera por ustedes."], ["我这几天都不忙，", "你们有事就找我。", "Estos días no estoy ocupada; si necesitan algo, búsquenme."], ["你有事可以叫李文帮忙，", "他还在学校呢。", "Puedes pedirle ayuda a Li Wen; todavía está en la escuela."], ["我们的中文不太好，", "有时不太懂她的意思。", "Nuestro chino no es muy bueno; a veces no entendemos lo que dice."]]}, "2": {"reply": [{"p": "这儿好打车吗？", "py": "zhè ér hǎo dǎ chē ma ？", "es": "¿Es fácil conseguir taxi aquí?", "opts": ["好打车。", "有，但车站有点儿远。", "我也想来这儿学习。"], "ok": 0, "why": "Te preguntan si es fácil: 好打车."}, {"p": "你是怎么知道的？", "py": "nǐ shì zěn me zhī dào de ？", "es": "¿Cómo lo supiste?", "opts": ["是网上说的。", "那边就有一间教室。", "还是打车去吧。"], "ok": 0, "why": "Con 怎么…的 te preguntan cómo lo supiste."}, {"p": "那你想不想去看个电影？", "py": "nà nǐ xiǎng bù xiǎng qù kàn gè diàn yǐng ？", "es": "¿Entonces quieres ir a ver una película?", "opts": ["还是别看电影了。", "电影院还不小。", "学校里人真多啊！"], "ok": 0, "why": "想不想 pide sí o no; 还是别… es «mejor no»."}, {"p": "学校里人真多啊！", "py": "xué xiào lǐ rén zhēn duō a ！", "es": "¡Cuánta gente hay en la escuela!", "opts": ["是啊，北京大学有四万多名学生呢！", "有，但车站有点儿远。", "好，没问题。"], "ok": 0, "why": "Se responde 是啊 y se da el dato."}], "fix": [{"bad": ["这两个苹果", "五", "多", "块", "钱"], "py": ["zhè liǎng gè píng guǒ", "wǔ", "duō", "kuài", "qián"], "err": 2, "fix": "五块多钱", "full": "这两个苹果五块多钱。", "why": "Si el número no termina en cero, 多 va después de 块."}, {"bad": ["我们", "还是", "打车", "去", "吗"], "py": ["wǒ men", "hái shì", "dǎ chē", "qù", "ma"], "err": 4, "fix": "吧", "full": "我们还是打车去吧。", "why": "还是…吧 da una sugerencia."}, {"bad": ["还是", "不", "看", "电影", "了"], "py": ["hái shì", "bù", "kàn", "diàn yǐng", "le"], "err": 1, "fix": "别", "full": "还是别看电影了。", "why": "Para «mejor no» se usa 别."}, {"bad": ["教室", "里", "有", "二十", "个", "多", "学生"], "py": ["jiào shì", "lǐ", "yǒu", "èr shí", "gè", "duō", "xué shēng"], "err": 5, "fix": "二十多个", "full": "教室里有二十多个学生。", "why": "Con números redondos (20), 多 va antes de 个."}], "match": [["这儿有到北京大学的公交车，", "但车站有点儿远。", "Hay autobús a la Universidad de Pekín, pero la parada está algo lejos."], ["北京大学有四万多名学生，", "还有三千多名外国学生。", "Tiene más de 40 000 alumnos y más de 3 000 extranjeros."], ["他们卖的电影票也很便宜，", "有的还不到二十块钱。", "Los boletos son baratos; algunos cuestan menos de 20 yuanes."], ["我们有时间", "还想再过来看个电影。", "Cuando tengamos tiempo queremos volver a ver una película."]]}, "3": {"reply": [{"p": "今天回来这么晚啊！", "py": "jīn tiān huí lái zhè me wǎn a ！", "es": "¡Hoy regresaste muy tarde!", "opts": ["工作太多了，下班的时候没做完。", "我还没想好呢。", "好的。"], "ok": 0, "why": "Te dicen que llegaste tarde: explicas por qué."}, {"p": "我们找个时间去旅游，怎么样？", "py": "wǒ men zhǎo gè shí jiān qù lǚ yóu ， zěn me yàng ？", "es": "¿Y si buscamos un tiempo para irnos de viaje?", "opts": ["好啊，我也很想一起出去玩。", "就在桌子上，你自己拿。", "我想休息一下。"], "ok": 0, "why": "怎么样 al final pide tu opinión."}, {"p": "你想去哪儿？", "py": "nǐ xiǎng qù nǎ ér ？", "es": "¿A dónde quieres ir?", "opts": ["我还没想好呢。", "吃个苹果吧。", "工作太多了。"], "ok": 0, "why": "哪儿 pregunta por un lugar; todavía no lo decides."}, {"p": "为什么想去西安？", "py": "wèi shén me xiǎng qù xī ān ？", "es": "¿Por qué quieres ir a Xi'an?", "opts": ["我看了看网上的介绍，这个时候去西安很不错！", "我去洗洗手。", "菜都做好了。"], "ok": 0, "why": "为什么 pide una razón."}], "fix": [{"bad": ["工作", "太多了", "下班的时候", "不", "做完"], "py": ["gōng zuò", "tài duō le", "xià bān de shí hòu", "bù", "zuò wán"], "err": 3, "fix": "没", "full": "工作太多了，下班的时候没做完。", "why": "Para decir que no terminaste se usa 没 + verbo + 完."}, {"bad": ["菜", "都", "做", "好", "吗"], "py": ["cài", "dōu", "zuò", "hǎo", "ma"], "err": 4, "fix": "了", "full": "菜都做好了。", "why": "Acción terminada: verbo + 好 + 了."}, {"bad": ["我", "还", "没", "想好", "了"], "py": ["wǒ", "hái", "méi", "xiǎng hǎo", "le"], "err": 4, "fix": "呢", "full": "我还没想好呢。", "why": "Con 还没… la frase termina con 呢, no con 了."}, {"bad": ["医院", "就来电话了", "让", "他", "回来", "上班"], "py": ["yī yuàn", "jiù lái diàn huà le", "ràng", "tā", "huí lái", "shàng bān"], "err": 4, "fix": "回去", "full": "医院就来电话了，让他回去上班。", "why": "回去 = regresar allá, lejos de donde estás."}], "match": [["今天回来这么晚啊！", "工作太多了。", "¡Llegaste muy tarde! — Tenía mucho trabajo."], ["吃个苹果吧，", "我都洗好了。", "Cómete una manzana, ya las lavé."], ["那你再想一想，", "你想好了，我来买票。", "Piénsalo otro poco; cuando decidas, compro los boletos."], ["我觉得他这个月每天都很累，", "真想让他休息休息。", "Este mes ha estado muy cansado; quiero que descanse."]]}, "4": {"reply": [{"p": "妈妈，我们来过这家商场吗？", "py": "mā mā ， wǒ men lái guò zhè jiā shāng chǎng ma ？", "es": "Mamá, ¿ya habíamos venido a este centro comercial?", "opts": ["没来过，这是新开的。", "绿色的吧。", "我想买条裤子。"], "ok": 0, "why": "Con 过 preguntan si ya lo hiciste antes."}, {"p": "你想买点儿什么？", "py": "nǐ xiǎng mǎi diǎn ér shén me ？", "es": "¿Qué quieres comprar?", "opts": ["我想买条裤子。", "没问题。", "因为我喜欢白色啊！"], "ok": 0, "why": "Te preguntan qué quieres comprar."}, {"p": "为什么还买白色的？", "py": "wèi shén me hái mǎi bái sè de ？", "es": "¿Por qué otra vez blanco?", "opts": ["因为我喜欢白色啊！", "我们进去看看吧。", "这么多漂亮的书包！"], "ok": 0, "why": "为什么 se contesta con 因为."}, {"p": "红色的、绿色的、黑色的，你想买哪个？", "py": "hóng sè de 、 lǜ sè de 、 hēi sè de ， nǐ xiǎng mǎi nǎ ge ？", "es": "Roja, verde, negra… ¿cuál quieres?", "opts": ["绿色的吧。", "没来过。", "好啊！"], "ok": 0, "why": "哪个 te pide elegir uno."}], "fix": [{"bad": ["我", "没", "穿", "了", "红色的"], "py": ["wǒ", "méi", "chuān", "le", "hóng sè de"], "err": 3, "fix": "过", "full": "我没穿过红色的。", "why": "Experiencia: 没 + verbo + 过."}, {"bad": ["因为", "是", "新开的", "但是", "这几天东西很便宜"], "py": ["yīn wèi", "shì", "xīn kāi de", "dàn shì", "zhè jǐ tiān dōng xī hěn pián yi"], "err": 3, "fix": "所以", "full": "因为是新开的，所以这几天东西很便宜。", "why": "因为… va con 所以…"}, {"bad": ["我", "想", "买", "个", "裤子"], "py": ["wǒ", "xiǎng", "mǎi", "gè", "kù zi"], "err": 3, "fix": "条", "full": "我想买条裤子。", "why": "Para pantalones se usa el clasificador 条."}, {"bad": ["我", "也", "觉得", "绿色的", "很", "更", "好看"], "py": ["wǒ", "yě", "jué de", "lǜ sè de", "hěn", "gèng", "hǎo kàn"], "err": 4, "fix": "(quitar)", "full": "我也觉得绿色的更好看。", "why": "Con 更 no se usa 很."}], "match": [["因为是新开的，", "所以这几天东西很便宜。", "Como es nuevo, estos días las cosas están baratas."], ["我觉得这条白色的不太好看，", "你试试那条红色的吧。", "Ese blanco no se ve tan bien; pruébate el rojo."], ["好，那边卖书包，", "我们过去看看吧。", "Allá venden mochilas, vamos a ver."], ["就是因为没穿过，", "所以要试试啊！", "Justo porque nunca te lo has puesto, hay que probarlo."]]}, "5": {"reply": [{"p": "家月，快下来吧，别晚了。", "py": "jiā yuè ， kuài xià lái ba ， bié wǎn le 。", "es": "Jiayue, baja rápido, no lleguemos tarde.", "opts": ["还有时间，你上来吧。", "这是送你们的礼物。", "奶茶也很好喝。"], "ok": 0, "why": "Te piden bajar; contestas que todavía hay tiempo."}, {"p": "这是送你们的礼物。", "py": "zhè shì sòng nǐ men de lǐ wù 。", "es": "Esto es un regalo para ustedes.", "opts": ["你们太客气了！", "我一会儿就下去。", "在哪儿买的？"], "ok": 0, "why": "Al recibir un regalo se dice 你们太客气了."}, {"p": "奶茶是您自己做的吗？", "py": "nǎi chá shì nín zì jǐ zuò de ma ？", "es": "¿Usted hizo el té con leche?", "opts": ["不是，奶茶是爷爷买的。", "快进来！", "都12点了。"], "ok": 0, "why": "Te preguntan quién lo hizo: 是…的 o quién lo compró."}, {"p": "在哪儿买的？", "py": "zài nǎ ér mǎi de ？", "es": "¿Dónde lo compró?", "opts": ["就在前边的商场。", "爷爷买的。", "是我自己做的。"], "ok": 0, "why": "在哪儿 pregunta el lugar, no la persona."}], "fix": [{"bad": ["我", "不", "上来", "了", "就在下面等你"], "py": ["wǒ", "bù", "shàng lái", "le", "jiù zài xià miàn děng nǐ"], "err": 2, "fix": "上去", "full": "我不上去了，就在下面等你。", "why": "Quien está abajo dice 上去 (ir hacia arriba, lejos de él)."}, {"bad": ["那", "我", "一会儿", "就", "上去"], "py": ["nà", "wǒ", "yī huì er", "jiù", "shàng qù"], "err": 4, "fix": "下去", "full": "那我一会儿就下去。", "why": "Desde arriba se dice 下去."}, {"bad": ["奶茶", "是", "爷爷", "买", "了"], "py": ["nǎi chá", "shì", "yé yé", "mǎi", "le"], "err": 4, "fix": "的", "full": "奶茶是爷爷买的。", "why": "Para decir quién lo hizo: 是…的."}, {"bad": ["我", "还", "没", "喝", "了", "这么好喝的奶茶"], "py": ["wǒ", "hái", "méi", "hē", "le", "zhè me hǎo hē de nǎi chá"], "err": 4, "fix": "过", "full": "我还没喝过这么好喝的奶茶。", "why": "Experiencia: 没 + verbo + 过."}], "match": [["第一次去中国朋友家，", "别晚了。", "Es la primera vez que vamos a casa de amigos chinos, no lleguemos tarde."], ["我不上去了，", "就在下面等你。", "No subo, te espero abajo."], ["都是我自己做的，", "你们多吃点儿。", "Todo lo hice yo, coman mucho."], ["因为吃了太多东西，", "我们吃完饭是走回酒店的。", "Como comimos mucho, regresamos caminando al hotel."]]}};
+
+  /* Asegurar que la clase no-py se aplique en Arma la frase, Completa el hueco, ¿Cuál va? y extras */
+  var NO_PY_SET=new Set(['a','z','q','w','y','o']);
+  var _st=st;
+  st=function(id){
+    var s=_st(id);
+    ['y','g','u','o'].forEach(function(k){ if(typeof s[k]!=='number') s[k]=0; });
+    return s;
+  };
+
+  var _rg=renderGames;
+  renderGames=function(){
+    _rg.apply(this,arguments);
+    var box=document.getElementById('games');
+    if(!box || !DATA[cur.id]) return;
+    var s=st(cur.id);
+    EXTRA_GAMES.forEach(function(eg){
+      box.insertAdjacentHTML('beforeend',
+        '<button class="game" aria-pressed="'+(game===eg.k)+'" data-g="'+eg.k+'">'+
+        '<span class="ic">'+eg.ic+'</span>'+
+        '<span><b>'+eg.name+'</b><span class="d">'+eg.d+'</span>'+
+        '<span class="st">'+starsHtml(s[eg.k]||0)+'</span></span></button>'
+      );
+    });
+  };
+
+  var _start=start;
+  start=function(k,lv,go){
+    if(stage) stage.classList.toggle('no-py', NO_PY_SET.has(k));
+    if(k==='y'||k==='g'||k==='u'||k==='o'){
+      if(!DATA[cur.id]) return _start.call(this,'t');
+      stopActive(); if(typeof RID!=='undefined') RID++;
+      game=k; level=0; renderGames();
+      if(k==='y') gReply();
+      else if(k==='g') gFix();
+      else if(k==='u') gConnect();
+      else if(k==='o') gBlindOrder();
+      return;
+    }
+    return _start.apply(this,arguments);
+  };
+
+  function gReply(){
+    var items=shuffle(DATA[cur.id].reply.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], opts=shuffle(it.opts.map(function(txt,i){return {txt:txt, ok:i===it.ok};})), done=false;
+      stage.innerHTML=
+        '<h3>¿Qué contestarías?</h3>'+
+        '<p class="sub" style="margin:0">Escucha lo que te dicen y elige la mejor respuesta.</p>'+
+        '<div class="x-bubble">'+
+          '<button class="btn" id="rSay" style="padding:8px 12px;min-height:44px" aria-label="Escuchar">'+SPK+'</button>'+
+          '<div><div class="zh">'+esc(it.p)+'</div><div class="es">'+esc(it.es)+'</div></div>'+
+        '</div>'+
+        '<div class="x-opts">'+opts.map(function(o,i){return '<button class="x-opt" data-i="'+i+'">'+esc(o.txt)+'</button>';}).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      $('#rSay').onclick=function(){say(it.p);};
+      setTimeout(function(){say(it.p);},250);
+      stage.querySelectorAll('.x-opt').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var o=opts[+b.dataset.i];
+          if(o.ok){ ok++; b.classList.add('ok'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-opt').forEach(function(x,i){if(opts[i].ok) x.classList.add('ok');}); }
+          say(it.opts[it.ok]);
+          $('#fb').className='feedback '+(o.ok?'ok':'no');
+          $('#fb').innerHTML=(o.ok?'¡Exacto! ':'Mejor: <span class="zh">'+esc(it.opts[it.ok])+'</span> · ')+esc(it.why);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('y', ok/items.length, 'Respondiste bien '+ok+' de '+items.length+'.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gFix(){
+    var items=shuffle(DATA[cur.id].fix.slice()), r=0, ok=0;
+    function draw(){
+      var it=items[r], done=false;
+      stage.innerHTML=
+        '<h3>Corrige el error</h3>'+
+        '<p class="sub" style="margin:0">Esta frase tiene 1 bloque incorrecto. <b>Toca el error</b> para atraparlo.</p>'+
+        '<div class="x-fix-row">'+it.bad.map(function(w,i){
+          return '<button class="x-tok" data-i="'+i+'"><span class="zh">'+esc(w)+'</span></button>';
+        }).join('')+'</div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+items.length+'</span><span class="count">Aciertos: '+ok+'</span></div>'+
+        '<div class="row" id="nx"></div>';
+      stage.querySelectorAll('.x-tok').forEach(function(b){
+        b.onclick=function(){
+          if(done) return; done=true;
+          var idx=+b.dataset.i, right=(idx===it.err);
+          if(right){ ok++; b.classList.add('err'); celebrate(); }
+          else { b.classList.add('no'); stage.querySelectorAll('.x-tok')[it.err].classList.add('err'); }
+          $('#fb').className='feedback '+(right?'ok':'no');
+          $('#fb').innerHTML=(right?'¡Bien visto! ':'El error era <span class="zh">'+esc(it.bad[it.err])+'</span>. ')+
+            'Correcta: <span class="zh">'+esc(it.full)+'</span><br><small style="color:var(--muted)">'+esc(it.why)+'</small>';
+          say(it.full);
+          $('#nx').innerHTML='<button class="btn go" id="go">'+(r+1<items.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<items.length) draw(); else finishOne('g', ok/items.length, 'Atrapaste '+ok+' de '+items.length+' errores.'); };
+        };
+      });
+    }
+    draw();
+  }
+
+  function gConnect(){
+    var pairs=DATA[cur.id].match.slice();
+    var leftOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[0], es:p[2]};}));
+    var rightOrder=shuffle(pairs.map(function(p,i){return {i:i, txt:p[1]};}));
+    var selL=null, done=new Set(), errs=0;
+    function draw(){
+      stage.innerHTML=
+        '<h3>Conecta las dos mitades</h3>'+
+        '<p class="sub" style="margin:0">Toca primero una mitad izquierda y luego su pareja de la derecha.</p>'+
+        '<div class="x-conn">'+
+          '<div class="x-col">'+leftOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':selL===x.i?' sel':'');
+            return '<button class="'+cls+'" data-l="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+(done.has(x.i)?'<small style="display:block;font-family:var(--f-body);font-size:12px;color:var(--muted);margin-top:2px">'+esc(x.es)+'</small>':'')+'</button>';
+          }).join('')+'</div>'+
+          '<div class="x-col">'+rightOrder.map(function(x){
+            var cls='x-half'+(done.has(x.i)?' ok':'');
+            return '<button class="'+cls+'" data-r="'+x.i+'" '+(done.has(x.i)?'disabled':'')+'>'+esc(x.txt)+'</button>';
+          }).join('')+'</div>'+
+        '</div>'+
+        '<div class="row"><span class="count">Parejas: '+done.size+' / '+pairs.length+'</span><span class="count">Errores: '+errs+'</span></div>';
+      stage.querySelectorAll('[data-l]').forEach(function(b){
+        b.onclick=function(){ var id=+b.dataset.l; if(done.has(id)) return; selL=(selL===id?null:id); say(pairs[id][0]); draw(); };
+      });
+      stage.querySelectorAll('[data-r]').forEach(function(b){
+        b.onclick=function(){
+          var id=+b.dataset.r; if(done.has(id)) return;
+          if(selL===null){ say(pairs[id][1]); return; }
+          if(selL===id){
+            done.add(id); selL=null; say(pairs[id][0]+pairs[id][1]); celebrate();
+            if(done.size===pairs.length) setTimeout(function(){ finishOne('u', Math.max(0.5, (pairs.length-errs)/pairs.length), 'Conectaste todas con '+errs+' '+(errs===1?'error':'errores')+'.'); }, 600);
+            else draw();
+          } else { errs++; b.classList.add('no'); setTimeout(function(){ b.classList.remove('no'); draw(); }, 450); }
+        };
+      });
+    }
+    draw();
+  }
+
+  function gBlindOrder(){
+    var allS=(cur.sent||[]).reduce(function(a,b){return a.concat(b);},[]);
+    var rounds=shuffle(allS).slice(0,5), r=0, firstOk=0;
+    function draw(){
+      var s=rounds[r], target=s.b.join(''), accept=[target].concat(s.alt||[]);
+      var pool=s.b.map(function(t,i){return {t:t,i:i};});
+      do{ pool=shuffle(pool); } while(pool.length>1 && accept.indexOf(pool.map(function(x){return x.t;}).join(''))>=0);
+      var ans=[], tries=0, solved=false, shown=s.show||(target+(s.p||''));
+      stage.innerHTML=
+        '<h3>Escucha y ordena</h3>'+
+        '<p class="sub" style="margin:0">Escucha la frase <b>sin ver el español</b> y arma el orden correcto.</p>'+
+        '<button class="play" id="bPlay" aria-label="Escuchar frase" style="width:92px;height:92px">'+SPK+'</button>'+
+        '<div class="answer" id="ans"></div><div class="pool" id="pool"></div>'+
+        '<p class="feedback" id="fb"></p>'+
+        '<div class="row" id="ctl"><button class="btn primary" id="chk" disabled>Revisar</button></div>'+
+        '<div class="row"><span class="count">'+(r+1)+' / '+rounds.length+'</span></div>';
+      function blk(x){return '<button class="blk" data-k="'+x.i+'"><span class="hz">'+esc(x.t)+'</span></button>';}
+      function paint(){
+        $('#ans').innerHTML=ans.map(blk).join(''); $('#pool').innerHTML=pool.map(blk).join('');
+        $('#chk').disabled=solved||pool.length>0;
+        $('#ans').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=ans.find(function(y){return y.i===k;}); ans=ans.filter(function(y){return y!==x;}); pool.push(x); paint(); }; });
+        $('#pool').querySelectorAll('.blk').forEach(function(b){ b.onclick=function(){ if(solved) return; var k=+b.dataset.k; var x=pool.find(function(y){return y.i===k;}); pool=pool.filter(function(y){return y!==x;}); ans.push(x); say(x.t); paint(); }; });
+      }
+      $('#bPlay').onclick=function(){say(target);}; setTimeout(function(){say(target);},300);
+      $('#chk').onclick=function(){
+        var got=ans.map(function(x){return x.t;}).join('');
+        if(accept.indexOf(got)>=0){
+          solved=true; if(tries===0) firstOk++;
+          $('#ans').classList.add('ok'); $('#fb').className='feedback ok';
+          $('#fb').innerHTML='¡Correcto! <span class="zh">'+esc(shown)+'</span><br><small style="color:var(--muted)">'+esc(s.es)+'</small>';
+          say(got); celebrate(); paint();
+          $('#ctl').innerHTML='<button class="btn go" id="go">'+(r+1<rounds.length?'Siguiente →':'Ver resultado')+'</button>';
+          $('#go').onclick=function(){ r++; if(r<rounds.length) draw(); else finishOne('o', firstOk/rounds.length, firstOk+' de '+rounds.length+' frases al primer intento.'); };
+        } else {
+          tries++; $('#ans').classList.remove('no'); void $('#ans').offsetWidth; $('#ans').classList.add('no');
+          $('#fb').className='feedback no';
+          $('#fb').innerHTML=tries>=2?'Así va: <span class="zh">'+esc(shown)+'</span>':'Escucha de nuevo y cambia el orden.';
+          say(target);
+        }
+      };
+      paint();
+    }
+    draw();
+  }
+
+  renderAll();
+})();
+</script>
+
 <style>
 /* Sin pinyin en los juegos (solo en Tarjetas y en el Truco de gramática) */
 body:not([data-juego="t"]) #stage .py, body:not([data-juego="t"]) #stage .pz-py{display:none!important}
@@ -1106,7 +1418,7 @@ body:not([data-juego="t"]) #stage .py, body:not([data-juego="t"]) #stage .pz-py{
   var _start=start; start=function(){ t0=Date.now(); return _start.apply(this,arguments); };
   var _save=save; save=function(){ var r=_save.apply(this,arguments); subir(); return r; };
   var _award=award; award=function(k,n,lv){ var r=_award.apply(this,arguments);
-    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento'})[k]||k;
+    try{ if(yo){ var g=(GAMES.find(function(x){return x.k===k})||{}).name||({p:'Puente del panda',w:'¿Qué dijo?',x:'Mini cuento',y:'¿Qué contestarías?',g:'Corrige el error',u:'Conecta mitades',o:'Escucha y ordena',r:'Triángulo'})[k]||k;
       var act='L'+cur.id+' · '+g+(lv>0?' · nivel '+(lv+1):'');
       Aula.guardarResultado(APP,act,{estrellas:n,max:3,segundos:(Date.now()-t0)/1000,errores:Math.max(0,3-n),completo:true}); } }catch(e){}
     return r; };
