@@ -1416,7 +1416,7 @@ renderAll();start('t');
     var qs=shuffle(M.q.slice(0,N)),i=0,err=0,tries=0;
     var head='<div class="mc">'+bar('x',lv,P.open,P.s,names)+'<h3>Mini cuento</h3>';
     var story='<div class="mc-box" oncontextmenu="return false"><p class="mc-title zh">'+tokHtml(M.t)+'</p>'+M.lines.map(function(l){return '<p class="zh mc-line">'+tokHtml(l)+'</p>'}).join('')+'</div>'+
-      '<p class="sub mc-help">¿No sabes un carácter? Dale <b>doble clic</b> (o toca dos veces) y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b>.</p>';
+      '<p class="sub mc-help">¿No sabes un carácter? <b>Tócalo</b> y verás su pinyin y su significado. Se guarda en <b>Mis palabras difíciles</b> para repasar.</p>';
     function difHtml(){var d=difList();return '<details class="mc-dif"><summary>📒 Mis palabras difíciles ('+d.length+')</summary>'+(d.length?'<ul>'+d.map(function(w){return '<li><span class="zh">'+e2(w[0])+'</span> <span class="py">'+e2(w[1])+'</span> — '+e2(w[2])+'</li>'}).join('')+'</ul>':'<p class="sub">Aún no tienes palabras guardadas.</p>')+'</details>'}
     if(!go){
       stage.innerHTML=head+'<p class="sub">Primero lee el cuento con calma. Después contesta <b>'+N+' preguntas</b> escribiendo en chino con el teclado de tu celular o computadora. Los cuadritos te dicen cuántos caracteres lleva la respuesta. No se puede copiar ni pegar.</p>'+story+difHtml()+
@@ -1465,8 +1465,8 @@ renderAll();start('t');
       stage.querySelectorAll('[data-xlv]').forEach(function(b){b.onclick=function(){start('x',+b.dataset.xlv)}});
       var last={t:0,el:null};
       stage.querySelectorAll('.mc-w').forEach(function(w){
-        w.addEventListener('dblclick',function(e){e.preventDefault();show(w)});
-        w.addEventListener('touchend',function(e){var now=Date.now();if(last.el===w&&now-last.t<400){e.preventDefault();show(w);last={t:0,el:null}}else last={t:now,el:w}},{passive:false});
+        w.addEventListener('click',function(e){e.preventDefault();show(w)});
+        
       });
     }
     function show(w){
