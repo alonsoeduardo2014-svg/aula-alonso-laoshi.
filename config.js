@@ -70,3 +70,9 @@ window.AULA_CONFIG = {
   });
   A["Todas (prueba)"] = todas;
 })();
+
+/* En el Panel del maestro: cargar la lista de todas las actividades (para la pestaña Resultados) */
+(function () {
+  if (!/panel\.html$/.test(location.pathname)) return;
+  var s = document.createElement("script"); s.src = "catalogo-actividades.js?v=1"; document.head.appendChild(s);
+})();
